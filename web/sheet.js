@@ -3,11 +3,11 @@ import { SEASONS } from "./seasons.js";
 const SERIF = '"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif';
 const SANS = '"Microsoft YaHei", "PingFang SC", sans-serif';
 
-export function imageSurface(buffer, size) {
+export function imageSurface(buffer, width, height) {
   const surface = document.createElement("canvas");
-  surface.width = size;
-  surface.height = size;
-  surface.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(buffer), size, size), 0, 0);
+  surface.width = width;
+  surface.height = height;
+  surface.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(buffer), width, height), 0, 0);
   return surface;
 }
 
@@ -36,13 +36,17 @@ function imprint(ctx, x, y) {
 
 // The visible preview is the actual export canvas. Text, framing and season
 // labels are added here after the same worker that renders the painting.
-export function mountSheet(canvas, surfaces, { scene, title, signature, format }) {
+export function mountSheet(canvas, surfaces, { scene, title, signature, format, imported }) {
   const quad = format === "quad";
-  const tile = quad ? 456 : surfaces[0].width;
+  const { width, height } = surfaces[0];
+  const scale = quad ? 456 / Math.max(width, height) : 1;
+  const tileWidth = Math.max(1, Math.round(width * scale));
+  const tileHeight = Math.max(1, Math.round(height * scale));
+  const cellWidth = Math.max(quad ? 80 : 360, tileWidth);
   const margin = quad ? 60 : 56;
   const gap = 22;
-  canvas.width = margin * 2 + surfaces.length * tile + (surfaces.length - 1) * gap;
-  canvas.height = margin + tile + (quad ? 169 : 140);
+  canvas.width = margin * 2 + surfaces.length * cellWidth + (surfaces.length - 1) * gap;
+  canvas.height = margin + tileHeight + (quad ? 169 : 140);
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#f6f0df";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -51,11 +55,15 @@ export function mountSheet(canvas, surfaces, { scene, title, signature, format }
   ctx.strokeRect(16.5, 16.5, canvas.width - 33, canvas.height - 33);
   ctx.imageSmoothingQuality = "high";
   surfaces.forEach((surface, index) => {
-    const x = margin + index * (tile + gap);
-    ctx.drawImage(surface, x, margin, tile, tile);
+    const x = margin + index * (cellWidth + gap) + Math.floor((cellWidth - tileWidth) / 2);
+    ctx.clearRect(x, margin, tileWidth, tileHeight);
+    ctx.drawImage(surface, x, margin, tileWidth, tileHeight);
     ctx.strokeStyle = "#bdb79f";
-    ctx.strokeRect(x - 0.5, margin - 0.5, tile + 1, tile + 1);
-    if (quad) inkText(ctx, SEASONS[index].name, x + tile / 2, margin + tile + 35, tile, 23, "center");
+    ctx.strokeRect(x - 0.5, margin - 0.5, tileWidth + 1, tileHeight + 1);
+    if (quad) {
+      const label = imported ? SEASONS[index].tint : SEASONS[index].name;
+      inkText(ctx, label, x + tileWidth / 2, margin + tileHeight + 35, cellWidth, 23, "center");
+    }
   });
   const baseline = canvas.height - 70;
   const available = canvas.width - margin * 2;
@@ -65,5 +73,5 @@ export function mountSheet(canvas, surfaces, { scene, title, signature, format }
   ctx.font = `16px ${SANS}`;
   ctx.textAlign = "left";
   ctx.fillStyle = "#687364";
-  ctx.fillText(`画中四时  ·  ${scene}`, margin, canvas.height - 40);
+  ctx.fillText(`画中四时  ·  ${scene}`, margin, canvas.height - 40, available);
 }

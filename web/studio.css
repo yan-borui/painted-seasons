@@ -112,16 +112,24 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 }
 .mount {
   grid-area: picture;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, calc(var(--leaf-size) * var(--art-ratio, 1)));
   padding: clamp(6px, .65vw, 11px);
   background: var(--slip);
   box-shadow: 0 1px #99998b, 1px 3px #d5cebb, 0 5px 13px #101d2973;
 }
-.picture { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1; background: var(--slip); }
+.picture { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: var(--art-ratio, 1); background: var(--slip); }
 .picture img, .picture canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .picture img { user-select: none; pointer-events: none; }
 .picture canvas { touch-action: none; }
 .picture canvas:focus-visible { outline-offset: -4px; }
 .picture.ready canvas { cursor: none; }
+.picture.protecting.ready #painting { cursor: crosshair; }
+#selection-guide { pointer-events: none; }
+.picture.framed:not(.comparing) #original,
+.picture.importing :is(#original, #painting, #selection-guide, .brush-cursor),
+.season-list[aria-busy="true"] .sample-art img { visibility: hidden; }
 .picture.comparing canvas { opacity: 0; }
 .brush-cursor { position: absolute; transform: translate(-50%, -50%); border: 1px solid #fffdf2; box-shadow: 0 0 0 1px #253b45c4; border-radius: 50%; pointer-events: none; }
 .original-note { display: none; position: absolute; inset: 10px 10px auto auto; padding: 4px 10px; background: var(--cloth); color: white; font-size: 13px; pointer-events: none; }
@@ -152,6 +160,13 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 .scene-list button:hover:not([aria-pressed="true"]) { background: #415f71; }
+.import-button { display: flex; align-items: center; gap: 4px; min-height: 40px; margin-top: 14px; color: var(--slip); font-size: 14px; }
+.import-button span { font-size: 18px; line-height: 1; }
+.import-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#imports { max-width: 100%; width: 100%; padding: 5px 2px; font: inherit; font-size: 13px; color: #eff4ef; background: #334e60; border: 1px solid #718892; border-radius: 2px; }
+#imports:focus-visible { outline: 2px solid #f2cf7e; outline-offset: 2px; }
+#import-state { color: #e1e9e8; font-size: 13px; overflow-wrap: anywhere; }
+#import-state:not(:empty) { margin-top: 6px; }
 .album :focus-visible { outline-color: #f2cf7e; }
 .canvas-bar { grid-area: actions; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .desk-actions { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 28px); }
@@ -178,6 +193,8 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .season-list button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
 .sample-art { position: relative; display: block; aspect-ratio: 5 / 8; overflow: hidden; background: #d5d8cc; }
 .sample-art img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--subject); transform: scale(1.65); transform-origin: var(--subject); }
+.imported-samples .sample-art { background: var(--slip); }
+.imported-samples .sample-art img { object-fit: contain; transform: none; }
 .season-list .choice-name { padding: 3px 0 7px; border-bottom: 2px solid transparent; font: 500 18px/1.25 var(--letter); }
 .season-list button[aria-pressed="true"] .choice-name { border-color: var(--swatch); font-weight: 700; }
 .season-list button[aria-pressed="true"] .sample-art::before, .season-list button[aria-pressed="true"] .sample-art::after {
@@ -192,6 +209,14 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .season-list button:hover .choice-name { color: #235872; }
 .guidance { min-height: 2.8em; margin-top: 13px; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .text-button, .source-link { color: #315c6b; font-size: 14px; text-decoration: underline; text-underline-offset: .22em; }
+.subject-panel { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.subject-line, .subject-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.subject-line { justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+#protect-state { color: var(--muted); font-size: 13px; }
+.subject-actions button { min-height: 34px; font-size: 14px; }
+.subject-actions button:not(.text-button) { padding: 4px 10px; border: 1px solid #99adae; border-radius: 3px; }
+.subject-actions button[aria-pressed="true"] { background: var(--cloth); color: var(--paper); border-color: var(--cloth); }
+.subject-actions button:hover:enabled:not([aria-pressed="true"]) { color: #235872; border-color: currentColor; }
 .brush-section { margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line); }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tool-switch { display: flex; gap: 2px; padding: 3px; border-radius: 5px; background: #e4e9e6; }
@@ -224,7 +249,7 @@ kbd { font: inherit; white-space: nowrap; }
 #export-dialog { width: min(960px, calc(100% - 32px)); }
 .export-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .49fr); gap: clamp(18px, 2.4vw, 32px); padding: 22px; }
 .preview-mat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 300px; padding: clamp(12px, 2vw, 24px); background: var(--cloth); }
-#print-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: min(56svh, 550px); box-shadow: 0 2px 8px #0b192d66; }
+#print-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: min(56svh, 550px); background: var(--slip); box-shadow: 0 2px 8px #0b192d66; }
 #export-state:not(:empty) { position: absolute; inset: 0; display: grid; place-items: center; background: var(--cloth); padding: 16px; color: var(--slip); }
 fieldset { padding: 0; border: 0; min-width: 0; }
 legend, .field-label { display: block; padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
@@ -241,9 +266,13 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 8px; font-weig
 
 @container album (max-width: 625px) {
   .folio { grid-template-areas: "index" "picture" "actions"; grid-template-columns: minmax(0, 1fr); width: min(100%, var(--leaf-size)); row-gap: 10px; }
-  .album-index { display: flex; align-items: center; gap: clamp(7px, 2%, 14px); padding: 0; }
+  .album-index { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 3px 9px; padding: 0; }
   .album-index h2 { flex: none; margin: 0; }
-  .scene-list { flex: 1; gap: 5px; }
+  .scene-list { grid-column: 1 / -1; grid-row: 2; gap: 5px; }
+  .import-button { grid-column: 3; grid-row: 1; min-height: 36px; margin: 0; }
+  #imports { grid-column: 2; grid-row: 1; justify-self: end; width: auto; }
+  #import-state:not(:empty) { grid-column: 1 / -1; margin: 1px 0; }
+  #import-state:empty { display: none; }
   .scene-list button, .scene-list button[aria-pressed="true"] { height: 40px; }
   .scene-list button span { writing-mode: horizontal-tb; font-size: 16px; letter-spacing: .02em; white-space: nowrap; }
 }

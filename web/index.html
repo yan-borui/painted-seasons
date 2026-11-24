@@ -29,19 +29,25 @@
         <div class="album-index">
           <h2 id="index-heading">选景</h2>
           <div id="scenes" class="scene-list" role="group" aria-labelledby="index-heading"></div>
+          <button type="button" id="import-open" class="import-button" disabled><span aria-hidden="true">＋</span>导入图片</button>
+          <input id="import-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+          <select id="imports" aria-label="切换本次导入的画稿" hidden><option value="" disabled>导入的画稿</option></select>
+          <p id="import-state" role="status"></p>
         </div>
         <div class="mount">
           <div id="picture" class="picture">
             <img id="original" src="./art/bridge/summer.webp" alt="江南溪桥夏景原画" draggable="false" fetchpriority="high">
             <canvas id="painting" width="768" height="768" aria-label="山水画布，用鼠标、触笔或手指在画中拖动以换季" tabindex="0"></canvas>
+            <canvas id="selection-guide" aria-hidden="true" hidden></canvas>
+            <img id="import-preview" alt="正在配色的导入原图" draggable="false" hidden>
             <span id="cursor" class="brush-cursor" aria-hidden="true" hidden></span>
-            <span class="original-note" aria-hidden="true">夏景原画</span>
+            <span class="original-note" aria-hidden="true">原图</span>
           </div>
         </div>
         <div class="canvas-bar">
           <div class="desk-actions">
-            <button id="undo" type="button" title="撤销上一笔（Ctrl+Z）" disabled><i class="undo-icon" aria-hidden="true"></i>撤销</button>
-            <button id="compare" type="button" title="按住按钮或空格查看夏景" aria-pressed="false" disabled><i class="compare-icon" aria-hidden="true"></i>按住看原图</button>
+            <button id="undo" type="button" title="撤销上一步（Ctrl+Z）" disabled><i class="undo-icon" aria-hidden="true"></i>撤销</button>
+            <button id="compare" type="button" title="按住按钮或空格查看原图" aria-pressed="false" disabled><i class="compare-icon" aria-hidden="true"></i>按住看原图</button>
           </div>
           <span id="stroke-count" aria-label="当前笔数">0 笔</span>
         </div>
@@ -54,6 +60,14 @@
         <div class="guidance">
           <span id="status" role="status">正在展开江南溪桥…</span>
           <button id="retry" class="text-button" type="button" hidden>重新载入</button>
+        </div>
+        <div id="subject-panel" class="subject-panel" role="group" aria-labelledby="subject-label" hidden>
+          <div class="subject-line"><strong id="subject-label">保留原色</strong><span id="protect-state"></span></div>
+          <div class="subject-actions">
+            <button id="protect" data-tool="protect" type="button" aria-pressed="false">圈住主体</button>
+            <button id="fill-background" type="button" disabled>给背景上色</button>
+            <button id="clear-protection" class="text-button" type="button" hidden>清除圈选</button>
+          </div>
         </div>
       </section>
       <section class="brush-section" aria-labelledby="brush-heading">
@@ -85,7 +99,8 @@
     <div class="help-body">
       <ol class="instructions">
         <li><strong>在树冠上落第一笔</strong><p>点「江南溪桥」的画签，选「秋染」，沿桥边的树冠拖动。抬笔稍候，就能看清叶色。</p></li>
-        <li><strong>换色、擦除、对照</strong><p>换时令可以接着画。橡皮擦回夏景，撤销或 <kbd>Ctrl+Z</kbd> 退回上一笔。按住画布下方的原图按钮或空格，可以查看夏景原画。</p></li>
+        <li><strong>让主体保留原色</strong><p>导入 JPG、PNG 或 WebP 后，沿人物或动物外缘拖一圈，松手闭合。有多个主体时，再点「圈住主体」。选季色后点「给背景上色」，或只刷想换季的枝叶。画稿和圈选都保存在本次页面中。</p></li>
+        <li><strong>换色、擦除、对照</strong><p>换时令可以接着画。橡皮擦回原图，撤销或 <kbd>Ctrl+Z</kbd> 退回上一笔。按住原图按钮或空格，可以对照最初的画面。</p></li>
         <li><strong>给作品落款</strong><p>点「导出作品」，挑单幅或四联，填写题签、落款，再下载 PNG。切回场景能继续本次画稿，刷新前记得导出。</p></li>
       </ol>
       <a class="source-link" href="https://github.com/yan-borui/painted-seasons" target="_blank" rel="noreferrer">在 GitHub 查看源码</a>

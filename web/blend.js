@@ -1,7 +1,10 @@
-// Separable binomial kernels. Each level retains its dimensions so odd image
-// widths reconstruct on exactly the same pixel grid used by the decomposition.
+import { SEASONS } from "./seasons.js";
+import { contourMask } from "./selection.js";
+
+// Each level retains its dimensions so odd widths and heights reconstruct on
+// exactly the same pixel grid used by the decomposition.
 const LEVELS = 5;
-const TARGETS = ["spring", "autumn", "winter"];
+const TARGETS = SEASONS.map(({ id }) => id);
 
 function reduceAxis(input, lines, length, channels, vertical) {
   const reduced = Math.ceil(length / 2);
@@ -76,14 +79,14 @@ function gaussianPyramid(data, width, height, channels) {
   return levels;
 }
 
-function laplacianPyramid(rgba, size) {
-  const rgb = new Float32Array(size * size * 3);
-  for (let p = 0; p < size * size; p++) {
+function laplacianPyramid(rgba, width, height) {
+  const rgb = new Float32Array(width * height * 3);
+  for (let p = 0; p < width * height; p++) {
     rgb[p * 3] = rgba[p * 4];
     rgb[p * 3 + 1] = rgba[p * 4 + 1];
     rgb[p * 3 + 2] = rgba[p * 4 + 2];
   }
-  const levels = gaussianPyramid(rgb, size, size, 3);
+  const levels = gaussianPyramid(rgb, width, height, 3);
   for (let k = 0; k < levels.length - 1; k++) {
     const current = levels[k];
     const larger = expand(levels[k + 1], current.width, current.height, 3);
@@ -93,49 +96,57 @@ function laplacianPyramid(rgba, size) {
 }
 
 // Seasonal residuals are equivalent to a weighted mixture of the full image
-// pyramids, with the remaining weight assigned to the original summer scene.
-export function preparePainting(images, size) {
-  const base = laplacianPyramid(images.summer, size);
+// pyramids, with the remaining weight assigned to the untouched original.
+export function preparePainting(images, width, height) {
+  const base = laplacianPyramid(images.original, width, height);
   const differences = {};
   for (const season of TARGETS) {
-    const levels = laplacianPyramid(images[season], size);
+    if (images[season] === images.original) continue;
+    const levels = laplacianPyramid(images[season], width, height);
     for (let k = 0; k < levels.length; k++) {
       const layer = levels[k].data;
       for (let i = 0; i < layer.length; i++) layer[i] -= base[k].data[i];
     }
     differences[season] = levels;
   }
-  return { images, size, differences };
+  return { original: images.original, width, height, differences };
 }
 
-export function emptyMasks(size) {
-  const plane = () => new Float32Array(size * size);
-  return { spring: plane(), autumn: plane(), winter: plane(), coverage: plane() };
+function emptyMasks(width, height) {
+  return Object.fromEntries([...TARGETS, "coverage"].map(key => [key, new Float32Array(width * height)]));
 }
 
 function copyMasks(masks) {
   return Object.fromEntries(Object.entries(masks).map(([key, plane]) => [key, plane.slice()]));
 }
 
+function applyColor(masks, i, amount, season) {
+  if (!amount) return;
+  const keep = 1 - amount;
+  for (const id of TARGETS) masks[id][i] *= keep;
+  if (season) masks[season][i] += amount;
+  masks.coverage[i] = masks.coverage[i] * keep + (season ? amount : 0);
+}
+
 // Accumulate distance to a continuous polyline. Taking the maximum within one
 // stroke makes opacity independent of pointer event rate and self-overlaps.
-function applyStroke(masks, stroke, size) {
+function applyStroke(masks, stroke, width, height, protection) {
   const { points, softness, strength, season, tool } = stroke;
   if (!points.length || strength <= 0) return;
-  const radius = Math.max(0.5, stroke.diameter * size / 2);
+  const radius = Math.max(0.5, stroke.diameter * Math.max(width, height) / 2);
   const feather = Math.min(radius, Math.max(0.6, softness * radius));
   const core = radius - feather;
-  const alpha = new Float32Array(size * size);
-  let xMin = size, xMax = -1, yMin = size, yMax = -1;
-  let ax = points[0][0] * size, ay = points[0][1] * size;
+  const alpha = new Float32Array(width * height);
+  let xMin = width, xMax = -1, yMin = height, yMax = -1;
+  let ax = points[0][0] * width, ay = points[0][1] * height;
   for (const point of points) {
-    const bx = point[0] * size, by = point[1] * size;
+    const bx = point[0] * width, by = point[1] * height;
     const dx = bx - ax, dy = by - ay;
     const length2 = dx * dx + dy * dy;
     const left = Math.max(0, Math.floor(Math.min(ax, bx) - radius));
-    const right = Math.min(size - 1, Math.ceil(Math.max(ax, bx) + radius));
+    const right = Math.min(width - 1, Math.ceil(Math.max(ax, bx) + radius));
     const top = Math.max(0, Math.floor(Math.min(ay, by) - radius));
-    const bottom = Math.min(size - 1, Math.ceil(Math.max(ay, by) + radius));
+    const bottom = Math.min(height - 1, Math.ceil(Math.max(ay, by) + radius));
     xMin = Math.min(xMin, left); xMax = Math.max(xMax, right);
     yMin = Math.min(yMin, top); yMax = Math.max(yMax, bottom);
     for (let y = top; y <= bottom; y++) {
@@ -147,55 +158,80 @@ function applyStroke(masks, stroke, size) {
         if (distance2 >= radius * radius) continue;
         const u = Math.max(0, (Math.sqrt(distance2) - core) / feather);
         const weight = strength * (1 - u * u * (3 - 2 * u));
-        const i = y * size + x;
+        const i = y * width + x;
         if (weight > alpha[i]) alpha[i] = weight;
       }
     }
     ax = bx; ay = by;
   }
-  const painting = tool === "brush";
   for (let y = yMin; y <= yMax; y++) {
     for (let x = xMin; x <= xMax; x++) {
-      const i = y * size + x;
-      const a = alpha[i];
-      if (!a) continue;
-      const keep = 1 - a;
-      masks.spring[i] = masks.spring[i] * keep + (painting && season === "spring" ? a : 0);
-      masks.autumn[i] = masks.autumn[i] * keep + (painting && season === "autumn" ? a : 0);
-      masks.winter[i] = masks.winter[i] * keep + (painting && season === "winter" ? a : 0);
-      masks.coverage[i] = masks.coverage[i] * keep + (painting ? a : 0);
+      const i = y * width + x;
+      const amount = protection ? alpha[i] * (1 - protection[i] / 255) : alpha[i];
+      applyColor(masks, i, amount, tool === "brush" ? season : null);
     }
   }
 }
 
 export class StrokeMasks {
-  constructor(size) {
-    this.size = size;
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
     this.ids = [];
-    this.masks = emptyMasks(size);
+    this.masks = emptyMasks(width, height);
+    this.protection = null;
+  }
+
+  protect(points) {
+    const next = contourMask(points, this.width, this.height);
+    const previous = this.protection;
+    const planes = Object.values(this.masks);
+    for (let i = 0; i < next.length; i++) {
+      const old = previous ? previous[i] : 0;
+      if (next[i] <= old) {
+        next[i] = old;
+        continue;
+      }
+      // Restore earlier paint under the new contour, including its soft edge.
+      const keep = (255 - next[i]) / (255 - old);
+      for (const plane of planes) plane[i] *= keep;
+    }
+    this.protection = next;
+  }
+
+  apply(action) {
+    if (action.tool === "protect") this.protect(action.points);
+    else if (action.tool === "clear-protection") this.protection = null;
+    else if (action.tool === "background") {
+      for (let i = 0; i < this.masks.coverage.length; i++) {
+        const allowed = this.protection ? 1 - this.protection[i] / 255 : 1;
+        applyColor(this.masks, i, allowed * action.strength, action.season);
+      }
+    } else applyStroke(this.masks, action, this.width, this.height, this.protection);
   }
 
   read(strokes, active) {
     if (this.ids.length > strokes.length || this.ids.some((id, i) => strokes[i].id !== id)) {
       this.ids = [];
-      this.masks = emptyMasks(this.size);
+      this.masks = emptyMasks(this.width, this.height);
+      this.protection = null;
     }
     for (let i = this.ids.length; i < strokes.length; i++) {
-      applyStroke(this.masks, strokes[i], this.size);
+      this.apply(strokes[i]);
       this.ids.push(strokes[i].id);
     }
     if (!active) return this.masks;
     const preview = copyMasks(this.masks);
-    applyStroke(preview, active, this.size);
+    applyStroke(preview, active, this.width, this.height, this.protection);
     return preview;
   }
 }
 
 export function blend(painting, weights) {
-  const { images, size, differences } = painting;
-  const seasons = TARGETS.filter(season => weights[season]?.some(value => value > 0));
-  if (!seasons.length) return images.summer.slice();
-  const masks = seasons.map(season => gaussianPyramid(weights[season], size, size, 1));
+  const { original, width, height, differences } = painting;
+  const seasons = Object.keys(differences).filter(season => weights[season]?.some(value => value > 0));
+  if (!seasons.length) return original.slice();
+  const masks = seasons.map(season => gaussianPyramid(weights[season], width, height, 1));
   let coarse = null;
   for (let k = LEVELS - 1; k >= 0; k--) {
     const { width, height } = masks[0][k];
@@ -214,12 +250,12 @@ export function blend(painting, weights) {
     });
     coarse = { data, width, height };
   }
-  const output = images.summer.slice();
+  const output = original.slice();
   const activeWeights = seasons.map(season => weights[season]);
-  for (let p = 0; p < size * size; p++) {
+  for (let p = 0; p < width * height; p++) {
     let support = 0;
     for (const plane of activeWeights) support += plane[p];
-    if (support === 0) continue;
+    if (support === 0 || original[4 * p + 3] === 0) continue;
     // Fade the broad low-frequency residual at the outermost edge of a brush.
     const edge = Math.min(1, support * 10);
     const rgb = p * 3, rgba = p * 4;
