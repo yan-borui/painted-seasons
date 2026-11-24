@@ -1,5 +1,5 @@
-import { artUrl, SEASONS } from "./seasons.js";
-import { imageSurface, mountSheet } from "./sheet.js";
+import { artUrl, SEASONS } from "./seasons.js?protocol=2";
+import { imageSurface, mountSheet } from "./sheet.js?protocol=2";
 import { contourPath, selectedContours } from "./selection.js";
 
 const byId = id => document.getElementById(id);
@@ -12,7 +12,8 @@ const status = byId("status");
 const exportDialog = byId("export-dialog");
 const printCanvas = byId("print-preview");
 const tip = byId("format-hint");
-const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+// The sources-based load message is incompatible with the older scene-ID worker.
+const worker = new Worker(new URL("./worker.js?protocol=2", import.meta.url), { type: "module" });
 const drafts = new Map();
 const imports = new Map();
 const importedSelect = byId("imports");

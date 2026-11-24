@@ -1,4 +1,4 @@
-import { SEASONS } from "./seasons.js";
+import { SEASONS } from "./seasons.js?protocol=2";
 
 const SERIF = '"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif';
 const SANS = '"Microsoft YaHei", "PingFang SC", sans-serif';

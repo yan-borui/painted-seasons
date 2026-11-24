@@ -1,8 +1,8 @@
-import { blend, preparePainting, StrokeMasks } from "./blend.js";
+import { blend, preparePainting, StrokeMasks } from "./blend.js?protocol=2";
 import { referencePalette, seasonalColors } from "./palette.js";
 import { sourceForDecode } from "./orientation.js";
 import { keepOriginal, selectedContours } from "./selection.js";
-import { SEASONS, artUrl } from "./seasons.js";
+import { SEASONS, artUrl } from "./seasons.js?protocol=2";
 
 const PREVIEW_SIZE = 384;
 const IMPORT_SIZE = 768;

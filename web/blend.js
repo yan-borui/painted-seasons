@@ -1,4 +1,4 @@
-import { SEASONS } from "./seasons.js";
+import { SEASONS } from "./seasons.js?protocol=2";
 import { contourMask } from "./selection.js";
 
 // Each level retains its dimensions so odd widths and heights reconstruct on
