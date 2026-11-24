@@ -23,17 +23,14 @@ let comparePointer = false, compareKey = false;
 const history = () => drafts.get(scene.id);
 const season = () => SEASONS.find(item => item.id === settings.season);
 
-function artButton(parent, id, title, src, className) {
+function choiceButton(parent, id, title) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = className;
   button.dataset.id = id;
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = "";
   const label = document.createElement("span");
+  label.className = "choice-name";
   label.textContent = title;
-  button.append(img, label);
+  button.append(label);
   parent.append(button);
   return button;
 }
@@ -83,10 +80,9 @@ function chooseScene(next) {
   status.textContent = "正在载入" + scene.name + "的四季图…";
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   updatePressed(byId("scenes"), next.id);
+  byId("seasons").style.setProperty("--subject", scene.focus);
   for (const button of byId("seasons").querySelectorAll("button")) {
-    const img = button.querySelector("img");
-    img.src = artUrl(scene.id, button.dataset.id);
-    img.style.objectPosition = scene.focus;
+    button.querySelector("img").src = artUrl(scene.id, button.dataset.id);
   }
   updateButtons();
   revision = 0;
@@ -281,6 +277,7 @@ for (const button of document.querySelectorAll("[data-tool]")) {
   button.addEventListener("click", () => {
     settings.tool = button.dataset.tool;
     updateTools();
+    if (ready) status.textContent = settings.tool === "eraser" ? "在笔迹上拖动，可以擦回夏景。" : scene.hint;
   });
 }
 for (const key of ["diameter", "strength", "softness"]) {
@@ -310,9 +307,8 @@ function prepareExport(format) {
   byId("inscription").value = titles[format];
   byId("download").disabled = true;
   byId("export-state").textContent = "正在装裱…";
-  tip.textContent = format === "quad"
-    ? "四幅共用你涂过的范围；画面为空时展示整幅四季。"
-    : "装裱当前画面，保留你落下的每一种季色。";
+  tip.textContent = format === "single" ? "装裱当前画面，保留每一笔季色。"
+    : "在同一片笔迹上对照四季。画面为空时，装裱四幅完整季景。";
   worker.postMessage({ type: "export", epoch, requestId: ++exportRequest, format, strokes: history() });
 }
 byId("export-open").addEventListener("click", () => {
@@ -362,17 +358,23 @@ async function start() {
   if (!response.ok) throw new Error("场景目录未能载入。");
   scenes = await response.json();
   for (const item of scenes) {
-    const button = artButton(byId("scenes"), item.id, item.name, artUrl(item.id, "summer"), "scene-card");
-    button.querySelector("img").style.objectPosition = item.focus;
+    const button = choiceButton(byId("scenes"), item.id, item.name);
     button.addEventListener("click", () => { if (item.id !== scene.id) chooseScene(item); });
   }
   for (const item of SEASONS) {
-    const button = artButton(byId("seasons"), item.id, item.name, artUrl(scenes[0].id, item.id), "season-card");
+    const button = choiceButton(byId("seasons"), item.id, item.name);
+    const sample = document.createElement("span");
+    sample.className = "sample-art";
+    const img = document.createElement("img");
+    img.alt = "";
+    sample.append(img);
+    button.prepend(sample);
     button.style.setProperty("--swatch", item.color);
     button.addEventListener("click", () => {
       settings.season = item.id;
       settings.tool = "brush";
       updateTools();
+      if (ready) status.textContent = scene.hint;
     });
   }
   updateTools();

@@ -3,59 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
+  <meta name="theme-color" content="#243e50">
   <title>画中四时 · 山水换季画室</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./studio.css">
   <script type="module" src="./studio.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="mast-inner">
-      <div class="brand"><span class="seal" aria-hidden="true">四時</span><strong>画中四时</strong><span class="brand-sub">山水换季画室</span></div>
-      <nav aria-label="画室操作">
-        <button class="plain-button" id="help-open" type="button"><span class="help-icon" aria-hidden="true">?</span>使用说明</button>
-        <button class="ink-button" id="export-open" type="button" disabled>导出作品</button>
+      <div class="brand">
+        <span class="seal" aria-hidden="true"><span>春</span><span>夏</span><span>秋</span><span>冬</span></span>
+        <strong>画中四时</strong><span class="brand-sub">山水换季画室</span>
+      </div>
+      <nav class="header-actions" aria-label="画室操作">
+        <button class="help-button" id="help-open" type="button" aria-label="作画说明" title="作画说明"><i class="help-icon" aria-hidden="true">?</i><span>作画说明</span></button>
+        <button class="primary-button" id="export-open" type="button" disabled><i class="download-icon" aria-hidden="true"></i>导出作品</button>
       </nav>
     </div>
   </header>
   <main class="workbench">
-    <section class="art-desk" aria-labelledby="scene-name">
-      <div class="desk-head">
-        <h1 id="scene-name">江南溪桥</h1>
-        <div class="desk-actions">
-          <button id="undo" class="quiet-button" type="button" disabled><span aria-hidden="true">↶</span> 撤销</button>
-          <button id="compare" class="quiet-button" type="button" aria-pressed="false" disabled><span class="split-icon" aria-hidden="true"></span>按住看原图</button>
+    <section class="album" aria-labelledby="scene-name">
+      <h1 class="visually-hidden" id="scene-name">江南溪桥</h1>
+      <div class="folio">
+        <div class="album-index">
+          <h2 id="index-heading">选景</h2>
+          <div id="scenes" class="scene-list" role="group" aria-labelledby="index-heading"></div>
         </div>
-      </div>
-      <div class="stage">
         <div class="mount">
           <div id="picture" class="picture">
-            <img id="original" src="./art/bridge/summer.webp" alt="江南溪桥夏景原画" draggable="false">
-            <canvas id="painting" width="768" height="768" aria-label="山水画布，用鼠标或触笔在画中拖动以换季" tabindex="0"></canvas>
+            <img id="original" src="./art/bridge/summer.webp" alt="江南溪桥夏景原画" draggable="false" fetchpriority="high">
+            <canvas id="painting" width="768" height="768" aria-label="山水画布，用鼠标、触笔或手指在画中拖动以换季" tabindex="0"></canvas>
             <span id="cursor" class="brush-cursor" aria-hidden="true" hidden></span>
+            <span class="original-note" aria-hidden="true">夏景原画</span>
           </div>
         </div>
-      </div>
-      <div class="canvas-caption">
-        <span id="status" role="status">正在载入江南溪桥的四季图…</span>
-        <button id="retry" class="text-button" type="button" hidden>重新载入</button>
-        <span id="stroke-count" aria-label="当前笔数">0 笔</span>
-      </div>
-      <div class="scenes-block">
-        <h2 class="section-label">选景</h2>
-        <div id="scenes" class="scene-list" role="group" aria-label="选择山水底图"></div>
+        <div class="canvas-bar">
+          <div class="desk-actions">
+            <button id="undo" type="button" title="撤销上一笔（Ctrl+Z）" disabled><i class="undo-icon" aria-hidden="true"></i>撤销</button>
+            <button id="compare" type="button" title="按住按钮或空格查看夏景" aria-pressed="false" disabled><i class="compare-icon" aria-hidden="true"></i>按住看原图</button>
+          </div>
+          <span id="stroke-count" aria-label="当前笔数">0 笔</span>
+        </div>
       </div>
     </section>
     <aside class="tools" aria-label="季节与画笔">
-      <section class="tool-section season-section">
-        <h2>时令</h2>
+      <section class="season-section" aria-labelledby="season-heading">
+        <h2 id="season-heading">落笔时令</h2>
         <div id="seasons" class="season-list" role="group" aria-label="落笔的季节"></div>
+        <div class="guidance">
+          <span id="status" role="status">正在展开江南溪桥…</span>
+          <button id="retry" class="text-button" type="button" hidden>重新载入</button>
+        </div>
       </section>
-      <section class="tool-section brush-section">
-        <h2>笔触</h2>
-        <div class="tool-switch" role="group" aria-label="绘画工具">
-          <button data-tool="brush" type="button" aria-pressed="true"><i class="brush-icon" aria-hidden="true"></i>画笔</button>
-          <button data-tool="eraser" type="button" aria-pressed="false"><i class="eraser-icon" aria-hidden="true"></i>橡皮</button>
+      <section class="brush-section" aria-labelledby="brush-heading">
+        <div class="section-head">
+          <h2 id="brush-heading">笔触</h2>
+          <div class="tool-switch" role="group" aria-label="绘画工具">
+            <button data-tool="brush" type="button" aria-pressed="true"><i class="brush-icon" aria-hidden="true"></i>画笔</button>
+            <button data-tool="eraser" type="button" aria-pressed="false"><i class="eraser-icon" aria-hidden="true"></i>橡皮</button>
+          </div>
         </div>
         <div class="control">
           <label for="diameter">笔径</label><output for="diameter" id="diameter-value">88 px</output>
@@ -72,16 +79,17 @@
       </section>
     </aside>
   </main>
-  <footer><span>画中四时</span><a href="https://github.com/yan-borui/painted-seasons" target="_blank" rel="noreferrer">项目源码</a></footer>
 
   <dialog id="help-dialog" aria-labelledby="help-heading">
-    <div class="dialog-head"><h2 id="help-heading">如何作画</h2><button class="close-dialog" type="button" aria-label="关闭使用说明">×</button></div>
-    <ol class="instructions">
-      <li><strong>先选景，再选时令。</strong>画布从夏景开始。选「秋染」，在树冠上拖动画笔，看看叶色如何变化。</li>
-      <li><strong>用不同季节接着画。</strong>笔径决定范围，浓度控制季色，柔和度让笔迹边缘自然过渡。橡皮擦回原画，撤销退回上一笔。</li>
-      <li><strong>对照，再留笺。</strong>按住原图按钮或空格可临时查看夏景。点「导出作品」添加题签和落款，保存为 PNG。</li>
-    </ol>
-    <p class="help-note">切回同一场景会带回这次的笔迹。刷新前可先导出想保留的作品。</p>
+    <div class="dialog-head"><h2 id="help-heading">作画说明</h2><button class="close-dialog" type="button" aria-label="关闭作画说明">×</button></div>
+    <div class="help-body">
+      <ol class="instructions">
+        <li><strong>在树冠上落第一笔</strong><p>点「江南溪桥」的画签，选「秋染」，沿桥边的树冠拖动。抬笔稍候，就能看清叶色。</p></li>
+        <li><strong>换色、擦除、对照</strong><p>换时令可以接着画。橡皮擦回夏景，撤销或 <kbd>Ctrl+Z</kbd> 退回上一笔。按住画布下方的原图按钮或空格，可以查看夏景原画。</p></li>
+        <li><strong>给作品落款</strong><p>点「导出作品」，挑单幅或四联，填写题签、落款，再下载 PNG。切回场景能继续本次画稿，刷新前记得导出。</p></li>
+      </ol>
+      <a class="source-link" href="https://github.com/yan-borui/painted-seasons" target="_blank" rel="noreferrer">在 GitHub 查看源码</a>
+    </div>
   </dialog>
 
   <dialog id="export-dialog" aria-labelledby="export-heading">
@@ -90,16 +98,16 @@
       <div class="preview-mat" id="preview-mat"><canvas id="print-preview" aria-label="实际导出的作品预览"></canvas><span id="export-state" role="status"></span></div>
       <div class="export-controls">
         <fieldset><legend>版式</legend><div class="format-switch">
-          <label><input type="radio" name="format" value="single" checked>单幅画笺</label>
-          <label><input type="radio" name="format" value="quad">四季四联</label>
+          <label><input type="radio" name="format" value="single" checked><i class="format-icon" aria-hidden="true"></i>单幅画笺</label>
+          <label><input type="radio" name="format" value="quad"><i class="format-icon four" aria-hidden="true"></i>四季四联</label>
         </div></fieldset>
-        <p id="format-hint" class="form-note">装裱当前画面，保留你落下的每一种季色。</p>
+        <p id="format-hint" class="form-note"></p>
         <label class="field-label" for="inscription">题签</label>
-        <input class="text-field" id="inscription" type="text" list="titles" maxlength="32" autocomplete="off">
+        <input class="text-field" id="inscription" type="text" list="titles" maxlength="32" autocomplete="off" placeholder="选题或自拟">
         <datalist id="titles"><option>春山新绿</option><option>绿荫深处</option><option>一溪秋色</option><option>小亭听雪</option><option>山中四时</option></datalist>
         <label class="field-label" for="signature">落款</label>
         <input class="text-field" id="signature" type="text" maxlength="28" placeholder="你的名字或雅号" autocomplete="off">
-        <button id="download" class="ink-button" type="button" disabled>下载 PNG</button>
+        <button id="download" class="primary-button" type="button" disabled><i class="download-icon" aria-hidden="true"></i>下载 PNG</button>
       </div>
     </div>
   </dialog>
