@@ -1,0 +1,186 @@
+{
+  "scene": "bridge",
+  "studio": "studio.js?v=24",
+  "browser": "Edg/158.0.4370.45",
+  "os": "Windows-11-10.0.26300-SP0",
+  "viewport_css_px": [
+    1440,
+    980
+  ],
+  "source_size": [
+    768,
+    768
+  ],
+  "strokes": {
+    "autumn_winter": [
+      {
+        "id": 5,
+        "season": "autumn",
+        "tool": "brush",
+        "diameter": 0.11458333333333333,
+        "strength": 0.5,
+        "softness": 0.55,
+        "points": [
+          [
+            0.13000000852799912,
+            0.3300000085279991
+          ],
+          [
+            0.3300000085279991,
+            0.4
+          ],
+          [
+            0.6,
+            0.46000001705599824
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "season": "winter",
+        "tool": "brush",
+        "diameter": 0.11458333333333333,
+        "strength": 0.5,
+        "softness": 0.55,
+        "points": [
+          [
+            0.3300000085279991,
+            0.21999999147200086
+          ],
+          [
+            0.3300000085279991,
+            0.5700000341119965
+          ]
+        ]
+      }
+    ],
+    "winter_autumn": [
+      {
+        "id": 7,
+        "season": "winter",
+        "tool": "brush",
+        "diameter": 0.11458333333333333,
+        "strength": 0.5,
+        "softness": 0.55,
+        "points": [
+          [
+            0.3300000085279991,
+            0.21999999147200086
+          ],
+          [
+            0.3300000085279991,
+            0.5700000341119965
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "season": "autumn",
+        "tool": "brush",
+        "diameter": 0.11458333333333333,
+        "strength": 0.5,
+        "softness": 0.55,
+        "points": [
+          [
+            0.13000000852799912,
+            0.3300000085279991
+          ],
+          [
+            0.3300000085279991,
+            0.4
+          ],
+          [
+            0.6,
+            0.46000001705599824
+          ]
+        ]
+      }
+    ]
+  },
+  "crop_xyxy": [
+    128,
+    188,
+    384,
+    444
+  ],
+  "modes": {
+    "direct": {
+      "overlap": {
+        "pixels": 8073,
+        "different": 7278,
+        "max_channel": 50,
+        "rgb_rmse": 10.94340737965126,
+        "at_least_3_levels": 5960
+      },
+      "one_stroke": {
+        "pixels": 52689,
+        "different": 0,
+        "max_channel": 0,
+        "rgb_rmse": 0.0,
+        "at_least_3_levels": 0
+      },
+      "untouched": {
+        "pixels": 529062,
+        "different": 0,
+        "max_channel": 0,
+        "rgb_rmse": 0.0,
+        "at_least_3_levels": 0
+      },
+      "untouched_differs_from_summer": [
+        0,
+        0
+      ],
+      "quad_different_pixels": 0,
+      "quad_bytes_equal": true,
+      "float64_prediction_error": {
+        "total_channels": 1769472,
+        "max_abs_error": 1.0,
+        "over_one_level_plus_1e_5": 0,
+        "interior_channels": 1769466,
+        "interior_max_abs_error": 1.0,
+        "interior_over_one_level_plus_1e_5": 0
+      },
+      "max_distance_from_overlap_linf_px": 0,
+      "changed_outside_figure_crop": 0
+    },
+    "pyramid": {
+      "overlap": {
+        "pixels": 8073,
+        "different": 8047,
+        "max_channel": 46,
+        "rgb_rmse": 9.723161286070383,
+        "at_least_3_levels": 7384
+      },
+      "one_stroke": {
+        "pixels": 52689,
+        "different": 5617,
+        "max_channel": 6,
+        "rgb_rmse": 0.4122615360479944,
+        "at_least_3_levels": 838
+      },
+      "untouched": {
+        "pixels": 529062,
+        "different": 0,
+        "max_channel": 0,
+        "rgb_rmse": 0.0,
+        "at_least_3_levels": 0
+      },
+      "untouched_differs_from_summer": [
+        0,
+        0
+      ],
+      "quad_different_pixels": 0,
+      "quad_bytes_equal": true,
+      "float64_prediction_error": {
+        "total_channels": 1769472,
+        "max_abs_error": 0.9998510076059027,
+        "over_one_level_plus_1e_5": 0,
+        "interior_channels": 1769466,
+        "interior_max_abs_error": 0.9998510076059027,
+        "interior_over_one_level_plus_1e_5": 0
+      },
+      "max_distance_from_overlap_linf_px": 43,
+      "changed_outside_figure_crop": 0
+    }
+  }
+}

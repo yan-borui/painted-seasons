@@ -1,0 +1,815 @@
+[
+  {
+    "config": "baseline",
+    "scene": "bridge",
+    "season": "spring",
+    "seconds": 0.8989902649773285,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3330575221655662,
+    "offsets": [
+      {
+        "correlation": 0.26005834470454836,
+        "dx": 8,
+        "dy": 2
+      },
+      {
+        "correlation": 0.49794116598520605,
+        "dx": -2,
+        "dy": -1
+      },
+      {
+        "correlation": 0.5509413301524554,
+        "dx": -3,
+        "dy": -6
+      }
+    ],
+    "max_shift_px": 8.246211251235321,
+    "foliage_projection": 0.2336556958351318
+  },
+  {
+    "config": "ImageGen",
+    "scene": "bridge",
+    "season": "spring",
+    "ssim": 0.6358284946589041,
+    "offsets": [
+      {
+        "correlation": 0.6758481423278349,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.8687067999896159,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.8203242404878479,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "bridge",
+    "season": "autumn",
+    "seconds": 0.2427048170939088,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3290723332735475,
+    "offsets": [
+      {
+        "correlation": 0.21179938130692588,
+        "dx": -6,
+        "dy": -10
+      },
+      {
+        "correlation": 0.40017664133089215,
+        "dx": -10,
+        "dy": 2
+      },
+      {
+        "correlation": 0.5522266478622351,
+        "dx": 2,
+        "dy": 2
+      }
+    ],
+    "max_shift_px": 11.661903789690601,
+    "foliage_projection": 0.32856131795243537
+  },
+  {
+    "config": "ImageGen",
+    "scene": "bridge",
+    "season": "autumn",
+    "ssim": 0.7302989110291448,
+    "offsets": [
+      {
+        "correlation": 0.7967287272922103,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.9160416409064199,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.8252418660075216,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "bridge",
+    "season": "winter",
+    "seconds": 0.2438124209875241,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3287325910913275,
+    "offsets": [
+      {
+        "correlation": 0.23672696412466712,
+        "dx": -6,
+        "dy": -10
+      },
+      {
+        "correlation": 0.3829961830945846,
+        "dx": -9,
+        "dy": 2
+      },
+      {
+        "correlation": 0.5957808400260449,
+        "dx": 2,
+        "dy": 2
+      }
+    ],
+    "max_shift_px": 11.661903789690601,
+    "foliage_projection": 0.26419700429514686
+  },
+  {
+    "config": "ImageGen",
+    "scene": "bridge",
+    "season": "winter",
+    "ssim": 0.5660298282217862,
+    "offsets": [
+      {
+        "correlation": 0.2857371286259242,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.49967385417013305,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.7628018328535449,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "pavilion",
+    "season": "spring",
+    "seconds": 0.2443632399663329,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.37934928791128003,
+    "offsets": [
+      {
+        "correlation": 0.34145326926834735,
+        "dx": 10,
+        "dy": -2
+      },
+      {
+        "correlation": 0.38264238304544285,
+        "dx": -1,
+        "dy": 9
+      },
+      {
+        "correlation": 0.4620760024407545,
+        "dx": 4,
+        "dy": -3
+      }
+    ],
+    "max_shift_px": 10.198039027185569,
+    "foliage_projection": 0.276850689402987
+  },
+  {
+    "config": "ImageGen",
+    "scene": "pavilion",
+    "season": "spring",
+    "ssim": 0.7339782158834826,
+    "offsets": [
+      {
+        "correlation": 0.7715736858450313,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.7600905816351737,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.9047366333770782,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "pavilion",
+    "season": "autumn",
+    "seconds": 0.24163905496243387,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.38165603352259186,
+    "offsets": [
+      {
+        "correlation": 0.409697741051853,
+        "dx": 10,
+        "dy": -3
+      },
+      {
+        "correlation": 0.3342269509227012,
+        "dx": -6,
+        "dy": 10
+      },
+      {
+        "correlation": 0.4640708727363779,
+        "dx": 4,
+        "dy": -3
+      }
+    ],
+    "max_shift_px": 11.661903789690601,
+    "foliage_projection": 0.4193073514791639
+  },
+  {
+    "config": "ImageGen",
+    "scene": "pavilion",
+    "season": "autumn",
+    "ssim": 0.8094902057078035,
+    "offsets": [
+      {
+        "correlation": 0.7788891379108874,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.7369115122731468,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.9314653423142587,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "pavilion",
+    "season": "winter",
+    "seconds": 0.24186337098944932,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3795751239155968,
+    "offsets": [
+      {
+        "correlation": 0.35129040737507866,
+        "dx": 10,
+        "dy": -2
+      },
+      {
+        "correlation": 0.39990535813059536,
+        "dx": 2,
+        "dy": 3
+      },
+      {
+        "correlation": 0.40436551325052844,
+        "dx": 5,
+        "dy": -3
+      }
+    ],
+    "max_shift_px": 10.198039027185569,
+    "foliage_projection": 0.14489045564118658
+  },
+  {
+    "config": "ImageGen",
+    "scene": "pavilion",
+    "season": "winter",
+    "ssim": 0.4477981696956625,
+    "offsets": [
+      {
+        "correlation": 0.3547531340865383,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.4594184409071703,
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "correlation": 0.6919026432552996,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 1.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "temple",
+    "season": "spring",
+    "seconds": 0.24289077997673303,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3225238992829103,
+    "offsets": [
+      {
+        "correlation": 0.6485055438146136,
+        "dx": 2,
+        "dy": 1
+      },
+      {
+        "correlation": 0.34458173613689214,
+        "dx": -10,
+        "dy": 1
+      },
+      {
+        "correlation": 0.6054441951740825,
+        "dx": -10,
+        "dy": 3
+      }
+    ],
+    "max_shift_px": 10.44030650891055,
+    "foliage_projection": 0.21373589810716576
+  },
+  {
+    "config": "ImageGen",
+    "scene": "temple",
+    "season": "spring",
+    "ssim": 0.6802043444718238,
+    "offsets": [
+      {
+        "correlation": 0.8905929722812226,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.8463738275371141,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.9004744461645592,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "temple",
+    "season": "autumn",
+    "seconds": 0.2411230819998309,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3155942010012487,
+    "offsets": [
+      {
+        "correlation": 0.6750839948835285,
+        "dx": 5,
+        "dy": 1
+      },
+      {
+        "correlation": 0.28826401001723245,
+        "dx": -10,
+        "dy": 7
+      },
+      {
+        "correlation": 0.6511735911657341,
+        "dx": -8,
+        "dy": 5
+      }
+    ],
+    "max_shift_px": 12.206555615733702,
+    "foliage_projection": 0.20207731612412558
+  },
+  {
+    "config": "ImageGen",
+    "scene": "temple",
+    "season": "autumn",
+    "ssim": 0.7260071701604724,
+    "offsets": [
+      {
+        "correlation": 0.8954920577435354,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.8363998381980651,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.6814990515945523,
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 0.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "baseline",
+    "scene": "temple",
+    "season": "winter",
+    "seconds": 0.24435673793777823,
+    "peak_allocated_mib": 5914.97265625,
+    "peak_reserved_mib": 6880.0,
+    "ssim": 0.3180821964364086,
+    "offsets": [
+      {
+        "correlation": 0.6089956281304336,
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "correlation": 0.26278707932273615,
+        "dx": -9,
+        "dy": -1
+      },
+      {
+        "correlation": 0.719038264448732,
+        "dx": -10,
+        "dy": 5
+      }
+    ],
+    "max_shift_px": 11.180339887498949,
+    "foliage_projection": 0.2454357979610951
+  },
+  {
+    "config": "ImageGen",
+    "scene": "temple",
+    "season": "winter",
+    "ssim": 0.5931800753684935,
+    "offsets": [
+      {
+        "correlation": 0.6679914738883864,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.31885156253997293,
+        "dx": 1,
+        "dy": 3
+      },
+      {
+        "correlation": 0.0712009257030337,
+        "dx": 8,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 8.0,
+    "foliage_projection": 1.0
+  },
+  {
+    "config": "early",
+    "scene": "bridge",
+    "season": "spring",
+    "seconds": 0.7089877009857446,
+    "peak_allocated_mib": 5916.97265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.3390517608475138,
+    "offsets": [
+      {
+        "correlation": 0.2894250217886855,
+        "dx": 8,
+        "dy": 3
+      },
+      {
+        "correlation": 0.48696975463004444,
+        "dx": 5,
+        "dy": -2
+      },
+      {
+        "correlation": 0.6080379704352982,
+        "dx": 2,
+        "dy": 1
+      }
+    ],
+    "max_shift_px": 8.54400374531753,
+    "foliage_projection": 0.14202608024973537
+  },
+  {
+    "config": "early",
+    "scene": "bridge",
+    "season": "autumn",
+    "seconds": 0.2420196479652077,
+    "peak_allocated_mib": 5916.97265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.3385761339742315,
+    "offsets": [
+      {
+        "correlation": 0.26416060282921056,
+        "dx": 7,
+        "dy": 3
+      },
+      {
+        "correlation": 0.45655676466451645,
+        "dx": -2,
+        "dy": 0
+      },
+      {
+        "correlation": 0.6049549457104043,
+        "dx": 2,
+        "dy": 1
+      }
+    ],
+    "max_shift_px": 7.615773105863909,
+    "foliage_projection": 0.2654271978372323
+  },
+  {
+    "config": "early",
+    "scene": "bridge",
+    "season": "winter",
+    "seconds": 0.24307089496869594,
+    "peak_allocated_mib": 5916.97265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.33683266258490796,
+    "offsets": [
+      {
+        "correlation": 0.29762528578913666,
+        "dx": 6,
+        "dy": 4
+      },
+      {
+        "correlation": 0.5081819330454542,
+        "dx": -1,
+        "dy": -1
+      },
+      {
+        "correlation": 0.633118524555349,
+        "dx": 2,
+        "dy": 0
+      }
+    ],
+    "max_shift_px": 7.211102550927978,
+    "foliage_projection": 0.15685290852471528
+  },
+  {
+    "config": "late",
+    "scene": "bridge",
+    "season": "spring",
+    "seconds": 0.7268293070374057,
+    "peak_allocated_mib": 5923.80078125,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.32742689210370196,
+    "offsets": [
+      {
+        "correlation": 0.2783281217633541,
+        "dx": 0,
+        "dy": 6
+      },
+      {
+        "correlation": 0.47150266359407467,
+        "dx": -4,
+        "dy": 0
+      },
+      {
+        "correlation": 0.541977766650399,
+        "dx": 3,
+        "dy": 3
+      }
+    ],
+    "max_shift_px": 6.0,
+    "foliage_projection": 0.2863201844388232
+  },
+  {
+    "config": "late",
+    "scene": "bridge",
+    "season": "autumn",
+    "seconds": 0.24153981602285057,
+    "peak_allocated_mib": 5923.80078125,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.323146447050556,
+    "offsets": [
+      {
+        "correlation": 0.28719012139751265,
+        "dx": 6,
+        "dy": 5
+      },
+      {
+        "correlation": 0.47812766595053946,
+        "dx": -2,
+        "dy": -1
+      },
+      {
+        "correlation": 0.556442804757254,
+        "dx": -3,
+        "dy": -5
+      }
+    ],
+    "max_shift_px": 7.810249675906654,
+    "foliage_projection": 0.415628468756418
+  },
+  {
+    "config": "late",
+    "scene": "bridge",
+    "season": "winter",
+    "seconds": 0.24212875496596098,
+    "peak_allocated_mib": 5923.80078125,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.3236646408627812,
+    "offsets": [
+      {
+        "correlation": 0.3198281815115166,
+        "dx": 3,
+        "dy": 3
+      },
+      {
+        "correlation": 0.5007486182324725,
+        "dx": -6,
+        "dy": 2
+      },
+      {
+        "correlation": 0.5622441751407775,
+        "dx": -3,
+        "dy": -6
+      }
+    ],
+    "max_shift_px": 6.708203932499369,
+    "foliage_projection": 0.36911293291722724
+  },
+  {
+    "config": "scaled",
+    "scene": "bridge",
+    "season": "spring",
+    "seconds": 0.7342543170088902,
+    "peak_allocated_mib": 5914.33203125,
+    "peak_reserved_mib": 6864.0,
+    "ssim": 0.3287195798202443,
+    "offsets": [
+      {
+        "correlation": 0.22206725597780372,
+        "dx": -2,
+        "dy": 10
+      },
+      {
+        "correlation": 0.42377250903333946,
+        "dx": -9,
+        "dy": 2
+      },
+      {
+        "correlation": 0.5356236012470131,
+        "dx": -3,
+        "dy": -6
+      }
+    ],
+    "max_shift_px": 10.198039027185569,
+    "foliage_projection": 0.28650132532334
+  },
+  {
+    "config": "scaled",
+    "scene": "bridge",
+    "season": "autumn",
+    "seconds": 0.2429606979712844,
+    "peak_allocated_mib": 5914.33203125,
+    "peak_reserved_mib": 6864.0,
+    "ssim": 0.32581938496546914,
+    "offsets": [
+      {
+        "correlation": 0.2012996224475409,
+        "dx": 4,
+        "dy": 4
+      },
+      {
+        "correlation": 0.38705190190144934,
+        "dx": 1,
+        "dy": 1
+      },
+      {
+        "correlation": 0.48874632319757294,
+        "dx": 2,
+        "dy": 2
+      }
+    ],
+    "max_shift_px": 5.656854249492381,
+    "foliage_projection": 0.36924228586695385
+  },
+  {
+    "config": "scaled",
+    "scene": "bridge",
+    "season": "winter",
+    "seconds": 0.24155180109664798,
+    "peak_allocated_mib": 5914.33203125,
+    "peak_reserved_mib": 6864.0,
+    "ssim": 0.323621331297158,
+    "offsets": [
+      {
+        "correlation": 0.2844834864566409,
+        "dx": 1,
+        "dy": 5
+      },
+      {
+        "correlation": 0.4831579332692391,
+        "dx": -4,
+        "dy": 1
+      },
+      {
+        "correlation": 0.5720005452952616,
+        "dx": 1,
+        "dy": -4
+      }
+    ],
+    "max_shift_px": 5.0990195135927845,
+    "foliage_projection": 0.33075029269744205
+  },
+  {
+    "config": "seed",
+    "scene": "bridge",
+    "season": "spring",
+    "seconds": 0.7314520699437708,
+    "peak_allocated_mib": 5923.72265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.33039410403332425,
+    "offsets": [
+      {
+        "correlation": 0.18365309956724118,
+        "dx": -3,
+        "dy": -10
+      },
+      {
+        "correlation": 0.4971630478790653,
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "correlation": 0.5719716498061806,
+        "dx": -4,
+        "dy": -10
+      }
+    ],
+    "max_shift_px": 10.770329614269007,
+    "foliage_projection": 0.17910336581227726
+  },
+  {
+    "config": "seed",
+    "scene": "bridge",
+    "season": "autumn",
+    "seconds": 0.24312895897310227,
+    "peak_allocated_mib": 5923.72265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.3279673419956917,
+    "offsets": [
+      {
+        "correlation": 0.1778437867186266,
+        "dx": -10,
+        "dy": -10
+      },
+      {
+        "correlation": 0.4999328741620245,
+        "dx": -1,
+        "dy": 1
+      },
+      {
+        "correlation": 0.5348248575987703,
+        "dx": -3,
+        "dy": -10
+      }
+    ],
+    "max_shift_px": 14.142135623730951,
+    "foliage_projection": 0.2571441774811452
+  },
+  {
+    "config": "seed",
+    "scene": "bridge",
+    "season": "winter",
+    "seconds": 0.2418557299533859,
+    "peak_allocated_mib": 5923.72265625,
+    "peak_reserved_mib": 6860.0,
+    "ssim": 0.3287550313568832,
+    "offsets": [
+      {
+        "correlation": 0.15400033848787967,
+        "dx": 9,
+        "dy": 6
+      },
+      {
+        "correlation": 0.49771953659519896,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "correlation": 0.5824924160516912,
+        "dx": -4,
+        "dy": -10
+      }
+    ],
+    "max_shift_px": 10.816653826391969,
+    "foliage_projection": 0.24099512243314006
+  }
+]

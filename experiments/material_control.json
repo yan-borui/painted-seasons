@@ -1,0 +1,297 @@
+{
+  "grid_px": 768,
+  "bottleneck_px": 512,
+  "down": "Lanczos",
+  "up": "Lanczos",
+  "webp_quality": 95,
+  "webp_method": 6,
+  "pillow": "12.2.0",
+  "webp": "1.6.0",
+  "rows": [
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "ssim": 0.6474382727129578,
+      "offsets": [
+        {
+          "correlation": 0.6794221332426681,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8536853020983572,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8173653694837011,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0017845695374799
+    },
+    {
+      "scene": "bridge",
+      "season": "summer",
+      "ssim": 0.9029097819804549,
+      "offsets": [
+        {
+          "correlation": 0.9179105142610138,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.9271200331197483,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.9193721512274373,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "ssim": 0.7421009637298971,
+      "offsets": [
+        {
+          "correlation": 0.7932057596803548,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8793454656118443,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8261042352699796,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0011371183448254
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "ssim": 0.5699080355904058,
+      "offsets": [
+        {
+          "correlation": 0.24958217732987595,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.4783875522165585,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.7479684320390602,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0012165773946238
+    },
+    {
+      "scene": "temple",
+      "season": "spring",
+      "ssim": 0.6832794493819906,
+      "offsets": [
+        {
+          "correlation": 0.8825592636078385,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.837020742155073,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.900985728508719,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0017600189399434
+    },
+    {
+      "scene": "temple",
+      "season": "summer",
+      "ssim": 0.9171306462303613,
+      "offsets": [
+        {
+          "correlation": 0.9461226016181472,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.9196316118986244,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.9553827468363856,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0
+    },
+    {
+      "scene": "temple",
+      "season": "autumn",
+      "ssim": 0.7467885484066945,
+      "offsets": [
+        {
+          "correlation": 0.8905596869193142,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8351328988446819,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.7058395027798751,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0015565260517443
+    },
+    {
+      "scene": "temple",
+      "season": "winter",
+      "ssim": 0.6064387565207431,
+      "offsets": [
+        {
+          "correlation": 0.6612687362679912,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.32217770920230693,
+          "dx": 2,
+          "dy": 3
+        },
+        {
+          "correlation": 0.07325411181737557,
+          "dx": -1,
+          "dy": 1
+        }
+      ],
+      "max_shift_px": 3.605551275463989,
+      "foliage_projection": 1.0013147047532287
+    },
+    {
+      "scene": "pavilion",
+      "season": "spring",
+      "ssim": 0.7280667844760984,
+      "offsets": [
+        {
+          "correlation": 0.7227456978349163,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.7615169962709238,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8649005166279654,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0029098222495967
+    },
+    {
+      "scene": "pavilion",
+      "season": "summer",
+      "ssim": 0.90286898163152,
+      "offsets": [
+        {
+          "correlation": 0.8778653039702018,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8726178781140874,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.9247103901265344,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0
+    },
+    {
+      "scene": "pavilion",
+      "season": "autumn",
+      "ssim": 0.8094265362069409,
+      "offsets": [
+        {
+          "correlation": 0.7642439982498624,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.7467038773046331,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "correlation": 0.8862174596595419,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 0.0,
+      "foliage_projection": 1.0017715896773494
+    },
+    {
+      "scene": "pavilion",
+      "season": "winter",
+      "ssim": 0.46981371241222397,
+      "offsets": [
+        {
+          "correlation": 0.38102149847895905,
+          "dx": -6,
+          "dy": 3
+        },
+        {
+          "correlation": 0.4608954585699288,
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "correlation": 0.6972066027362891,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "max_shift_px": 6.708203932499369,
+      "foliage_projection": 1.002072921840702
+    }
+  ]
+}

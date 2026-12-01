@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -48,7 +49,11 @@ def main():
         help="Default: generate all scenes",
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--t-start", type=float, default=CONFIG["t_start"])
+    parser.add_argument("--step-scale", type=float, default=CONFIG["step_scale"])
     args = parser.parse_args()
+    config = dict(CONFIG, t_start=args.t_start, step_scale=args.step_scale)
+    started = time.perf_counter()
     upstream = args.upstream.resolve()
     if not (upstream / "pipeline_chord.py").is_file():
         parser.error("--upstream must contain the official pipeline_chord.py")
@@ -72,7 +77,7 @@ def main():
 
     pipeline = ChordEditPipeline.from_local_weights(
         component_paths=components,
-        default_edit_config=CONFIG,
+        default_edit_config=config,
         device="cuda",
         torch_dtype=torch.float32,
         compute_dtype=torch.float32,
@@ -98,6 +103,7 @@ def main():
                 original = source.convert("RGB")
             (folder / "summer.webp").write_bytes(summer.read_bytes())
             prompts = {}
+            measurements = {}
             composition = scene["compositionPrompt"]
             source_prompt = (
                 composition
@@ -105,13 +111,22 @@ def main():
             )
             for season, edit in EDITS.items():
                 target = f"{composition} {edit} {COMPOSITION}"
+                torch.cuda.synchronize()
+                torch.cuda.reset_peak_memory_stats()
+                before = time.perf_counter()
                 result = pipeline(
                     image=original,
                     source_prompt=source_prompt,
                     target_prompt=target,
                     seed=args.seed,
-                    edit_config=CONFIG,
+                    edit_config=config,
                 ).images[0]
+                torch.cuda.synchronize()
+                measurements[season] = dict(
+                    seconds=time.perf_counter() - before,
+                    peak_allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
+                    peak_reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
+                )
                 result.resize(original.size, Image.Resampling.LANCZOS).save(
                     folder / f"{season}.webp",
                     format="WEBP",
@@ -125,7 +140,8 @@ def main():
                 "upstream_revision": revision or None,
                 "model": "stabilityai/sd-turbo",
                 "seed": args.seed,
-                "parameters": CONFIG,
+                "parameters": config,
+                "measurements": measurements,
                 "inference_size": 512,
                 "output_size": list(original.size),
                 "source_prompt": source_prompt,
@@ -136,6 +152,10 @@ def main():
                 encoding="utf-8",
             )
             folder.rename(destination / scene["id"])
+    (destination / "timing.json").write_text(
+        json.dumps({"wall_seconds": time.perf_counter() - started}) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

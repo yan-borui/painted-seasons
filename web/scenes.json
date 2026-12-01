@@ -3,20 +3,23 @@
     "id": "bridge",
     "name": "江南溪桥",
     "hint": "在桥边的树冠上拖动，看看叶色的变化。",
+    "titles": { "spring": "溪桥春色", "summer": "溪桥清夏", "autumn": "一溪秋色", "winter": "溪桥初雪", "mixed": "溪山小景", "quad": "一溪四时" },
     "focus": "36% 46%",
     "compositionPrompt": "A traditional Chinese pale-color ink landscape album leaf painted on warm ivory xuan paper. A single low stone arch bridge crosses a quiet Jiangnan stream, with a large deciduous tree on the near bank, fine ink outlines and distant misty hills."
   },
   {
     "id": "temple",
     "name": "山间古寺",
-    "hint": "沿着石阶，给古寺旁的树林换季。",
+    "hint": "沿两重屋檐或左下的石阶走一笔，留住两旁的树荫。",
+    "titles": { "spring": "古寺新绿", "summer": "山寺清夏", "autumn": "山寺秋深", "winter": "山寺初雪", "mixed": "古寺山色", "quad": "山中四时" },
     "focus": "48% 53%",
     "compositionPrompt": "A traditional Chinese pale-color ink landscape album leaf on ivory xuan paper. An old mountain temple with tiled eaves sits among deciduous trees, a stone stairway leads uphill through the valley, and blue-gray mountains recede in mist."
   },
   {
     "id": "pavilion",
     "name": "湖畔小亭",
-    "hint": "试着为小亭旁的枝叶添一层季色。",
+    "hint": "刷过左侧湖心的小洲或亭旁的柳枝，留一片夏日湖水。",
+    "titles": { "spring": "亭畔春色", "summer": "湖亭清夏", "autumn": "亭畔秋色", "winter": "小亭听雪", "mixed": "湖亭小景", "quad": "湖亭四时" },
     "focus": "48% 60%",
     "compositionPrompt": "A traditional Chinese pale-color ink landscape album leaf on ivory xuan paper. A small open lakeside pavilion stands on a tree-lined shore, with a broad still lake, faint reflections and distant islets."
   }

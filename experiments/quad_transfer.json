@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-01",
+  "environment": "Windows 11 build 26300, i7-1355U, Iris Xe, Edge Edg/158.0.4370.45",
+  "versions": {
+    "full": {
+      "studio": 8,
+      "worker": 6,
+      "renderer": 6,
+      "sheet": 3
+    },
+    "regional": {
+      "studio": 9,
+      "worker": 7,
+      "renderer": 7,
+      "sheet": 4
+    },
+    "handshake": 3
+  },
+  "method": "Use the official verify_studio.py --history scenario in both builds. Read only the lengths of the four transferred ArrayBuffers. Pixels are 8-bit RGBA, MiB = 2^20 bytes. Compare actual PNG downloads at their original dimensions in all four channels.",
+  "wire_payloads": {
+    "one_stroke_pyramid": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 171,
+          "top": 232,
+          "right": 292,
+          "bottom": 321
+        },
+        "bytes_spring_summer_autumn_winter": [
+          43076,
+          2359296,
+          43076,
+          43076
+        ],
+        "total_bytes": 2488524
+      },
+      "percent_reduction": 73.631
+    },
+    "five_strokes_pyramid": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 444
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1363968,
+          2359296,
+          1363968,
+          1363968
+        ],
+        "total_bytes": 6451200
+      },
+      "percent_reduction": 31.641
+    },
+    "five_strokes_direct": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 444
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1363968,
+          2359296,
+          1363968,
+          1363968
+        ],
+        "total_bytes": 6451200
+      },
+      "percent_reduction": 31.641
+    },
+    "blank_full_seasons": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "percent_reduction": 0.0
+    }
+  },
+  "paired_downloads": {
+    "verify_single.png": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_single.png": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_direct_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_blank_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    }
+  },
+  "paired_layout": {
+    "method": "In one current Edge session, visit the five-stroke bridge. Alternate between quad requests with and without acceptsQuadRegion while using the same renderer and material cache. Time from selecting quad until download is enabled. Return to single after each measurement. One pair for warmup and six measured pairs with three pairs in each order. Excludes PNG encoding.",
+    "pairs": [
+      [
+        {
+          "request": "regional",
+          "ms": 219.8,
+          "bytes": 6451200
+        },
+        {
+          "request": "full",
+          "ms": 153,
+          "bytes": 9437184
+        }
+      ],
+      [
+        {
+          "request": "full",
+          "ms": 171.3,
+          "bytes": 9437184
+        },
+        {
+          "request": "regional",
+          "ms": 130,
+          "bytes": 6451200
+        }
+      ],
+      [
+        {
+          "request": "regional",
+          "ms": 321.1,
+          "bytes": 6451200
+        },
+        {
+          "request": "full",
+          "ms": 368.9,
+          "bytes": 9437184
+        }
+      ],
+      [
+        {
+          "request": "full",
+          "ms": 278.7,
+          "bytes": 9437184
+        },
+        {
+          "request": "regional",
+          "ms": 296.4,
+          "bytes": 6451200
+        }
+      ],
+      [
+        {
+          "request": "regional",
+          "ms": 378.7,
+          "bytes": 6451200
+        },
+        {
+          "request": "full",
+          "ms": 396.4,
+          "bytes": 9437184
+        }
+      ],
+      [
+        {
+          "request": "full",
+          "ms": 337.5,
+          "bytes": 9437184
+        },
+        {
+          "request": "regional",
+          "ms": 349.9,
+          "bytes": 6451200
+        }
+      ]
+    ],
+    "median_ms": {
+      "full": 308.1,
+      "regional": 308.8
+    },
+    "same_session_five_stroke_png_byte_identical": true
+  },
+  "memory": {
+    "method": "Separate verify_studio.py --memory runs with no pixel reads or message instrumentation. Three new Edge profiles for each build. Values are for the whole process tree.",
+    "full": [
+      {
+        "samples": 44,
+        "available_before_edge_mib": 1656.1,
+        "single_download_private_ws_mib": 448.1,
+        "quad_download_private_ws_mib": 516.4,
+        "maximum_sampled_private_ws_mib": 530.1,
+        "private_ws_phase": "idle_2s",
+        "maximum_sampled_private_commit_mib": 722.1
+      },
+      {
+        "samples": 44,
+        "available_before_edge_mib": 1704.2,
+        "single_download_private_ws_mib": 465.2,
+        "quad_download_private_ws_mib": 552.2,
+        "maximum_sampled_private_ws_mib": 552.7,
+        "private_ws_phase": "close_sheet",
+        "maximum_sampled_private_commit_mib": 738.3
+      },
+      {
+        "samples": 45,
+        "available_before_edge_mib": 1759.2,
+        "single_download_private_ws_mib": 455.2,
+        "quad_download_private_ws_mib": 513.3,
+        "maximum_sampled_private_ws_mib": 528.9,
+        "private_ws_phase": "idle_2s",
+        "maximum_sampled_private_commit_mib": 719.5
+      }
+    ],
+    "regional": [
+      {
+        "samples": 46,
+        "available_before_edge_mib": 1892.6,
+        "single_download_private_ws_mib": 474.8,
+        "quad_download_private_ws_mib": 560.3,
+        "maximum_sampled_private_ws_mib": 560.4,
+        "private_ws_phase": "close_sheet",
+        "maximum_sampled_private_commit_mib": 753.9
+      },
+      {
+        "samples": 53,
+        "available_before_edge_mib": 1921.6,
+        "single_download_private_ws_mib": 466.1,
+        "quad_download_private_ws_mib": 519.2,
+        "maximum_sampled_private_ws_mib": 540.1,
+        "private_ws_phase": "idle_2s",
+        "maximum_sampled_private_commit_mib": 726.3
+      },
+      {
+        "samples": 55,
+        "available_before_edge_mib": 1899.3,
+        "single_download_private_ws_mib": 448.7,
+        "quad_download_private_ws_mib": 500.0,
+        "maximum_sampled_private_ws_mib": 527.4,
+        "private_ws_phase": "idle_2s",
+        "maximum_sampled_private_commit_mib": 714.3
+      }
+    ],
+    "full_samples": "verify_memory_full_panels.json",
+    "regional_samples": "verify_memory.json"
+  },
+  "historical_standard_export_private_commit_mib": 721.3,
+  "mixed_versions": {
+    "old-page": {
+      "browser": "Edg/158.0.4370.45",
+      "unit_checks": {
+        "empty": true,
+        "different": true,
+        "lowStrength": true,
+        "range": true,
+        "erased": true
+      },
+      "errors": [],
+      "one_stroke_quad_message": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "downloads": {
+        "single": [
+          880,
+          964
+        ],
+        "quad": [
+          2010,
+          685
+        ]
+      },
+      "pngs_byte_identical_to_current": {
+        "verify_single.png": true,
+        "verify_quad.png": true,
+        "verify_inscribed_single.png": true,
+        "verify_inscribed_quad.png": true
+      }
+    },
+    "old-worker": {
+      "browser": "Edg/158.0.4370.45",
+      "unit_checks": {
+        "empty": true,
+        "different": true,
+        "lowStrength": true,
+        "range": true,
+        "erased": true
+      },
+      "errors": [],
+      "one_stroke_quad_message": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "downloads": {
+        "single": [
+          880,
+          964
+        ],
+        "quad": [
+          2010,
+          685
+        ]
+      },
+      "pngs_byte_identical_to_current": {
+        "verify_single.png": true,
+        "verify_quad.png": true,
+        "verify_inscribed_single.png": true,
+        "verify_inscribed_quad.png": true
+      }
+    }
+  }
+}

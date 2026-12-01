@@ -1,0 +1,86 @@
+{
+  "size_px": 768,
+  "diameter_fraction": 0.18,
+  "strength": 1,
+  "softness": 0.25,
+  "crop_selection": "Fixed from the summer artwork and stroke geometry. Half-open original pixel coordinates.",
+  "band": "Right and down pairs with both endpoints in the specified rectangle and first weight strictly between 0.05 and 0.95. Use original floating-point weights.",
+  "comparison": "RMSE per RGB channel. Lower, tied and higher compare the three-channel sum of squared residuals per pair, with ties within 1e-9 squared code values.",
+  "scenes": {
+    "bridge": {
+      "season": "autumn",
+      "crop_xyxy": [
+        398,
+        258,
+        508,
+        326
+      ],
+      "crop": {
+        "pairs": 2973,
+        "direct_rmse": 2.461803610562692,
+        "five_rmse": 1.7898562341506892,
+        "five_lower": 2316,
+        "tied": 169,
+        "five_higher": 488
+      },
+      "whole_band": {
+        "pairs": 28520,
+        "direct_rmse": 2.196179086447852,
+        "five_rmse": 1.7259233607493116,
+        "five_lower": 20543,
+        "tied": 2152,
+        "five_higher": 5825
+      }
+    },
+    "temple": {
+      "season": "winter",
+      "crop_xyxy": [
+        498,
+        325,
+        608,
+        393
+      ],
+      "crop": {
+        "pairs": 2775,
+        "direct_rmse": 2.6501848151334664,
+        "five_rmse": 2.0933045459356645,
+        "five_lower": 1582,
+        "tied": 397,
+        "five_higher": 796
+      },
+      "whole_band": {
+        "pairs": 23088,
+        "direct_rmse": 2.0651671096785718,
+        "five_rmse": 1.6074995961498881,
+        "five_lower": 14087,
+        "tied": 2791,
+        "five_higher": 6210
+      }
+    },
+    "pavilion": {
+      "season": "spring",
+      "crop_xyxy": [
+        251,
+        516,
+        361,
+        584
+      ],
+      "crop": {
+        "pairs": 1814,
+        "direct_rmse": 0.7990253413172639,
+        "five_rmse": 0.7060627088057149,
+        "five_lower": 805,
+        "tied": 443,
+        "five_higher": 566
+      },
+      "whole_band": {
+        "pairs": 24752,
+        "direct_rmse": 0.9684415018137829,
+        "five_rmse": 0.8184425344161953,
+        "five_lower": 11309,
+        "tied": 5934,
+        "five_higher": 7509
+      }
+    }
+  }
+}

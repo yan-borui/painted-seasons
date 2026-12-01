@@ -1,0 +1,2818 @@
+{
+  "method": "Render direct, three and five levels with the studio's blend functions and the same stroke and masks. Compare the archived full-strength ablation, then set full strength and 55% softness at four native brush widths. Colour is measured on byte-valued RGB output. No new timing samples are taken.",
+  "gradients": "RGB channel RMSE of the difference from the average-weight seasonal and summer gradients. Measure right/down pairs on the whole image, pairs crossing from zero to positive weight (rim), and pairs starting at 0.05 < w < 0.95 (band). OutsideMax compares to summer at w=0.",
+  "matched_core_method": "For each full-strength five-level stroke, fit the direct slider on w=1 RGB pixels. Choose the closest actual 8-bit core projection from the bracketing integer percentages, preferring the lower on ties. Both outputs use the original 0.05 < w < 0.95 pair selection and the same reference gradients, weighted by the midpoint of the fitted direct mask. coreDifferenceRms is the RGB RMSE between the two outputs on w=1.",
+  "core": "Core pixels have seasonal weight exactly one in a single full-strength stroke. targetErrorRms is RGB RMSE against the seasonal image. targetChangeRms is seasonal versus summer. projectedChange is the dot product of (output-summer) with (season-summer) divided by the squared norm of (season-summer), across all core RGB channels.",
+  "timing_source": "metrics_blend.json, ten full-frame render samples per configuration; P95 is the largest of ten.",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.10",
+    "pillow": "12.2.0",
+    "webp": "1.6.0",
+    "node": "v26.13.0"
+  },
+  "figure": {
+    "scene": "bridge",
+    "centre": "second archived stroke vertex",
+    "crop_xyxy": [
+      213,
+      285,
+      293,
+      329
+    ],
+    "nearest_neighbour_zoom": 4
+  },
+  "archive_rows": 54,
+  "maximum_archived_band_difference": 5.684341886080802e-14,
+  "ablation_five_lower_than_three": {
+    "band": 18,
+    "rim": 6,
+    "whole": 12,
+    "archived_median_ms": 5
+  },
+  "native_widths": {
+    "conditions": 12,
+    "five_lower_band": 12,
+    "five_further_from_target_in_core": 12
+  },
+  "rows": [
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.7052185303242877,
+          "rim": 26.58073569148963,
+          "band": 21.07286439824566,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16360,
+            "targetChangeRms": 41.29761064107434,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 12.861099999999993,
+          "archived_p95_ms": 15.991800000000012
+        },
+        "three": {
+          "whole": 1.1309973332768977,
+          "rim": 19.347983510135272,
+          "band": 12.970864593110193,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16360,
+            "targetChangeRms": 41.29761064107434,
+            "targetErrorRms": 3.7374402547334067,
+            "projectedChange": 0.9699444764607625
+          },
+          "archived_median_ms": 20.103499999999997,
+          "archived_p95_ms": 24.280399999999986
+        },
+        "five": {
+          "whole": 1.0770060454665498,
+          "rim": 18.879629709643257,
+          "band": 12.691425305173276,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16360,
+            "targetChangeRms": 41.29761064107434,
+            "targetErrorRms": 7.9150453021627944,
+            "projectedChange": 0.8772166428715582
+          },
+          "archived_median_ms": 20.207199999999943,
+          "archived_p95_ms": 24.11929999999984
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 88,
+        "directCoreProjection": 0.879969959947353,
+        "bracketingControls": [
+          {
+            "percent": 87,
+            "projection": 0.8701428252470483
+          },
+          {
+            "percent": 88,
+            "projection": 0.879969959947353
+          }
+        ],
+        "coreDifferenceRms": 6.085662603493016,
+        "bandPairs": 538,
+        "directBandRms": 18.53179863432507,
+        "fiveBandRms": 12.705014350825895
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.634714921003036,
+          "rim": 0.507635507277258,
+          "band": 3.9688026933032083,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11830,
+            "targetChangeRms": 41.81706224549517,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 13.27460000000002,
+          "archived_p95_ms": 16.52329999999995
+        },
+        "three": {
+          "whole": 0.557149587485203,
+          "rim": 0.7980264074965566,
+          "band": 3.0939296269704233,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11830,
+            "targetChangeRms": 41.81706224549517,
+            "targetErrorRms": 0.9560060621516309,
+            "projectedChange": 0.9927842621019749
+          },
+          "archived_median_ms": 19.104950000000088,
+          "archived_p95_ms": 32.722099999999955
+        },
+        "five": {
+          "whole": 0.5829048203921336,
+          "rim": 1.6913113811022291,
+          "band": 2.682741964933875,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11830,
+            "targetChangeRms": 41.81706224549517,
+            "targetErrorRms": 6.5168745134074495,
+            "projectedChange": 0.8926393237557589
+          },
+          "archived_median_ms": 17.162450000000035,
+          "archived_p95_ms": 20.971900000000005
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 89,
+        "directCoreProjection": 0.8897028514950673,
+        "bracketingControls": [
+          {
+            "percent": 89,
+            "projection": 0.8897028514950673
+          },
+          {
+            "percent": 90,
+            "projection": 0.8989698563721559
+          }
+        ],
+        "coreDifferenceRms": 4.7326762885360125,
+        "bandPairs": 7116,
+        "directBandRms": 3.5365783961797215,
+        "fiveBandRms": 2.901821675701261
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.432316839756282,
+          "rim": 0.0615508452839733,
+          "band": 1.875737753189999,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 6589,
+            "targetChangeRms": 42.257248063640816,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 12.718850000000003,
+          "archived_p95_ms": 18.25229999999999
+        },
+        "three": {
+          "whole": 0.40938514504330226,
+          "rim": 0.02637926665369162,
+          "band": 1.73589422122943,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 6589,
+            "targetChangeRms": 42.257248063640816,
+            "targetErrorRms": 0.35959201853011147,
+            "projectedChange": 0.9972133954877972
+          },
+          "archived_median_ms": 18.57400000000007,
+          "archived_p95_ms": 23.220400000000154
+        },
+        "five": {
+          "whole": 0.3938178778258597,
+          "rim": 0.24677794388375274,
+          "band": 1.4313707712387391,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 6589,
+            "targetChangeRms": 42.257248063640816,
+            "targetErrorRms": 5.581150296313473,
+            "projectedChange": 0.895357816054525
+          },
+          "archived_median_ms": 17.683400000000006,
+          "archived_p95_ms": 20.608000000000175
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 90,
+        "directCoreProjection": 0.8989814501551076,
+        "bracketingControls": [
+          {
+            "percent": 89,
+            "projection": 0.8896525011248692
+          },
+          {
+            "percent": 90,
+            "projection": 0.8989814501551076
+          }
+        ],
+        "coreDifferenceRms": 3.4122049486253134,
+        "bandPairs": 14780,
+        "directBandRms": 1.6976988769074255,
+        "fiveBandRms": 1.768567331258551
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.297796895162481,
+          "rim": 29.097985111395815,
+          "band": 22.59365316771477,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 66174,
+            "targetChangeRms": 45.95720847078351,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 34.387549999999976,
+          "archived_p95_ms": 50.763799999999975
+        },
+        "three": {
+          "whole": 0.9051705152169348,
+          "rim": 21.982919321175004,
+          "band": 14.766620115473795,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 66174,
+            "targetChangeRms": 45.95720847078351,
+            "targetErrorRms": 2.715398561404269,
+            "projectedChange": 0.9871226207207652
+          },
+          "archived_median_ms": 53.71730000000002,
+          "archived_p95_ms": 66.7204999999999
+        },
+        "five": {
+          "whole": 0.8697141206059997,
+          "rim": 21.577221041164208,
+          "band": 14.468410284380234,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 66174,
+            "targetChangeRms": 45.95720847078351,
+            "targetErrorRms": 5.695628407122026,
+            "projectedChange": 0.9479762819826223
+          },
+          "archived_median_ms": 61.11909999999989,
+          "archived_p95_ms": 100.65359999999964
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 95,
+        "directCoreProjection": 0.949556302577847,
+        "bracketingControls": [
+          {
+            "percent": 94,
+            "projection": 0.9398230948564479
+          },
+          {
+            "percent": 95,
+            "projection": 0.949556302577847
+          }
+        ],
+        "coreDifferenceRms": 5.176338105163006,
+        "bandPairs": 1032,
+        "directBandRms": 21.454758287179764,
+        "fiveBandRms": 14.516401372084124
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.3503855048600847,
+          "rim": 0.13660244285308423,
+          "band": 2.196179086447852,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 47340,
+            "targetChangeRms": 46.40125176467578,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 33.3048,
+          "archived_p95_ms": 56.66009999999994
+        },
+        "three": {
+          "whole": 0.33145294061868835,
+          "rim": 0.058295429063224886,
+          "band": 2.0224868651149333,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 47340,
+            "targetChangeRms": 46.40125176467578,
+            "targetErrorRms": 0.23033868024855325,
+            "projectedChange": 0.999128719644295
+          },
+          "archived_median_ms": 56.949550000000045,
+          "archived_p95_ms": 81.03949999999986
+        },
+        "five": {
+          "whole": 0.3300115487514394,
+          "rim": 0.36394358073904326,
+          "band": 1.7259233607493116,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 47340,
+            "targetChangeRms": 46.40125176467578,
+            "targetErrorRms": 3.104256813592806,
+            "projectedChange": 0.9712419434323992
+          },
+          "archived_median_ms": 59.197200000000066,
+          "archived_p95_ms": 97.22590000000037
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 97,
+        "directCoreProjection": 0.9701395883549263,
+        "bracketingControls": [
+          {
+            "percent": 97,
+            "projection": 0.9701395883549263
+          },
+          {
+            "percent": 98,
+            "projection": 0.98019840592715
+          }
+        ],
+        "coreDifferenceRms": 2.81905495425216,
+        "bandPairs": 28520,
+        "directBandRms": 2.132620924352628,
+        "fiveBandRms": 1.8013048880018463
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.2482085415513604,
+          "rim": 0.012253961611822017,
+          "band": 1.0691983933986644,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 26389,
+            "targetChangeRms": 46.91497177640342,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 27.858249999999998,
+          "archived_p95_ms": 31.118799999999965
+        },
+        "three": {
+          "whole": 0.25077628109319716,
+          "rim": 0.012253961611822017,
+          "band": 1.0627764517831106,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 26389,
+            "targetChangeRms": 46.91497177640342,
+            "targetErrorRms": 0.050762498514625394,
+            "projectedChange": 0.999918110837157
+          },
+          "archived_median_ms": 67.10930000000008,
+          "archived_p95_ms": 143.4391999999998
+        },
+        "five": {
+          "whole": 0.24105090580585242,
+          "rim": 0.012253961611822017,
+          "band": 0.9441086397438584,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 26389,
+            "targetChangeRms": 46.91497177640342,
+            "targetErrorRms": 1.6511511438354314,
+            "projectedChange": 0.9821430892631302
+          },
+          "archived_median_ms": 58.709899999999834,
+          "archived_p95_ms": 78.4341000000004
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 98,
+        "directCoreProjection": 0.9801982316887806,
+        "bracketingControls": [
+          {
+            "percent": 98,
+            "projection": 0.9801982316887806
+          },
+          {
+            "percent": 99,
+            "projection": 0.9901439170042287
+          }
+        ],
+        "coreDifferenceRms": 1.4570408035786226,
+        "bandPairs": 59116,
+        "directBandRms": 1.0511043326330984,
+        "fiveBandRms": 1.0024819689516038
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.005208333333333333,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.0071438330807743,
+          "rim": 21.66651178943341,
+          "band": 20.65601728926466,
+          "rimPairs": 938,
+          "bandPairs": 1178,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 662,
+            "targetChangeRms": 48.22118286957911,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.5204993698419894,
+          "rim": 13.992709169915038,
+          "band": 10.886796131157022,
+          "rimPairs": 938,
+          "bandPairs": 1178,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 662,
+            "targetChangeRms": 48.22118286957911,
+            "targetErrorRms": 27.259106962384276,
+            "projectedChange": 0.501105346002857
+          }
+        },
+        "five": {
+          "whole": 0.401729560574257,
+          "rim": 9.403317650998844,
+          "band": 8.433884998755262,
+          "rimPairs": 938,
+          "bandPairs": 1178,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 662,
+            "targetChangeRms": 48.22118286957911,
+            "targetErrorRms": 37.02400489641808,
+            "projectedChange": 0.3279229954194566
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 33,
+        "directCoreProjection": 0.33021315886861247,
+        "bracketingControls": [
+          {
+            "percent": 32,
+            "projection": 0.320054023258065
+          },
+          {
+            "percent": 33,
+            "projection": 0.33021315886861247
+          }
+        ],
+        "coreDifferenceRms": 17.922415878908623,
+        "bandPairs": 1178,
+        "directBandRms": 6.8413369641607895,
+        "fiveBandRms": 13.958225931231155
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.020833333333333332,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.6088107268326026,
+          "rim": 2.160197941182261,
+          "band": 8.853535294588253,
+          "rimPairs": 986,
+          "bandPairs": 4996,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2729,
+            "targetChangeRms": 48.539922735637205,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.5068279638773763,
+          "rim": 6.427732763797251,
+          "band": 6.101399054633095,
+          "rimPairs": 986,
+          "bandPairs": 4996,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2729,
+            "targetChangeRms": 48.539922735637205,
+            "targetErrorRms": 6.216573002463288,
+            "projectedChange": 0.8974851614249096
+          }
+        },
+        "five": {
+          "whole": 0.393197572597998,
+          "rim": 5.787239349614826,
+          "band": 4.739930236066755,
+          "rimPairs": 986,
+          "bandPairs": 4996,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2729,
+            "targetChangeRms": 48.539922735637205,
+            "targetErrorRms": 26.073254190774474,
+            "projectedChange": 0.547893402388895
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 55,
+        "directCoreProjection": 0.5504723584557638,
+        "bracketingControls": [
+          {
+            "percent": 54,
+            "projection": 0.540196296572016
+          },
+          {
+            "percent": 55,
+            "projection": 0.5504723584557638
+          }
+        ],
+        "coreDifferenceRms": 14.084370352025704,
+        "bandPairs": 4996,
+        "directBandRms": 4.884769847258891,
+        "fiveBandRms": 9.38656974729779
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.2871645046845782,
+          "rim": 0.03293157447326822,
+          "band": 1.6547212103308169,
+          "rimPairs": 1274,
+          "bandPairs": 33536,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16095,
+            "targetChangeRms": 47.412951690313356,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.2796236328147421,
+          "rim": 0.026351333612508066,
+          "band": 1.5876797298471597,
+          "rimPairs": 1274,
+          "bandPairs": 33536,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16095,
+            "targetChangeRms": 47.412951690313356,
+            "targetErrorRms": 0.21096581604861556,
+            "projectedChange": 0.99904351318957
+          }
+        },
+        "five": {
+          "whole": 0.2686993887671739,
+          "rim": 0.0876111549894675,
+          "band": 1.3483114644880436,
+          "rimPairs": 1274,
+          "bandPairs": 33536,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 16095,
+            "targetChangeRms": 47.412951690313356,
+            "targetErrorRms": 3.754611951188492,
+            "projectedChange": 0.9482848077417382
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 95,
+        "directCoreProjection": 0.9495789269062068,
+        "bracketingControls": [
+          {
+            "percent": 94,
+            "projection": 0.9397978333230457
+          },
+          {
+            "percent": 95,
+            "projection": 0.9495789269062068
+          }
+        ],
+        "coreDifferenceRms": 2.8571273982924743,
+        "bandPairs": 33536,
+        "directBandRms": 1.5773975059965661,
+        "fiveBandRms": 1.5882134467237659
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.3125,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.22358227165841055,
+          "rim": 0.003108173153554885,
+          "band": 0.6587699820714243,
+          "rimPairs": 1707,
+          "bandPairs": 123406,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 49681,
+            "targetChangeRms": 46.30234009277502,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.22922969632896312,
+          "rim": 0.003108173153554885,
+          "band": 0.6632153295444121,
+          "rimPairs": 1707,
+          "bandPairs": 123406,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 49681,
+            "targetChangeRms": 46.30234009277502,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "five": {
+          "whole": 0.22465461925137215,
+          "rim": 0.003108173153554885,
+          "band": 0.6273976956455763,
+          "rimPairs": 1707,
+          "bandPairs": 123406,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 49681,
+            "targetChangeRms": 46.30234009277502,
+            "targetErrorRms": 0.5048226589111684,
+            "projectedChange": 0.9964019072432183
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 100,
+        "directCoreProjection": 1,
+        "bracketingControls": [
+          {
+            "percent": 99,
+            "projection": 0.9901496986774058
+          },
+          {
+            "percent": 100,
+            "projection": 1
+          }
+        ],
+        "coreDifferenceRms": 0.5048226589111684,
+        "bandPairs": 123406,
+        "directBandRms": 0.6587699820714243,
+        "fiveBandRms": 0.6273976956455763
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.6676247414223533,
+          "rim": 29.32016847663383,
+          "band": 23.5596537834817,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 12704,
+            "targetChangeRms": 48.73174753570952,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 5.291949999999996,
+          "archived_p95_ms": 8.520499999999998
+        },
+        "three": {
+          "whole": 1.0987018332320715,
+          "rim": 20.94896288965671,
+          "band": 15.5134479925766,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 12704,
+            "targetChangeRms": 48.73174753570952,
+            "targetErrorRms": 3.9828129655292512,
+            "projectedChange": 0.9771447166208043
+          },
+          "archived_median_ms": 12.465750000000014,
+          "archived_p95_ms": 21.152799999999957
+        },
+        "five": {
+          "whole": 1.002973229804585,
+          "rim": 19.352365487749026,
+          "band": 14.396100920109122,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 12704,
+            "targetChangeRms": 48.73174753570952,
+            "targetErrorRms": 8.406505991735497,
+            "projectedChange": 0.919324467041702
+          },
+          "archived_median_ms": 12.83465000000001,
+          "archived_p95_ms": 16.949600000000032
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 92,
+        "directCoreProjection": 0.9199863883461544,
+        "bracketingControls": [
+          {
+            "percent": 91,
+            "projection": 0.9100709930459205
+          },
+          {
+            "percent": 92,
+            "projection": 0.9199863883461544
+          }
+        ],
+        "coreDifferenceRms": 7.4368334251741,
+        "bandPairs": 424,
+        "directBandRms": 21.677642208877586,
+        "fiveBandRms": 14.321941277895199
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.5534882952178167,
+          "rim": 0.5662662272823598,
+          "band": 3.843121485072492,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9035,
+            "targetChangeRms": 52.33178107831092,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 4.917150000000007,
+          "archived_p95_ms": 6.055900000000008
+        },
+        "three": {
+          "whole": 0.483449941112195,
+          "rim": 0.7589623577744463,
+          "band": 3.0222032850612126,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9035,
+            "targetChangeRms": 52.33178107831092,
+            "targetErrorRms": 0.8557239157772817,
+            "projectedChange": 0.9964765403737198
+          },
+          "archived_median_ms": 10.225000000000023,
+          "archived_p95_ms": 22.9144
+        },
+        "five": {
+          "whole": 0.48415994489488984,
+          "rim": 1.3984354992779358,
+          "band": 2.6501416260261683,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9035,
+            "targetChangeRms": 52.33178107831092,
+            "targetErrorRms": 6.2481105795612635,
+            "projectedChange": 0.9413791842691236
+          },
+          "archived_median_ms": 14.987799999999993,
+          "archived_p95_ms": 17.40059999999994
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 94,
+        "directCoreProjection": 0.9398769109615918,
+        "bracketingControls": [
+          {
+            "percent": 94,
+            "projection": 0.9398769109615918
+          },
+          {
+            "percent": 95,
+            "projection": 0.9495963554871653
+          }
+        ],
+        "coreDifferenceRms": 5.450202191585589,
+        "bandPairs": 5768,
+        "directBandRms": 3.613417071540046,
+        "fiveBandRms": 2.673063721677856
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.3612105587526564,
+          "rim": 0.10613262127446968,
+          "band": 1.7463777394717708,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 4925,
+            "targetChangeRms": 61.29606496645809,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 4.556950000000015,
+          "archived_p95_ms": 5.941599999999994
+        },
+        "three": {
+          "whole": 0.33188355188798424,
+          "rim": 0.02854609717822868,
+          "band": 1.5721752492409473,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 4925,
+            "targetChangeRms": 61.29606496645809,
+            "targetErrorRms": 0.3543302349470493,
+            "projectedChange": 0.9985852617404487
+          },
+          "archived_median_ms": 11.011950000000013,
+          "archived_p95_ms": 16.979100000000017
+        },
+        "five": {
+          "whole": 0.3144281542387958,
+          "rim": 0.18252634884286173,
+          "band": 1.316332438763637,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 4925,
+            "targetChangeRms": 61.29606496645809,
+            "targetErrorRms": 5.484486658624437,
+            "projectedChange": 0.9394524954288873
+          },
+          "archived_median_ms": 14.451750000000061,
+          "archived_p95_ms": 18.510600000000068
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 94,
+        "directCoreProjection": 0.9399074180122466,
+        "bracketingControls": [
+          {
+            "percent": 93,
+            "projection": 0.9300511943726361
+          },
+          {
+            "percent": 94,
+            "projection": 0.9399074180122466
+          }
+        ],
+        "coreDifferenceRms": 4.045460784766417,
+        "bandPairs": 11780,
+        "directBandRms": 1.6500241998460525,
+        "fiveBandRms": 1.4278613810179102
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.2429095098969047,
+          "rim": 31.217190526629736,
+          "band": 22.838215200757343,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 51381,
+            "targetChangeRms": 50.82636984683588,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 34.964900000000014,
+          "archived_p95_ms": 47.75720000000001
+        },
+        "three": {
+          "whole": 0.8359968304766424,
+          "rim": 22.59184237468642,
+          "band": 15.696850181694888,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 51381,
+            "targetChangeRms": 50.82636984683588,
+            "targetErrorRms": 2.9858661627719245,
+            "projectedChange": 0.9876132957333635
+          },
+          "archived_median_ms": 52.51900000000023,
+          "archived_p95_ms": 64.29369999999972
+        },
+        "five": {
+          "whole": 0.7776354459438889,
+          "rim": 21.30945332350809,
+          "band": 14.767335003987531,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 51381,
+            "targetChangeRms": 50.82636984683588,
+            "targetErrorRms": 6.092943157971233,
+            "projectedChange": 0.9584467680774273
+          },
+          "archived_median_ms": 83.3475999999996,
+          "archived_p95_ms": 98.76370000000043
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 96,
+        "directCoreProjection": 0.9600031491659324,
+        "bracketingControls": [
+          {
+            "percent": 95,
+            "projection": 0.9496440029891964
+          },
+          {
+            "percent": 96,
+            "projection": 0.9600031491659324
+          }
+        ],
+        "coreDifferenceRms": 5.723566248689819,
+        "bandPairs": 810,
+        "directBandRms": 21.912864169984356,
+        "fiveBandRms": 14.772092737528377
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.29667071526952293,
+          "rim": 0.14556842597470193,
+          "band": 2.0651671096785718,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 36164,
+            "targetChangeRms": 54.404644431270334,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 34.07280000000003,
+          "archived_p95_ms": 42.29880000000003
+        },
+        "three": {
+          "whole": 0.27844233568740967,
+          "rim": 0.048806437470085944,
+          "band": 1.8909486576855856,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 36164,
+            "targetChangeRms": 54.404644431270334,
+            "targetErrorRms": 0.20523869397784897,
+            "projectedChange": 0.99949386480285
+          },
+          "archived_median_ms": 62.478599999999915,
+          "archived_p95_ms": 72.17709999999988
+        },
+        "five": {
+          "whole": 0.2719597832069625,
+          "rim": 0.28588837524341904,
+          "band": 1.6074995961498881,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 36164,
+            "targetChangeRms": 54.404644431270334,
+            "targetErrorRms": 2.7694604430325866,
+            "projectedChange": 0.9845918857370309
+          },
+          "archived_median_ms": 68.9368000000004,
+          "archived_p95_ms": 84.33610000000044
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 98,
+        "directCoreProjection": 0.9802981586016093,
+        "bracketingControls": [
+          {
+            "percent": 98,
+            "projection": 0.9802981586016093
+          },
+          {
+            "percent": 99,
+            "projection": 0.9902083231930972
+          }
+        ],
+        "coreDifferenceRms": 2.668845660644995,
+        "bandPairs": 23088,
+        "directBandRms": 2.0257593602310933,
+        "fiveBandRms": 1.6172116989931045
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.20531803850855074,
+          "rim": 0.008063293000936063,
+          "band": 0.986152503588522,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 19670,
+            "targetChangeRms": 63.246332514324145,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 26.81155000000001,
+          "archived_p95_ms": 40.31640000000016
+        },
+        "three": {
+          "whole": 0.20189402905051873,
+          "rim": 0.008063293000936063,
+          "band": 0.960532777749063,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 19670,
+            "targetChangeRms": 63.246332514324145,
+            "targetErrorRms": 0.06283695813702246,
+            "projectedChange": 0.9999212822314067
+          },
+          "archived_median_ms": 66.69720000000007,
+          "archived_p95_ms": 350.8879999999999
+        },
+        "five": {
+          "whole": 0.19064849374031378,
+          "rim": 0.008063293000936063,
+          "band": 0.8442251949264619,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 19670,
+            "targetChangeRms": 63.246332514324145,
+            "targetErrorRms": 1.5673546427575127,
+            "projectedChange": 0.9894280524361082
+          },
+          "archived_median_ms": 53.140150000000176,
+          "archived_p95_ms": 74.79689999999937
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 99,
+        "directCoreProjection": 0.9899989161849879,
+        "bracketingControls": [
+          {
+            "percent": 98,
+            "projection": 0.9801898755952112
+          },
+          {
+            "percent": 99,
+            "projection": 0.9899989161849879
+          }
+        ],
+        "coreDifferenceRms": 1.4599842375528336,
+        "bandPairs": 47118,
+        "directBandRms": 0.9787501964589107,
+        "fiveBandRms": 0.8524780833332892
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.005208333333333333,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 1.422029387307371,
+          "rim": 34.10054248923171,
+          "band": 35.15605582472094,
+          "rimPairs": 690,
+          "bandPairs": 892,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 479,
+            "targetChangeRms": 78.89933069509279,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.6529124294305897,
+          "rim": 21.644966994502504,
+          "band": 15.781165925088805,
+          "rimPairs": 690,
+          "bandPairs": 892,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 479,
+            "targetChangeRms": 78.89933069509279,
+            "targetErrorRms": 46.81996641811248,
+            "projectedChange": 0.4374419469061173
+          }
+        },
+        "five": {
+          "whole": 0.4412700404574668,
+          "rim": 12.464062101758154,
+          "band": 10.55504607853705,
+          "rimPairs": 690,
+          "bandPairs": 892,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 479,
+            "targetChangeRms": 78.89933069509279,
+            "targetErrorRms": 62.64501617444258,
+            "projectedChange": 0.25268328400671847
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 25,
+        "directCoreProjection": 0.2499803531953306,
+        "bracketingControls": [
+          {
+            "percent": 25,
+            "projection": 0.2499803531953306
+          },
+          {
+            "percent": 26,
+            "projection": 0.2598723935844659
+          }
+        ],
+        "coreDifferenceRms": 21.1624264927052,
+        "bandPairs": 892,
+        "directBandRms": 8.792921934002438,
+        "fiveBandRms": 15.400954032023337
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.020833333333333332,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.8598454351956536,
+          "rim": 3.467121813419092,
+          "band": 14.688388690856728,
+          "rimPairs": 738,
+          "bandPairs": 3644,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 1977,
+            "targetChangeRms": 77.11399703159717,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.7017817863732674,
+          "rim": 10.650334043069916,
+          "band": 9.84548806209586,
+          "rimPairs": 738,
+          "bandPairs": 3644,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 1977,
+            "targetChangeRms": 77.11399703159717,
+            "targetErrorRms": 10.909994891603619,
+            "projectedChange": 0.8797129997483917
+          }
+        },
+        "five": {
+          "whole": 0.5524564596720969,
+          "rim": 10.262667645496666,
+          "band": 7.472287901653671,
+          "rimPairs": 738,
+          "bandPairs": 3644,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 1977,
+            "targetChangeRms": 77.11399703159717,
+            "targetErrorRms": 41.939983695020196,
+            "projectedChange": 0.5044415368944224
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 50,
+        "directCoreProjection": 0.49995911434990487,
+        "bracketingControls": [
+          {
+            "percent": 50,
+            "projection": 0.49995911434990487
+          },
+          {
+            "percent": 51,
+            "projection": 0.5099339937755142
+          }
+        ],
+        "coreDifferenceRms": 17.288330162407746,
+        "bandPairs": 3644,
+        "directBandRms": 7.348724565492261,
+        "fiveBandRms": 10.419368881061738
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.24953544298404742,
+          "rim": 0.04159351981125941,
+          "band": 1.627467966970171,
+          "rimPairs": 1026,
+          "bandPairs": 25956,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11834,
+            "targetChangeRms": 70.49160071201733,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.2394318483026679,
+          "rim": 0.01818185162764042,
+          "band": 1.5425774258238474,
+          "rimPairs": 1026,
+          "bandPairs": 25956,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11834,
+            "targetChangeRms": 70.49160071201733,
+            "targetErrorRms": 0.2765403493402906,
+            "projectedChange": 0.9990758099800969
+          }
+        },
+        "five": {
+          "whole": 0.22475813843553963,
+          "rim": 0.05716942187773578,
+          "band": 1.3017488673122857,
+          "rimPairs": 1026,
+          "bandPairs": 25956,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 11834,
+            "targetChangeRms": 70.49160071201733,
+            "targetErrorRms": 4.448052049250685,
+            "projectedChange": 0.9580199162784901
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 96,
+        "directCoreProjection": 0.9600320098817895,
+        "bracketingControls": [
+          {
+            "percent": 95,
+            "projection": 0.9497203908267505
+          },
+          {
+            "percent": 96,
+            "projection": 0.9600320098817895
+          }
+        ],
+        "coreDifferenceRms": 3.337097193351926,
+        "bandPairs": 25956,
+        "directBandRms": 1.5662151301460852,
+        "fiveBandRms": 1.4047452915030136
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.3125,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.2288159549152691,
+          "rim": 0.0030376189616877344,
+          "band": 0.7341930783365248,
+          "rimPairs": 1634,
+          "bandPairs": 104052,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 38045,
+            "targetChangeRms": 53.72241819784083,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.2335302121008604,
+          "rim": 0.0030376189616877344,
+          "band": 0.7400204033106349,
+          "rimPairs": 1634,
+          "bandPairs": 104052,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 38045,
+            "targetChangeRms": 53.72241819784083,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "five": {
+          "whole": 0.22692624430603195,
+          "rim": 0.0030376189616877344,
+          "band": 0.6954140447554464,
+          "rimPairs": 1634,
+          "bandPairs": 104052,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 38045,
+            "targetChangeRms": 53.72241819784083,
+            "targetErrorRms": 0.4627728079180627,
+            "projectedChange": 0.9979912497940984
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 100,
+        "directCoreProjection": 1,
+        "bracketingControls": [
+          {
+            "percent": 99,
+            "projection": 0.9902193386241283
+          },
+          {
+            "percent": 100,
+            "projection": 1
+          }
+        ],
+        "coreDifferenceRms": 0.4627728079180627,
+        "bandPairs": 104052,
+        "directBandRms": 0.7341930783365248,
+        "fiveBandRms": 0.6954140447554464
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.5432579015382655,
+          "rim": 9.748775700834592,
+          "band": 6.370263951246604,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13841,
+            "targetChangeRms": 14.143762677810388,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 5.558199999999999,
+          "archived_p95_ms": 10.564999999999998
+        },
+        "three": {
+          "whole": 0.37654198929636035,
+          "rim": 6.94828012949121,
+          "band": 4.385563530518058,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13841,
+            "targetChangeRms": 14.143762677810388,
+            "targetErrorRms": 1.3493873713528033,
+            "projectedChange": 0.9642893388090379
+          },
+          "archived_median_ms": 12.356249999999989,
+          "archived_p95_ms": 25.216499999999996
+        },
+        "five": {
+          "whole": 0.35969934824031086,
+          "rim": 6.63154977731889,
+          "band": 4.180295546768647,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13841,
+            "targetChangeRms": 14.143762677810388,
+            "targetErrorRms": 2.716900361817156,
+            "projectedChange": 0.8915377346758464
+          },
+          "archived_median_ms": 13.754850000000033,
+          "archived_p95_ms": 16.4529
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 89,
+        "directCoreProjection": 0.8888438238389138,
+        "bracketingControls": [
+          {
+            "percent": 89,
+            "projection": 0.8888438238389138
+          },
+          {
+            "percent": 90,
+            "projection": 0.8974214324160891
+          }
+        ],
+        "coreDifferenceRms": 2.2602244363792003,
+        "bandPairs": 496,
+        "directBandRms": 5.6433833537687255,
+        "fiveBandRms": 4.229253642994197
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.23698451472099955,
+          "rim": 0.21617460248058523,
+          "band": 1.5837058666410795,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9920,
+            "targetChangeRms": 13.47441821514232,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 6.556749999999994,
+          "archived_p95_ms": 7.9857000000000085
+        },
+        "three": {
+          "whole": 0.21264373818504362,
+          "rim": 0.33160647178364955,
+          "band": 1.2930296943886461,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9920,
+            "targetChangeRms": 13.47441821514232,
+            "targetErrorRms": 0.3204499524777789,
+            "projectedChange": 0.9942188219477852
+          },
+          "archived_median_ms": 12.862500000000011,
+          "archived_p95_ms": 15.307699999999954
+        },
+        "five": {
+          "whole": 0.21578358535902373,
+          "rim": 0.5814413570312622,
+          "band": 1.1650682070592762,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 9920,
+            "targetChangeRms": 13.47441821514232,
+            "targetErrorRms": 2.017588987524626,
+            "projectedChange": 0.9248041539643739
+          },
+          "archived_median_ms": 13.796349999999961,
+          "archived_p95_ms": 16.983400000000074
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 92,
+        "directCoreProjection": 0.9203044330570045,
+        "bracketingControls": [
+          {
+            "percent": 92,
+            "projection": 0.9203044330570045
+          },
+          {
+            "percent": 93,
+            "projection": 0.9308673858422305
+          }
+        ],
+        "coreDifferenceRms": 1.7693249426513413,
+        "bandPairs": 6196,
+        "directBandRms": 1.466071179890266,
+        "fiveBandRms": 1.237623120834211
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.15919963927644037,
+          "rim": 0.01760708668370667,
+          "band": 0.7369939343454933,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 5446,
+            "targetChangeRms": 13.543438093314426,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 6.968299999999999,
+          "archived_p95_ms": 18.02570000000003
+        },
+        "three": {
+          "whole": 0.15416861304146515,
+          "rim": 0.01760708668370667,
+          "band": 0.700379948595226,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 5446,
+            "targetChangeRms": 13.543438093314426,
+            "targetErrorRms": 0.07705244448984531,
+            "projectedChange": 0.999310262670795
+          },
+          "archived_median_ms": 13.254700000000014,
+          "archived_p95_ms": 15.599000000000046
+        },
+        "five": {
+          "whole": 0.15626061205516079,
+          "rim": 0.03161306590770287,
+          "band": 0.6424719677236734,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 5446,
+            "targetChangeRms": 13.543438093314426,
+            "targetErrorRms": 1.5301675259944678,
+            "projectedChange": 0.9316265754758504
+          },
+          "archived_median_ms": 11.76464999999996,
+          "archived_p95_ms": 19.663900000000012
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 93,
+        "directCoreProjection": 0.9308267204308072,
+        "bracketingControls": [
+          {
+            "percent": 93,
+            "projection": 0.9308267204308072
+          },
+          {
+            "percent": 94,
+            "projection": 0.9395870852608105
+          }
+        ],
+        "coreDifferenceRms": 1.2525161357599697,
+        "bandPairs": 12716,
+        "directBandRms": 0.7015048668309963,
+        "fiveBandRms": 0.7646713716415716
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.4462690442043927,
+          "rim": 11.611432423407258,
+          "band": 7.583438265723118,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 56014,
+            "targetChangeRms": 18.109959643599645,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 24.062900000000013,
+          "archived_p95_ms": 30.843999999999994
+        },
+        "three": {
+          "whole": 0.337588033467568,
+          "rim": 8.869181210363818,
+          "band": 5.8196233543898765,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 56014,
+            "targetChangeRms": 18.109959643599645,
+            "targetErrorRms": 0.9795246123588621,
+            "projectedChange": 0.9885412187598672
+          },
+          "archived_median_ms": 55.502700000000004,
+          "archived_p95_ms": 93.76400000000012
+        },
+        "five": {
+          "whole": 0.33107712591416444,
+          "rim": 8.690489264827667,
+          "band": 5.720498396037152,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 56014,
+            "targetChangeRms": 18.109959643599645,
+            "targetErrorRms": 2.0035569588851656,
+            "projectedChange": 0.9588439115515037
+          },
+          "archived_median_ms": 124.50669999999991,
+          "archived_p95_ms": 185.25490000000082
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 96,
+        "directCoreProjection": 0.9603761678630182,
+        "bracketingControls": [
+          {
+            "percent": 95,
+            "projection": 0.9491123502576768
+          },
+          {
+            "percent": 96,
+            "projection": 0.9603761678630182
+          }
+        ],
+        "coreDifferenceRms": 1.8821596858436216,
+        "bandPairs": 894,
+        "directBandRms": 7.275650784911124,
+        "fiveBandRms": 5.7146184776391635
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.14475864006728623,
+          "rim": 0.048208166562140116,
+          "band": 0.9684415018137829,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 39674,
+            "targetChangeRms": 17.855381242370033,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 27.369749999999982,
+          "archived_p95_ms": 37.19320000000005
+        },
+        "three": {
+          "whole": 0.13812428017210543,
+          "rim": 0.03105778763698895,
+          "band": 0.8992547889258898,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 39674,
+            "targetChangeRms": 17.855381242370033,
+            "targetErrorRms": 0.07147236742973227,
+            "projectedChange": 0.9996196959697102
+          },
+          "archived_median_ms": 66.57744999999977,
+          "archived_p95_ms": 86.83259999999973
+        },
+        "five": {
+          "whole": 0.1401965354666259,
+          "rim": 0.10678457356235825,
+          "band": 0.8184425344161953,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 39674,
+            "targetChangeRms": 17.855381242370033,
+            "targetErrorRms": 0.989216954969736,
+            "projectedChange": 0.9847570581697823
+          },
+          "archived_median_ms": 90.81699999999955,
+          "archived_p95_ms": 140.7550000000001
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 98,
+        "directCoreProjection": 0.9841923076071664,
+        "bracketingControls": [
+          {
+            "percent": 98,
+            "projection": 0.9841923076071664
+          },
+          {
+            "percent": 99,
+            "projection": 0.9970148861185629
+          }
+        ],
+        "coreDifferenceRms": 0.9826210791086437,
+        "bandPairs": 24752,
+        "directBandRms": 0.9523454113160902,
+        "fiveBandRms": 0.8347501799745114
+      }
+    },
+    {
+      "kind": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.11983295377235093,
+          "rim": 0.0065325836399661935,
+          "band": 0.5482639219379128,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 21781,
+            "targetChangeRms": 18.06023552416253,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 22.195250000000044,
+          "archived_p95_ms": 47.393600000000106
+        },
+        "three": {
+          "whole": 0.11983397608029932,
+          "rim": 0.0065325836399661935,
+          "band": 0.5430764195293004,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 21781,
+            "targetChangeRms": 18.06023552416253,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          },
+          "archived_median_ms": 101.42335000000003,
+          "archived_p95_ms": 250.97649999999976
+        },
+        "five": {
+          "whole": 0.12142855163566853,
+          "rim": 0.0065325836399661935,
+          "band": 0.525313955739678,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 21781,
+            "targetChangeRms": 18.06023552416253,
+            "targetErrorRms": 0.4466040557938838,
+            "projectedChange": 0.9937748040356844
+          },
+          "archived_median_ms": 104.56289999999944,
+          "archived_p95_ms": 148.5694999999996
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 99,
+        "directCoreProjection": 0.9970991500799697,
+        "bracketingControls": [
+          {
+            "percent": 98,
+            "projection": 0.9842715247324364
+          },
+          {
+            "percent": 99,
+            "projection": 0.9970991500799697
+          }
+        ],
+        "coreDifferenceRms": 0.45402970017653554,
+        "bandPairs": 50832,
+        "directBandRms": 0.5463172601948201,
+        "fiveBandRms": 0.5333215491061167
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.005208333333333333,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.2693725551782654,
+          "rim": 7.353172168839717,
+          "band": 5.302007184100584,
+          "rimPairs": 676,
+          "bandPairs": 938,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 556,
+            "targetChangeRms": 16.291576585030047,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.1967299922091747,
+          "rim": 5.527461434654173,
+          "band": 3.8756658659190855,
+          "rimPairs": 676,
+          "bandPairs": 938,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 556,
+            "targetChangeRms": 16.291576585030047,
+            "targetErrorRms": 6.25051556626529,
+            "projectedChange": 0.7967712716816538
+          }
+        },
+        "five": {
+          "whole": 0.1887841981178202,
+          "rim": 5.060346345384989,
+          "band": 3.6737982432118454,
+          "rimPairs": 676,
+          "bandPairs": 938,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 556,
+            "targetChangeRms": 16.291576585030047,
+            "targetErrorRms": 8.75218369462504,
+            "projectedChange": 0.7253773889630528
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 73,
+        "directCoreProjection": 0.7295900504389977,
+        "bracketingControls": [
+          {
+            "percent": 72,
+            "projection": 0.7206180979551086
+          },
+          {
+            "percent": 73,
+            "projection": 0.7295900504389977
+          }
+        ],
+        "coreDifferenceRms": 7.522587888298166,
+        "bandPairs": 938,
+        "directBandRms": 3.8854070432289074,
+        "fiveBandRms": 4.4418620567513765
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.020833333333333332,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.19975547418915482,
+          "rim": 0.9124714318295649,
+          "band": 3.1975725898723133,
+          "rimPairs": 724,
+          "bandPairs": 4108,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2193,
+            "targetChangeRms": 17.06531447704186,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.17417479567551372,
+          "rim": 2.2334350513325982,
+          "band": 2.3906107867401754,
+          "rimPairs": 724,
+          "bandPairs": 4108,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2193,
+            "targetChangeRms": 17.06531447704186,
+            "targetErrorRms": 1.7469927258381264,
+            "projectedChange": 0.9463190688367087
+          }
+        },
+        "five": {
+          "whole": 0.1528033786191723,
+          "rim": 1.981748104561237,
+          "band": 2.13606643627674,
+          "rimPairs": 724,
+          "bandPairs": 4108,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 2193,
+            "targetChangeRms": 17.06531447704186,
+            "targetErrorRms": 7.030031339138892,
+            "projectedChange": 0.7817918765909052
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 78,
+        "directCoreProjection": 0.7789186568258673,
+        "bracketingControls": [
+          {
+            "percent": 78,
+            "projection": 0.7789186568258673
+          },
+          {
+            "percent": 79,
+            "projection": 0.7891980506991502
+          }
+        ],
+        "coreDifferenceRms": 5.970299393179646,
+        "bandPairs": 4108,
+        "directBandRms": 2.5014850116478646,
+        "fiveBandRms": 3.2345185313142024
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.10803508308141688,
+          "rim": 0.015343430476493777,
+          "band": 0.6647055569638025,
+          "rimPairs": 1012,
+          "bandPairs": 28326,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13166,
+            "targetChangeRms": 18.59289124479438,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.10711025721664483,
+          "rim": 0.015343430476493777,
+          "band": 0.6471001174568802,
+          "rimPairs": 1012,
+          "bandPairs": 28326,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13166,
+            "targetChangeRms": 18.59289124479438,
+            "targetErrorRms": 0.013312556600772523,
+            "projectedChange": 0.9999822766259823
+          }
+        },
+        "five": {
+          "whole": 0.10942153275144606,
+          "rim": 0.015343430476493777,
+          "band": 0.6095875333727798,
+          "rimPairs": 1012,
+          "bandPairs": 28326,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 13166,
+            "targetChangeRms": 18.59289124479438,
+            "targetErrorRms": 0.9969318469680432,
+            "projectedChange": 0.9762285612172296
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 97,
+        "directCoreProjection": 0.970768077566859,
+        "bracketingControls": [
+          {
+            "percent": 97,
+            "projection": 0.970768077566859
+          },
+          {
+            "percent": 98,
+            "projection": 0.983826908549221
+          }
+        ],
+        "coreDifferenceRms": 0.949667546584274,
+        "bandPairs": 28326,
+        "directBandRms": 0.652364080891791,
+        "fiveBandRms": 0.6800258468747842
+      }
+    },
+    {
+      "kind": "width",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.3125,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "methods": {
+        "direct": {
+          "whole": 0.147790751933911,
+          "rim": 0.0019258572583389652,
+          "band": 0.45618645006114994,
+          "rimPairs": 1620,
+          "bandPairs": 110606,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 41683,
+            "targetChangeRms": 17.826031616093196,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "three": {
+          "whole": 0.1511161790560636,
+          "rim": 0.0019258572583389652,
+          "band": 0.4610706289657827,
+          "rimPairs": 1620,
+          "bandPairs": 110606,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 41683,
+            "targetChangeRms": 17.826031616093196,
+            "targetErrorRms": 0,
+            "projectedChange": 1
+          }
+        },
+        "five": {
+          "whole": 0.15187906899784884,
+          "rim": 0.0019258572583389652,
+          "band": 0.4541059850794822,
+          "rimPairs": 1620,
+          "bandPairs": 110606,
+          "outsideMax": 0,
+          "core": {
+            "pixels": 41683,
+            "targetChangeRms": 17.826031616093196,
+            "targetErrorRms": 0.16031819873445616,
+            "projectedChange": 0.9985223407720701
+          }
+        }
+      },
+      "matchedCore": {
+        "directStrengthPercent": 100,
+        "directCoreProjection": 1,
+        "bracketingControls": [
+          {
+            "percent": 99,
+            "projection": 0.9970208998800498
+          },
+          {
+            "percent": 100,
+            "projection": 1
+          }
+        ],
+        "coreDifferenceRms": 0.16031819873445616,
+        "bandPairs": 110606,
+        "directBandRms": 0.45618645006114994,
+        "fiveBandRms": 0.4541059850794822
+      }
+    }
+  ]
+}

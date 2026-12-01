@@ -1,0 +1,166 @@
+{
+  "platform": "Windows 11 build 26300",
+  "cpu": "Intel Core i7-1355U",
+  "graphics": "Intel Iris Xe",
+  "browser": "Edg/158.0.4370.45",
+  "viewport_css_px": [
+    1440,
+    980
+  ],
+  "device_scale_factor": 1,
+  "before_entry": "studio.js?v=17",
+  "after_entry": "studio.js?v=18",
+  "method": "Two fresh installed Edge profiles running the same verify_studio.py workflow with real pointer and key events. Screenshot an 80 x 64 CSS-pixel region at the first bridge stroke. Compare a held Space against a pointer-held original, and release against the preceding one-stroke painting. Compare the entire restored native 768 x 768 RGB canvas with the captured first-stroke canvas. Tab from the canvas to the mode button and activate it with Space. Screen comparisons count RGB pixels at device scale 1.",
+  "before": {
+    "screen_clip_css_px": {
+      "x": 264,
+      "y": 372,
+      "width": 80,
+      "height": 64,
+      "scale": 1
+    },
+    "after_pointer_undo": {
+      "strokes": "1 笔",
+      "focus": "undo",
+      "original": false
+    },
+    "held": {
+      "strokes": "1 笔",
+      "focus": "undo",
+      "original": false
+    },
+    "released": {
+      "strokes": "0 笔",
+      "focus": "",
+      "original": false
+    },
+    "painted_vs_summer": {
+      "pixels": 5120,
+      "changed": 5119,
+      "max_channel_error": 103,
+      "rgb_rmse": 28.061578956674314
+    },
+    "held_vs_summer": {
+      "pixels": 5120,
+      "changed": 5119,
+      "max_channel_error": 103,
+      "rgb_rmse": 28.061578956674314
+    },
+    "released_vs_painted": {
+      "pixels": 5120,
+      "changed": 5116,
+      "max_channel_error": 103,
+      "rgb_rmse": 28.032982573732085
+    },
+    "remaining_stroke_vs_reference": {
+      "pixels": 589824,
+      "changed": 8540,
+      "max_channel_error": 127,
+      "rgb_rmse": 3.187095378163023
+    },
+    "keyboard": {
+      "tab_focus": "mode",
+      "held": {
+        "strokes": "0 笔",
+        "focus": "mode",
+        "original": false
+      },
+      "before": "多尺度融合",
+      "after": "直接覆盖"
+    },
+    "checks": {
+      "painted_sample": true,
+      "held_original": false,
+      "retained_stroke": false,
+      "released_painting": false,
+      "keyboard_activation": true
+    }
+  },
+  "after": {
+    "screen_clip_css_px": {
+      "x": 264,
+      "y": 372,
+      "width": 80,
+      "height": 64,
+      "scale": 1
+    },
+    "after_pointer_undo": {
+      "strokes": "1 笔",
+      "focus": "painting",
+      "original": false
+    },
+    "held": {
+      "strokes": "1 笔",
+      "focus": "painting",
+      "original": true
+    },
+    "released": {
+      "strokes": "1 笔",
+      "focus": "painting",
+      "original": false
+    },
+    "painted_vs_summer": {
+      "pixels": 5120,
+      "changed": 5119,
+      "max_channel_error": 103,
+      "rgb_rmse": 28.061578956674314
+    },
+    "held_vs_summer": {
+      "pixels": 5120,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0
+    },
+    "released_vs_painted": {
+      "pixels": 5120,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0
+    },
+    "remaining_stroke_vs_reference": {
+      "pixels": 589824,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0
+    },
+    "keyboard": {
+      "tab_focus": "mode",
+      "held": {
+        "strokes": "1 笔",
+        "focus": "mode",
+        "original": false
+      },
+      "before": "多尺度融合",
+      "after": "直接覆盖"
+    },
+    "checks": {
+      "painted_sample": true,
+      "held_original": true,
+      "retained_stroke": true,
+      "released_painting": true,
+      "keyboard_activation": true
+    }
+  },
+  "console_or_runtime_errors": {
+    "before": [],
+    "after": []
+  },
+  "regular_download_dimensions": {
+    "single": [
+      880,
+      964
+    ],
+    "quad": [
+      2010,
+      685
+    ]
+  },
+  "regular_downloads_identical_bytes": [
+    "verify_single.png",
+    "verify_quad.png",
+    "verify_inscribed_single.png",
+    "verify_inscribed_quad.png",
+    "verify_long_single.png",
+    "verify_long_quad.png"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "scene": "bridge",
+  "diameter_px": 88,
+  "strength": 0.88,
+  "softness": 0.55,
+  "far_corner_xyxy": [
+    512,
+    512,
+    768,
+    768
+  ],
+  "half": {
+    "private_commit_mib": {
+      "initial_after_units": 615.8,
+      "painted": 604.7,
+      "after_export": 750.0,
+      "scene_cycle_1": 741.5,
+      "scene_cycle_2": 693.3
+    },
+    "units": {
+      "empty": true,
+      "different": true,
+      "lowStrength": true,
+      "range": true,
+      "erased": true
+    },
+    "low_strength_response": {
+      "strength": 0.05,
+      "channels": 30087,
+      "maxError": 0.5,
+      "tolerance": 0.526
+    },
+    "held_vs_settled": [
+      {
+        "stroke": 1,
+        "whole": {
+          "pixels": 589824,
+          "changed": 577972,
+          "max_channel_error": 112,
+          "rgb_rmse": 12.641282261381322
+        },
+        "far_corner": {
+          "pixels": 65536,
+          "changed": 63807,
+          "max_channel_error": 76,
+          "rgb_rmse": 9.86643153073674
+        }
+      },
+      {
+        "stroke": 2,
+        "whole": {
+          "pixels": 589824,
+          "changed": 577994,
+          "max_channel_error": 112,
+          "rgb_rmse": 12.62247154395548
+        },
+        "far_corner": {
+          "pixels": 65536,
+          "changed": 63807,
+          "max_channel_error": 76,
+          "rgb_rmse": 9.86643153073674
+        }
+      }
+    ],
+    "event_to_canvas_ms": [
+      {
+        "stroke": 1,
+        "phase": "held",
+        "since_start_ms": 393.10000002384186,
+        "since_latest_ms": 358.60000002384186
+      },
+      {
+        "stroke": 1,
+        "phase": "settled",
+        "since_start_ms": 1300.5,
+        "since_latest_ms": 1300.5
+      },
+      {
+        "stroke": 2,
+        "phase": "held",
+        "since_start_ms": 125,
+        "since_latest_ms": 99.09999996423721
+      },
+      {
+        "stroke": 2,
+        "phase": "settled",
+        "since_start_ms": 272.5999999642372,
+        "since_latest_ms": 272.5999999642372
+      }
+    ],
+    "scenes": [
+      "bridge",
+      "temple",
+      "pavilion"
+    ],
+    "strokes": 2,
+    "undo": 1,
+    "mode_roundtrip": true,
+    "downloads": {
+      "single": [
+        880,
+        964
+      ],
+      "quad": [
+        2010,
+        685
+      ]
+    },
+    "errors": [],
+    "browser": "Edg/158.0.4370.45"
+  },
+  "region": {
+    "private_commit_mib": {
+      "initial_after_units": 635.3,
+      "painted": 595.2,
+      "after_export": 743.6,
+      "scene_cycle_1": 704.5,
+      "scene_cycle_2": 667.9
+    },
+    "units": {
+      "empty": true,
+      "different": true,
+      "lowStrength": true,
+      "range": true,
+      "erased": true
+    },
+    "low_strength_response": {
+      "strength": 0.05,
+      "channels": 30087,
+      "maxError": 0.5,
+      "tolerance": 0.526
+    },
+    "held_vs_settled": [
+      {
+        "stroke": 1,
+        "whole": {
+          "pixels": 589824,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        },
+        "far_corner": {
+          "pixels": 65536,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        }
+      },
+      {
+        "stroke": 2,
+        "whole": {
+          "pixels": 589824,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        },
+        "far_corner": {
+          "pixels": 65536,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        }
+      }
+    ],
+    "event_to_canvas_ms": [
+      {
+        "stroke": 1,
+        "phase": "held",
+        "since_start_ms": 170,
+        "since_latest_ms": 162
+      },
+      {
+        "stroke": 1,
+        "phase": "settled",
+        "since_start_ms": 16.799999952316284,
+        "since_latest_ms": 16.799999952316284
+      },
+      {
+        "stroke": 2,
+        "phase": "held",
+        "since_start_ms": 240.5,
+        "since_latest_ms": 220
+      },
+      {
+        "stroke": 2,
+        "phase": "settled",
+        "since_start_ms": 15.299999952316284,
+        "since_latest_ms": 15.299999952316284
+      }
+    ],
+    "scenes": [
+      "bridge",
+      "temple",
+      "pavilion"
+    ],
+    "strokes": 2,
+    "undo": 1,
+    "mode_roundtrip": true,
+    "downloads": {
+      "single": [
+        880,
+        964
+      ],
+      "quad": [
+        2010,
+        685
+      ]
+    },
+    "errors": [],
+    "browser": "Edg/158.0.4370.45"
+  },
+  "first_stroke_settled_rgb_identical": true,
+  "paired_downloads": {
+    "single": {
+      "size": [
+        880,
+        964
+      ],
+      "identical_rgb": true
+    },
+    "quad": {
+      "size": [
+        2010,
+        685
+      ],
+      "identical_rgb": true
+    }
+  },
+  "display_crops": {
+    "figure": "figures/preview_detail.png",
+    "nearest_scale": 3,
+    "regions": {
+      "A": {
+        "source_xyxy": [
+          170,
+          239,
+          282,
+          309
+        ],
+        "pixels": 7840,
+        "changed_pixels": {
+          "half": 7832,
+          "region": 0
+        },
+        "figure_panels_xywh": {
+          "half": [
+            428,
+            181,
+            336,
+            210
+          ],
+          "region": [
+            784,
+            181,
+            336,
+            210
+          ],
+          "settled": [
+            1140,
+            181,
+            336,
+            210
+          ]
+        }
+      },
+      "B": {
+        "source_xyxy": [
+          576,
+          533,
+          688,
+          603
+        ],
+        "pixels": 7840,
+        "changed_pixels": {
+          "half": 7796,
+          "region": 0
+        },
+        "figure_panels_xywh": {
+          "half": [
+            428,
+            434,
+            336,
+            210
+          ],
+          "region": [
+            784,
+            434,
+            336,
+            210
+          ],
+          "settled": [
+            1140,
+            434,
+            336,
+            210
+          ]
+        }
+      }
+    },
+    "criterion": "Count a native pixel when any 8-bit RGB channel differs from the settled canvas at the same position."
+  }
+}

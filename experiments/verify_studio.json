@@ -1,0 +1,3039 @@
+{
+  "private_commit_mib": {
+    "initial_after_units": 631.4,
+    "painted": 648.0,
+    "after_export": 675.5,
+    "scene_cycle_1": 677.5,
+    "scene_cycle_2": 681.4
+  },
+  "units": {
+    "empty": true,
+    "different": true,
+    "lowStrength": true,
+    "range": true,
+    "erased": true
+  },
+  "low_strength_response": {
+    "strength": 0.05,
+    "channels": 30087,
+    "maxError": 0.5,
+    "tolerance": 0.526
+  },
+  "held_vs_settled": [
+    {
+      "stroke": 1,
+      "whole": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "far_corner": {
+        "pixels": 65536,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    {
+      "stroke": 2,
+      "whole": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "far_corner": {
+        "pixels": 65536,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    }
+  ],
+  "event_to_canvas_ms": [
+    {
+      "stroke": 1,
+      "phase": "held",
+      "since_start_ms": 141.39999997615814,
+      "since_latest_ms": 122.09999996423721
+    },
+    {
+      "stroke": 1,
+      "phase": "settled",
+      "since_start_ms": 5.800000011920929,
+      "since_latest_ms": 5.800000011920929
+    },
+    {
+      "stroke": 2,
+      "phase": "held",
+      "since_start_ms": 242.89999997615814,
+      "since_latest_ms": 234.5
+    },
+    {
+      "stroke": 2,
+      "phase": "settled",
+      "since_start_ms": 15.800000011920929,
+      "since_latest_ms": 15.800000011920929
+    }
+  ],
+  "frame_transfers": [
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 1,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 2.100000023841858
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 2,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 2.199999988079071
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 3,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 4.199999988079071
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 2.699999988079071
+    },
+    {
+      "strokes": 0,
+      "active_points": 1,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 1,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 260,
+        "bottom": 321
+      },
+      "bytes": 31684,
+      "roundtrip_ms": 113.59999996423721
+    },
+    {
+      "strokes": 0,
+      "active_points": 2,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 2,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 292,
+        "bottom": 321
+      },
+      "bytes": 43076,
+      "roundtrip_ms": 23.599999964237213
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 3,
+      "size": 768,
+      "region": null,
+      "bytes": 0,
+      "roundtrip_ms": 3.400000035762787
+    },
+    {
+      "strokes": 1,
+      "active_points": 1,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 4,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 232,
+        "right": 375,
+        "bottom": 375
+      },
+      "bytes": 85228,
+      "roundtrip_ms": 190.80000001192093
+    },
+    {
+      "strokes": 1,
+      "active_points": 2,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 5,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 232,
+        "right": 407,
+        "bottom": 375
+      },
+      "bytes": 103532,
+      "roundtrip_ms": 48.39999997615814
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 6,
+      "size": 768,
+      "region": null,
+      "bytes": 0,
+      "roundtrip_ms": 14.300000011920929
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "direct",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 7,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 407,
+        "bottom": 375
+      },
+      "bytes": 134992,
+      "roundtrip_ms": 7.800000011920929
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 8,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 407,
+        "bottom": 375
+      },
+      "bytes": 134992,
+      "roundtrip_ms": 50.200000047683716
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 9,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 226,
+        "right": 467,
+        "bottom": 435
+      },
+      "bytes": 201476,
+      "roundtrip_ms": 247.19999998807907
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 5,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.899999976158142
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 6,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.699999988079071
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 7,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 86.29999995231628
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 8,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.399999976158142
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 9,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.100000023841858
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 10,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 70.69999998807907
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 11,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 12,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 133.9000000357628
+    }
+  ],
+  "scenes": [
+    "bridge",
+    "temple",
+    "pavilion"
+  ],
+  "strokes": 2,
+  "undo": 1,
+  "mode_roundtrip": true,
+  "downloads": {
+    "single": [
+      880,
+      964
+    ],
+    "quad": [
+      2010,
+      685
+    ]
+  },
+  "export_transfers": [
+    {
+      "request": 1,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 2,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 291,
+        "bottom": 320
+      },
+      "bytes": [
+        42240,
+        2359296,
+        42240,
+        42240
+      ]
+    },
+    {
+      "request": 4,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 5,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 291,
+        "bottom": 320
+      },
+      "bytes": [
+        42240,
+        2359296,
+        42240,
+        42240
+      ]
+    },
+    {
+      "request": 7,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 10,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    }
+  ],
+  "sheet_titles": {
+    "temple_quad": "\u5c71\u4e2d\u56db\u65f6",
+    "single": "\u6eaa\u6865\u79cb\u610f",
+    "quad": "\u4e00\u6eaa\u56db\u65f6"
+  },
+  "closed_sheet_size": [
+    0,
+    0
+  ],
+  "errors": [],
+  "history": {
+    "warmup": 1,
+    "trials": [
+      {
+        "undo_ms": 105.10000002384186,
+        "revisit_ms": 910.7000000476837,
+        "quad_ms": 582.5999999642372
+      },
+      {
+        "undo_ms": 113.30000001192093,
+        "revisit_ms": 954.8000000119209,
+        "quad_ms": 549.3000000119209
+      },
+      {
+        "undo_ms": 133.80000001192093,
+        "revisit_ms": 972.8000000119209,
+        "quad_ms": 540
+      },
+      {
+        "undo_ms": 94.19999998807907,
+        "revisit_ms": 461.69999998807907,
+        "quad_ms": 277.80000001192093
+      },
+      {
+        "undo_ms": 46.60000002384186,
+        "revisit_ms": 476.19999998807907,
+        "quad_ms": 295.30000001192093
+      }
+    ],
+    "restored": {
+      "undo": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "revisit": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_eraser": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_to_4": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_to_3": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_to_2": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_to_1": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_to_0": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    "eraser": {
+      "pixels": 589824,
+      "changed": 18649,
+      "max_channel_error": 63,
+      "rgb_rmse": 1.4485607346118028
+    },
+    "frame_delivery": {
+      "warmup_pairs": 1,
+      "measured_pairs": 6,
+      "start_xy": [
+        0.28,
+        0.36
+      ],
+      "dx_css_px": 30,
+      "diameter_px": 88,
+      "strength_percent": 88,
+      "softness_percent": 55,
+      "mode": "pyramid",
+      "steps": [
+        "press",
+        "move",
+        "release",
+        "undo"
+      ],
+      "painted": {
+        "pixels": 589824,
+        "changed": 8540,
+        "max_channel_error": 127,
+        "rgb_rmse": 3.187095378163023
+      },
+      "full_vs_regional": {
+        "held": {
+          "pixels": 589824,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        },
+        "settled": {
+          "pixels": 589824,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        },
+        "undone": {
+          "pixels": 589824,
+          "changed": 0,
+          "max_channel_error": 0,
+          "rgb_rmse": 0.0
+        }
+      },
+      "undo_vs_original": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "trials": [
+        {
+          "pair": 1,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 28,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 13.599999964237213
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 29,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 12.400000035762787
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 30,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 0.800000011920929
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 31,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 1
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 22,
+              "phase": "held",
+              "since_start_ms": 14.599999964237213,
+              "since_latest_ms": 14.599999964237213
+            },
+            {
+              "stroke": 22,
+              "phase": "held",
+              "since_start_ms": 142.0999999642372,
+              "since_latest_ms": 12.699999988079071
+            },
+            {
+              "stroke": 22,
+              "phase": "settled",
+              "since_start_ms": 2.099999964237213,
+              "since_latest_ms": 2.099999964237213
+            }
+          ]
+        },
+        {
+          "pair": 1,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 32,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 8.899999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 33,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 7.800000011920929
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 34,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 2.699999988079071
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 35,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 4.300000011920929
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 23,
+              "phase": "held",
+              "since_start_ms": 10.300000011920929,
+              "since_latest_ms": 10.300000011920929
+            },
+            {
+              "stroke": 23,
+              "phase": "held",
+              "since_start_ms": 141.69999998807907,
+              "since_latest_ms": 8.799999952316284
+            },
+            {
+              "stroke": 23,
+              "phase": "settled",
+              "since_start_ms": 4.400000035762787,
+              "since_latest_ms": 4.400000035762787
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 36,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 11.100000023841858
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 37,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 8.300000011920929
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 38,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 1.899999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 39,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 4.899999976158142
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 24,
+              "phase": "held",
+              "since_start_ms": 12.400000035762787,
+              "since_latest_ms": 12.400000035762787
+            },
+            {
+              "stroke": 24,
+              "phase": "held",
+              "since_start_ms": 138.69999998807907,
+              "since_latest_ms": 9.299999952316284
+            },
+            {
+              "stroke": 24,
+              "phase": "settled",
+              "since_start_ms": 3.900000035762787,
+              "since_latest_ms": 3.900000035762787
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 40,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 6.700000047683716
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 41,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 10.200000047683716
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 42,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 1
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 43,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 1
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 25,
+              "phase": "held",
+              "since_start_ms": 17.80000001192093,
+              "since_latest_ms": 17.80000001192093
+            },
+            {
+              "stroke": 25,
+              "phase": "held",
+              "since_start_ms": 135.9000000357628,
+              "since_latest_ms": 10.699999988079071
+            },
+            {
+              "stroke": 25,
+              "phase": "settled",
+              "since_start_ms": 2.199999988079071,
+              "since_latest_ms": 2.199999988079071
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 44,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 11.300000011920929
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 45,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 19.5
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 46,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 2.399999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 47,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 1.5
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 26,
+              "phase": "held",
+              "since_start_ms": 12.399999976158142,
+              "since_latest_ms": 12.399999976158142
+            },
+            {
+              "stroke": 26,
+              "phase": "held",
+              "since_start_ms": 149.30000001192093,
+              "since_latest_ms": 20.100000023841858
+            },
+            {
+              "stroke": 26,
+              "phase": "settled",
+              "since_start_ms": 4.5,
+              "since_latest_ms": 4.5
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 48,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 15.800000011920929
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 49,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 23.5
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 50,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 6.200000047683716
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 51,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 2.900000035762787
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 27,
+              "phase": "held",
+              "since_start_ms": 29.19999998807907,
+              "since_latest_ms": 29.19999998807907
+            },
+            {
+              "stroke": 27,
+              "phase": "held",
+              "since_start_ms": 167.80000001192093,
+              "since_latest_ms": 24.900000035762787
+            },
+            {
+              "stroke": 27,
+              "phase": "settled",
+              "since_start_ms": 9.599999964237213,
+              "since_latest_ms": 9.599999964237213
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 52,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 24.599999964237213
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 53,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 26.30000001192093
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 54,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 1.699999988079071
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 55,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 3.099999964237213
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 28,
+              "phase": "held",
+              "since_start_ms": 33.89999997615814,
+              "since_latest_ms": 33.89999997615814
+            },
+            {
+              "stroke": 28,
+              "phase": "held",
+              "since_start_ms": 159.0999999642372,
+              "since_latest_ms": 28.19999998807907
+            },
+            {
+              "stroke": 28,
+              "phase": "settled",
+              "since_start_ms": 3.699999988079071,
+              "since_latest_ms": 3.699999988079071
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 56,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 22.19999998807907
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 57,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 28
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 58,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 3.5
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 59,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 0.8999999761581421
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 29,
+              "phase": "held",
+              "since_start_ms": 24.399999976158142,
+              "since_latest_ms": 24.399999976158142
+            },
+            {
+              "stroke": 29,
+              "phase": "held",
+              "since_start_ms": 163.39999997615814,
+              "since_latest_ms": 28.69999998807907
+            },
+            {
+              "stroke": 29,
+              "phase": "settled",
+              "since_start_ms": 6.199999988079071,
+              "since_latest_ms": 6.199999988079071
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 60,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 17.100000023841858
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 61,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 23.69999998807907
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 62,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 3.099999964237213
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 63,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 2.600000023841858
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 30,
+              "phase": "held",
+              "since_start_ms": 29.900000035762787,
+              "since_latest_ms": 29.900000035762787
+            },
+            {
+              "stroke": 30,
+              "phase": "held",
+              "since_start_ms": 152.20000004768372,
+              "since_latest_ms": 24.30000001192093
+            },
+            {
+              "stroke": 30,
+              "phase": "settled",
+              "since_start_ms": 7,
+              "since_latest_ms": 7
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 64,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 15.100000023841858
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 65,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 18
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 66,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 5.199999988079071
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 67,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 5.199999988079071
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 31,
+              "phase": "held",
+              "since_start_ms": 16.600000023841858,
+              "since_latest_ms": 16.600000023841858
+            },
+            {
+              "stroke": 31,
+              "phase": "held",
+              "since_start_ms": 146.5,
+              "since_latest_ms": 19.19999998807907
+            },
+            {
+              "stroke": 31,
+              "phase": "settled",
+              "since_start_ms": 7.600000023841858,
+              "since_latest_ms": 7.600000023841858
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "transport": "full",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 68,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 22.899999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 69,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 29.899999976158142
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 70,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 12.899999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 71,
+              "size": 768,
+              "region": null,
+              "bytes": 2359296,
+              "roundtrip_ms": 3.300000011920929
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 32,
+              "phase": "held",
+              "since_start_ms": 25.30000001192093,
+              "since_latest_ms": 25.30000001192093
+            },
+            {
+              "stroke": 32,
+              "phase": "held",
+              "since_start_ms": 166,
+              "since_latest_ms": 31.5
+            },
+            {
+              "stroke": 32,
+              "phase": "settled",
+              "since_start_ms": 17.099999964237213,
+              "since_latest_ms": 17.099999964237213
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "transport": "regional",
+          "frames": [
+            {
+              "strokes": 0,
+              "active_points": 1,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 72,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 260,
+                "bottom": 321
+              },
+              "bytes": 31684,
+              "roundtrip_ms": 19.899999976158142
+            },
+            {
+              "strokes": 0,
+              "active_points": 2,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 73,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 11.900000035762787
+            },
+            {
+              "strokes": 1,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 74,
+              "size": 768,
+              "region": null,
+              "bytes": 0,
+              "roundtrip_ms": 6.199999988079071
+            },
+            {
+              "strokes": 0,
+              "active_points": 0,
+              "mode": "pyramid",
+              "scene": "bridge",
+              "epoch": 28,
+              "revision": 75,
+              "size": 768,
+              "region": {
+                "left": 171,
+                "top": 232,
+                "right": 292,
+                "bottom": 321
+              },
+              "bytes": 43076,
+              "roundtrip_ms": 2.199999988079071
+            }
+          ],
+          "event_to_canvas_ms": [
+            {
+              "stroke": 33,
+              "phase": "held",
+              "since_start_ms": 31.799999952316284,
+              "since_latest_ms": 31.799999952316284
+            },
+            {
+              "stroke": 33,
+              "phase": "held",
+              "since_start_ms": 142.29999995231628,
+              "since_latest_ms": 12.5
+            },
+            {
+              "stroke": 33,
+              "phase": "settled",
+              "since_start_ms": 9.099999964237213,
+              "since_latest_ms": 9.099999964237213
+            }
+          ]
+        }
+      ]
+    },
+    "scene_return": {
+      "points": {
+        "tree": [
+          216,
+          276
+        ],
+        "mountain": [
+          578,
+          52
+        ]
+      },
+      "runs": [
+        {
+          "selected": {
+            "ms": 3.399999976158142,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ],
+            "raster": {
+              "opaque": 589824,
+              "pixels": 589824,
+              "changed": 0,
+              "max_channel_error": 0,
+              "rgb_rmse": 0.0
+            }
+          },
+          "controls": {
+            "ms": 315.7999999523163,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ],
+            "raster": {
+              "opaque": 589824,
+              "pixels": 589824,
+              "changed": 0,
+              "max_channel_error": 0,
+              "rgb_rmse": 0.0
+            },
+            "visible": {
+              "opaque": 589824,
+              "pixels": 589824,
+              "changed": 0,
+              "max_channel_error": 0,
+              "rgb_rmse": 0.0
+            }
+          },
+          "settled": {
+            "ms": 804.8999999761581,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ],
+            "raster": {
+              "opaque": 589824,
+              "pixels": 589824,
+              "changed": 0,
+              "max_channel_error": 0,
+              "rgb_rmse": 0.0
+            }
+          }
+        },
+        {
+          "selected": {
+            "ms": 5.400000035762787,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "controls": {
+            "ms": 171.10000002384186,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "settled": {
+            "ms": 910.7000000476837,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          }
+        },
+        {
+          "selected": {
+            "ms": 6,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "controls": {
+            "ms": 133.0999999642372,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "settled": {
+            "ms": 954.8000000119209,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          }
+        },
+        {
+          "selected": {
+            "ms": 3,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "controls": {
+            "ms": 131.69999998807907,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "settled": {
+            "ms": 972.8000000119209,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          }
+        },
+        {
+          "selected": {
+            "ms": 3.5,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "controls": {
+            "ms": 100.60000002384186,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "settled": {
+            "ms": 461.69999998807907,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          }
+        },
+        {
+          "selected": {
+            "ms": 3.600000023841858,
+            "enabled": false,
+            "busy": "true",
+            "status": "\u5df2\u663e\u793a\u6c5f\u5357\u6eaa\u6865\u7684\u753b\u7a3f\uff0c\u6b63\u5728\u51c6\u5907\u753b\u7b14\u2026",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "controls": {
+            "ms": 158.5,
+            "enabled": true,
+            "busy": "true",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          },
+          "settled": {
+            "ms": 476.19999998807907,
+            "enabled": true,
+            "busy": "false",
+            "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+            "tree": [
+              151,
+              89,
+              55,
+              255
+            ],
+            "mountain": [
+              179,
+              183,
+              182,
+              255
+            ]
+          }
+        }
+      ],
+      "changed_mode": {
+        "selected": {
+          "ms": 2.099999964237213,
+          "enabled": false,
+          "busy": "true",
+          "status": "\u6b63\u5728\u8fd8\u539f\u6c5f\u5357\u6eaa\u6865\u7684\u7b14\u8ff9\u2026",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          }
+        },
+        "controls": {
+          "ms": 796.3000000119209,
+          "enabled": true,
+          "busy": "false",
+          "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          },
+          "visible": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        },
+        "settled": {
+          "ms": 1050,
+          "enabled": true,
+          "busy": "false",
+          "status": "\u5df2\u5e26\u56de\u8fd9\u4e2a\u573a\u666f\u7684\u7b14\u8ff9\u3002",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        }
+      }
+    },
+    "eraser_core": {
+      "tool": "eraser",
+      "xyxy": [
+        568,
+        40,
+        592,
+        64
+      ],
+      "before": {
+        "pixels": 576,
+        "changed": 576,
+        "max_channel_error": 63,
+        "rgb_rmse": 14.770936177357058
+      },
+      "after": {
+        "pixels": 576,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    "canvas_edge": {
+      "points": [
+        [
+          0.15,
+          0.3
+        ],
+        [
+          0.06,
+          0.3
+        ],
+        [
+          -0.08,
+          0.3
+        ],
+        [
+          -0.08,
+          0.62
+        ],
+        [
+          -0.012,
+          0.62
+        ],
+        [
+          -0.012,
+          0.76
+        ],
+        [
+          0.15,
+          0.76
+        ]
+      ],
+      "pointer_events": [
+        {
+          "type": "pointerdown",
+          "target": "painting",
+          "captured": false,
+          "x_px": 115.2,
+          "y_px": 230.4
+        },
+        {
+          "type": "pointermove",
+          "target": "painting",
+          "captured": false,
+          "x_px": 46.079996725248336,
+          "y_px": 230.4
+        },
+        {
+          "type": "pointermove",
+          "target": "",
+          "captured": false,
+          "x_px": -61.44000040934396,
+          "y_px": 230.4
+        },
+        {
+          "type": "pointermove",
+          "target": "",
+          "captured": false,
+          "x_px": -61.44000040934396,
+          "y_px": 476.1600261980133
+        },
+        {
+          "type": "pointermove",
+          "target": "",
+          "captured": false,
+          "x_px": -9.216002619801332,
+          "y_px": 476.1600261980133
+        },
+        {
+          "type": "pointermove",
+          "target": "",
+          "captured": false,
+          "x_px": -9.216002619801332,
+          "y_px": 583.6800130990067
+        },
+        {
+          "type": "pointermove",
+          "target": "painting",
+          "captured": false,
+          "x_px": 115.2,
+          "y_px": 583.6800130990067
+        },
+        {
+          "type": "pointerup",
+          "target": "painting",
+          "captured": false,
+          "x_px": 115.2,
+          "y_px": 583.6800130990067
+        }
+      ],
+      "diameter_px": 40,
+      "strength": 1,
+      "softness": 0.25,
+      "far_xyxy": [
+        0,
+        300,
+        24,
+        420
+      ],
+      "far": {
+        "pixels": 2880,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "shortcut_xyxy": [
+        59,
+        326,
+        94,
+        416
+      ],
+      "shortcut": {
+        "pixels": 3150,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "near_xyxy": [
+        0,
+        506,
+        7,
+        551
+      ],
+      "near": {
+        "pixels": 315,
+        "changed": 315,
+        "max_channel_error": 61,
+        "rgb_rmse": 16.623499653825625
+      },
+      "revisit": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "revisit_count": "1 \u7b14",
+      "single_export": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    "export_transfers": [
+      {
+        "request": 1,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 2,
+        "size": 768,
+        "region": {
+          "left": 171,
+          "top": 232,
+          "right": 291,
+          "bottom": 320
+        },
+        "bytes": [
+          42240,
+          2359296,
+          42240,
+          42240
+        ]
+      },
+      {
+        "request": 4,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 5,
+        "size": 768,
+        "region": {
+          "left": 171,
+          "top": 232,
+          "right": 291,
+          "bottom": 320
+        },
+        "bytes": [
+          42240,
+          2359296,
+          42240,
+          42240
+        ]
+      },
+      {
+        "request": 7,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 10,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 11,
+        "size": 768,
+        "region": {
+          "left": 171,
+          "top": 232,
+          "right": 291,
+          "bottom": 320
+        },
+        "bytes": [
+          42240,
+          2359296,
+          42240,
+          42240
+        ]
+      },
+      {
+        "request": 13,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 14,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 16,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 17,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 19,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 20,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 22,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 23,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 25,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 26,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 28,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 29,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 31,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 32,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 33,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 34,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 35,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 36,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 37,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 38,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 39,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 40,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 41,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 42,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 43,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 44,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 45,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 46,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 47,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 48,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 49,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 50,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 51,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 52,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 53,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 54,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 55,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 56,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 57,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 58,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 59,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 60,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 61,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 63,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 64,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      {
+        "request": 66,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      },
+      {
+        "request": 67,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      {
+        "request": 69,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296
+        ]
+      }
+    ],
+    "erased_quad": {
+      "tree_points": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          0.27,
+          0.34
+        ],
+        [
+          0.34,
+          0.36
+        ]
+      ],
+      "bank_points": [
+        [
+          0.75,
+          0.81
+        ],
+        [
+          0.82,
+          0.85
+        ]
+      ],
+      "transfers": {
+        "tree": {
+          "request": 72,
+          "size": 768,
+          "region": {
+            "left": 110,
+            "top": 217,
+            "right": 305,
+            "bottom": 351
+          },
+          "bytes": [
+            104520,
+            2359296,
+            104520,
+            104520
+          ]
+        },
+        "tree_and_bank": {
+          "request": 75,
+          "size": 768,
+          "region": {
+            "left": 110,
+            "top": 217,
+            "right": 654,
+            "bottom": 677
+          },
+          "bytes": [
+            1000960,
+            2359296,
+            1000960,
+            1000960
+          ]
+        },
+        "bank_erased": {
+          "request": 78,
+          "size": 768,
+          "region": {
+            "left": 110,
+            "top": 217,
+            "right": 305,
+            "bottom": 351
+          },
+          "bytes": [
+            104520,
+            2359296,
+            104520,
+            104520
+          ]
+        },
+        "both_erased": {
+          "request": 81,
+          "size": 768,
+          "region": null,
+          "bytes": [
+            2359296,
+            2359296,
+            2359296,
+            2359296
+          ]
+        }
+      },
+      "added_bank": {
+        "pixels": 589824,
+        "changed": 4691,
+        "max_channel_error": 78,
+        "rgb_rmse": 1.1009305158635347
+      },
+      "after_bank_eraser": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "after_both_erasers": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "identical_tree_quad": true,
+      "identical_blank_quad": true
+    },
+    "quad_transport": {
+      "pairs": [
+        [
+          {
+            "request": "regional",
+            "elapsed_ms": 167.69999998807907,
+            "bytes": 6441984
+          },
+          {
+            "request": "full",
+            "elapsed_ms": 184.5999999642372,
+            "bytes": 9437184
+          }
+        ],
+        [
+          {
+            "request": "full",
+            "elapsed_ms": 333,
+            "bytes": 9437184
+          },
+          {
+            "request": "regional",
+            "elapsed_ms": 363.9000000357628,
+            "bytes": 6441984
+          }
+        ],
+        [
+          {
+            "request": "regional",
+            "elapsed_ms": 361.5999999642372,
+            "bytes": 6441984
+          },
+          {
+            "request": "full",
+            "elapsed_ms": 392.60000002384186,
+            "bytes": 9437184
+          }
+        ],
+        [
+          {
+            "request": "full",
+            "elapsed_ms": 295.19999998807907,
+            "bytes": 9437184
+          },
+          {
+            "request": "regional",
+            "elapsed_ms": 318.0999999642372,
+            "bytes": 6441984
+          }
+        ],
+        [
+          {
+            "request": "regional",
+            "elapsed_ms": 337.0999999642372,
+            "bytes": 6441984
+          },
+          {
+            "request": "full",
+            "elapsed_ms": 358,
+            "bytes": 9437184
+          }
+        ],
+        [
+          {
+            "request": "full",
+            "elapsed_ms": 361.69999998807907,
+            "bytes": 9437184
+          },
+          {
+            "request": "regional",
+            "elapsed_ms": 210,
+            "bytes": 6441984
+          }
+        ]
+      ],
+      "identical_five_stroke_png": true,
+      "full": {
+        "request": 61,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      },
+      "direct": {
+        "request": 64,
+        "size": 768,
+        "region": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ]
+      },
+      "blank": {
+        "request": 67,
+        "size": 768,
+        "region": null,
+        "bytes": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ]
+      }
+    }
+  },
+  "browser": "Edg/158.0.4370.45"
+}

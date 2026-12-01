@@ -1,0 +1,85 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "before_revision": "71d1410",
+  "after_entry": "studio.js?v=23",
+  "painting_box_xyxy": [
+    56,
+    56,
+    824,
+    824
+  ],
+  "scenes": {
+    "temple": {
+      "example": "../examples/temple-snow.png",
+      "strokes": 5,
+      "size": [
+        880,
+        964
+      ],
+      "before": {
+        "empty": "一溪秋色",
+        "painted": "小亭听雪",
+        "after_brush_switch": "春山新绿"
+      },
+      "after": {
+        "empty": "山寺清夏",
+        "painted": "山寺初雪",
+        "after_brush_switch": "山寺初雪"
+      },
+      "changed_rgb_pixels_in_painting": 0,
+      "changed_rgb_bounds_xyxy": [
+        57,
+        863,
+        216,
+        901
+      ]
+    },
+    "pavilion": {
+      "example": "../examples/pavilion-spring.png",
+      "strokes": 5,
+      "size": [
+        880,
+        964
+      ],
+      "before": {
+        "empty": "春山新绿",
+        "painted": "春山新绿",
+        "after_brush_switch": "一溪秋色"
+      },
+      "after": {
+        "empty": "湖亭清夏",
+        "painted": "亭畔春色",
+        "after_brush_switch": "亭畔春色"
+      },
+      "changed_rgb_pixels_in_painting": 0,
+      "changed_rgb_bounds_xyxy": [
+        57,
+        862,
+        176,
+        901
+      ]
+    }
+  },
+  "bridge": {
+    "autumn": "一溪秋色",
+    "two_seasons": "溪山小景",
+    "winter_erased": "一溪秋色",
+    "all_erased": "溪桥清夏",
+    "undo_erase": "一溪秋色",
+    "manually_blank": ""
+  },
+  "focus_before_export_ready": {
+    "titles_after_refresh": {
+      "single": "寺前春雪",
+      "quad": "山寺四时"
+    },
+    "bridge_png_byte_identical_after_refresh": {
+      "single": true,
+      "quad": true
+    }
+  },
+  "browser_errors_before_after": [
+    [],
+    []
+  ]
+}

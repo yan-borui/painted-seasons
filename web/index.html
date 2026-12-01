@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#243e50">
   <title>画中四时 · 山水换季画室</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./studio.css">
-  <script type="module" src="./studio.js"></script>
+  <link rel="stylesheet" href="./studio.css?v=5">
 </head>
 <body>
   <header class="masthead">
@@ -40,6 +39,8 @@
         </div>
         <div class="canvas-bar">
           <div class="desk-actions">
+            <button id="mode" type="button" aria-label="直接覆盖对照" aria-pressed="false" disabled>多尺度融合</button>
+            <button id="clear" type="button" disabled>清空</button>
             <button id="undo" type="button" title="撤销上一笔（Ctrl+Z）" disabled><i class="undo-icon" aria-hidden="true"></i>撤销</button>
             <button id="compare" type="button" title="按住按钮或空格查看夏景" aria-pressed="false" disabled><i class="compare-icon" aria-hidden="true"></i>按住看原图</button>
           </div>
@@ -54,6 +55,7 @@
         <div class="guidance">
           <span id="status" role="status">正在展开江南溪桥…</span>
           <button id="retry" class="text-button" type="button" hidden>重新载入</button>
+          <div id="draft-warning" role="status" hidden>此标签页暂时无法保存最新画稿，刷新前请先导出作品。</div>
         </div>
       </section>
       <section class="brush-section" aria-labelledby="brush-heading">
@@ -84,18 +86,22 @@
     <div class="dialog-head"><h2 id="help-heading">作画说明</h2><button class="close-dialog" type="button" aria-label="关闭作画说明">×</button></div>
     <div class="help-body">
       <ol class="instructions">
-        <li><strong>在树冠上落第一笔</strong><p>点「江南溪桥」的画签，选「秋染」，沿桥边的树冠拖动。抬笔稍候，就能看清叶色。</p></li>
-        <li><strong>换色、擦除、对照</strong><p>换时令可以接着画。橡皮擦回夏景，撤销或 <kbd>Ctrl+Z</kbd> 退回上一笔。按住画布下方的原图按钮或空格，可以查看夏景原画。</p></li>
-        <li><strong>给作品落款</strong><p>点「导出作品」，挑单幅或四联，填写题签、落款，再下载 PNG。切回场景能继续本次画稿，刷新前记得导出。</p></li>
+        <li><strong>在树冠上落第一笔</strong><p>点「江南溪桥」的画签，选「秋染」，沿桥边的树冠拖动。树叶跟着笔尖变色，桥下的溪水仍是夏景。</p></li>
+        <li><strong>换色、擦除、对照</strong><p>夏荫和橡皮都按浓度把季色刷淡。想让这处在四联里继续换季，选夏荫。想连四联的笔迹一起擦淡，选橡皮。按 <kbd>Ctrl+Z</kbd> 撤销上一笔，按住空格或原图按钮查看夏景。</p></li>
+        <li><strong>给作品落款</strong><p>点「导出作品」，挑单幅或四联。点画笺上的一处看原尺寸，再点「看全幅」回到题签、落款和下载。同一标签页刷新后能接着画。想留住成品，关闭画室前记得下载 PNG。</p></li>
       </ol>
       <a class="source-link" href="https://github.com/yan-borui/painted-seasons" target="_blank" rel="noreferrer">在 GitHub 查看源码</a>
     </div>
   </dialog>
 
   <dialog id="export-dialog" aria-labelledby="export-heading">
-    <div class="dialog-head"><h2 id="export-heading">装裱画笺</h2><button class="close-dialog" type="button" aria-label="关闭导出">×</button></div>
+    <div class="dialog-head">
+      <h2 id="export-heading">装裱画笺</h2>
+      <button id="preview-scale" class="text-button" type="button" aria-controls="preview-mat" disabled>看原尺寸</button>
+      <button class="close-dialog" type="button" aria-label="关闭导出">×</button>
+    </div>
     <div class="export-layout">
-      <div class="preview-mat" id="preview-mat"><canvas id="print-preview" aria-label="实际导出的作品预览"></canvas><span id="export-state" role="status"></span></div>
+      <div class="preview-mat" id="preview-mat" role="region" aria-label="画笺预览"><canvas id="print-preview" width="0" height="0" aria-label="实际导出的作品预览"></canvas><span id="export-state" role="status"></span></div>
       <div class="export-controls">
         <fieldset><legend>版式</legend><div class="format-switch">
           <label><input type="radio" name="format" value="single" checked><i class="format-icon" aria-hidden="true"></i>单幅画笺</label>
@@ -104,13 +110,35 @@
         <p id="format-hint" class="form-note"></p>
         <label class="field-label" for="inscription">题签</label>
         <input class="text-field" id="inscription" type="text" list="titles" maxlength="32" autocomplete="off" placeholder="选题或自拟">
-        <datalist id="titles"><option>春山新绿</option><option>绿荫深处</option><option>一溪秋色</option><option>小亭听雪</option><option>山中四时</option></datalist>
+        <datalist id="titles"></datalist>
         <label class="field-label" for="signature">落款</label>
         <input class="text-field" id="signature" type="text" maxlength="28" placeholder="你的名字或雅号" autocomplete="off">
         <button id="download" class="primary-button" type="button" disabled><i class="download-icon" aria-hidden="true"></i>下载 PNG</button>
       </div>
     </div>
   </dialog>
+  <template id="local-entry">
+    <main class="local-guide" aria-labelledby="local-heading">
+      <img src="./art/bridge/summer.webp" width="768" height="768" alt="江南溪桥的夏景">
+      <section>
+        <h1 id="local-heading">打开本地画室</h1>
+        <p>请将代码包全部解压，进入 <code>painted-seasons</code> 文件夹，双击 <strong>打开画室.cmd</strong>。在新打开的浏览器页面作画，保留启动窗口即可。</p>
+        <p>电脑需要 Python 3.7 或更高版本。macOS 和 Linux 可在同一文件夹运行 <code>python3 tools/open_studio.py</code>。</p>
+        <a class="source-link" href="../examples/two-seasons.png">先看一幅导出的画笺</a>
+      </section>
+    </main>
+  </template>
+  <script data-src="./studio.js?v=24">
+    if (location.protocol === "file:") {
+      document.querySelector(".header-actions").hidden = true;
+      document.querySelector(".workbench").replaceWith(document.getElementById("local-entry").content);
+    } else {
+      const entry = document.createElement("script");
+      entry.type = "module";
+      entry.src = document.currentScript.dataset.src;
+      document.head.append(entry);
+    }
+  </script>
   <noscript>请启用 JavaScript 以载入画笔和季节图。</noscript>
 </body>
 </html>

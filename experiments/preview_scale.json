@@ -1,0 +1,194 @@
+[
+  {
+    "scene": "bridge",
+    "diameter_px": 4,
+    "preview_levels": 4,
+    "pixels": 497,
+    "rmse": 4.263377966288462,
+    "relative_error": 0.4808733454826603
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 4,
+    "preview_levels": 5,
+    "pixels": 497,
+    "rmse": 4.392619259288903,
+    "relative_error": 0.49545068144279597
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 16,
+    "preview_levels": 4,
+    "pixels": 1683,
+    "rmse": 1.9897240468294075,
+    "relative_error": 0.12472769525660642
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 16,
+    "preview_levels": 5,
+    "pixels": 1683,
+    "rmse": 4.800310282438489,
+    "relative_error": 0.3009118973051621
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 88,
+    "preview_levels": 4,
+    "pixels": 9942,
+    "rmse": 0.6462369602638837,
+    "relative_error": 0.02417423297010039
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 88,
+    "preview_levels": 5,
+    "pixels": 9942,
+    "rmse": 4.775872551346145,
+    "relative_error": 0.17865436796528236
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 240,
+    "preview_levels": 4,
+    "pixels": 33579,
+    "rmse": 0.544139534194308,
+    "relative_error": 0.020145901125208823
+  },
+  {
+    "scene": "bridge",
+    "diameter_px": 240,
+    "preview_levels": 5,
+    "pixels": 33579,
+    "rmse": 1.7731492577895844,
+    "relative_error": 0.06564803213675417
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 4,
+    "preview_levels": 4,
+    "pixels": 353,
+    "rmse": 5.86928755089167,
+    "relative_error": 0.41204386681668104
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 4,
+    "preview_levels": 5,
+    "pixels": 353,
+    "rmse": 5.980452893243933,
+    "relative_error": 0.4198480503946126
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 16,
+    "preview_levels": 4,
+    "pixels": 1214,
+    "rmse": 2.854950323719503,
+    "relative_error": 0.10115286669710377
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 16,
+    "preview_levels": 5,
+    "pixels": 1214,
+    "rmse": 5.674664059757528,
+    "relative_error": 0.2010572766953317
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 88,
+    "preview_levels": 4,
+    "pixels": 7528,
+    "rmse": 0.622875418323506,
+    "relative_error": 0.015475969048211928
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 88,
+    "preview_levels": 5,
+    "pixels": 7528,
+    "rmse": 5.027448568342855,
+    "relative_error": 0.12491203882241121
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 240,
+    "preview_levels": 4,
+    "pixels": 27545,
+    "rmse": 0.5466997526908005,
+    "relative_error": 0.0175295502228442
+  },
+  {
+    "scene": "temple",
+    "diameter_px": 240,
+    "preview_levels": 5,
+    "pixels": 27545,
+    "rmse": 2.0215724095263843,
+    "relative_error": 0.06482032396665693
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 4,
+    "preview_levels": 4,
+    "pixels": 389,
+    "rmse": 2.6442934628625827,
+    "relative_error": 0.5789369523034981
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 4,
+    "preview_levels": 5,
+    "pixels": 389,
+    "rmse": 2.6844948174696524,
+    "relative_error": 0.587738566058385
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 16,
+    "preview_levels": 4,
+    "pixels": 1347,
+    "rmse": 1.2035993203428292,
+    "relative_error": 0.1948623031550098
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 16,
+    "preview_levels": 5,
+    "pixels": 1347,
+    "rmse": 1.609409968104553,
+    "relative_error": 0.2605629031230722
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 88,
+    "preview_levels": 4,
+    "pixels": 8279,
+    "rmse": 0.5789172189132308,
+    "relative_error": 0.0656761421655514
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 88,
+    "preview_levels": 5,
+    "pixels": 8279,
+    "rmse": 1.3506346191555616,
+    "relative_error": 0.15322479339601613
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 240,
+    "preview_levels": 4,
+    "pixels": 29569,
+    "rmse": 0.5232700420024963,
+    "relative_error": 0.05653797197801616
+  },
+  {
+    "scene": "pavilion",
+    "diameter_px": 240,
+    "preview_levels": 5,
+    "pixels": 29569,
+    "rmse": 0.8058792834566858,
+    "relative_error": 0.08707316813203016
+  }
+]

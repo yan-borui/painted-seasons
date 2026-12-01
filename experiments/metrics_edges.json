@@ -1,0 +1,2593 @@
+{
+  "grid_px": 768,
+  "gray": "Pillow L from RGB",
+  "blur_ksize": 5,
+  "sigma_px": 1.4,
+  "border": "reflect101",
+  "canny_low": 40,
+  "canny_high": 100,
+  "sobel_ksize": 3,
+  "l2gradient": true,
+  "tolerance_euclidean_px": [
+    0,
+    2
+  ],
+  "landmark_window_px": 33,
+  "landmarks_normalized": {
+    "bridge": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        0.66,
+        0.65
+      ],
+      [
+        0.79,
+        0.74
+      ]
+    ],
+    "temple": [
+      [
+        0.49,
+        0.49
+      ],
+      [
+        0.63,
+        0.44
+      ],
+      [
+        0.79,
+        0.37
+      ]
+    ],
+    "pavilion": [
+      [
+        0.61,
+        0.48
+      ],
+      [
+        0.73,
+        0.47
+      ],
+      [
+        0.68,
+        0.65
+      ]
+    ]
+  },
+  "bridge_crop_xyxy": [
+    435,
+    453,
+    579,
+    535
+  ],
+  "python": "3.10.11",
+  "opencv": "4.13.0",
+  "numpy": "2.2.6",
+  "pillow": "12.1.1",
+  "webp": "1.6.0",
+  "rows": [
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 46578,
+          "scores": {
+            "0": {
+              "precision": 0.39422044742152945,
+              "recall": 0.31683202484686396,
+              "f1": 0.35131489577454006,
+              "matched_candidate": 18362,
+              "matched_reference": 18362
+            },
+            "2": {
+              "precision": 0.7909313409764266,
+              "recall": 0.6451557242688293,
+              "f1": 0.710644771453906,
+              "matched_candidate": 36840,
+              "matched_reference": 37390
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 410,
+          "scores": {
+            "0": {
+              "precision": 0.6146341463414634,
+              "recall": 0.5142857142857142,
+              "f1": 0.5599999999999998,
+              "matched_candidate": 252,
+              "matched_reference": 252
+            },
+            "2": {
+              "precision": 0.926829268292683,
+              "recall": 0.789795918367347,
+              "f1": 0.8528431002986633,
+              "matched_candidate": 380,
+              "matched_reference": 387
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1396,
+          "scores": {
+            "0": {
+              "precision": 0.5429799426934098,
+              "recall": 0.4855861627162076,
+              "f1": 0.5126817720662834,
+              "matched_candidate": 758,
+              "matched_reference": 758
+            },
+            "2": {
+              "precision": 0.8696275071633238,
+              "recall": 0.8001281229980781,
+              "f1": 0.8334314464288757,
+              "matched_candidate": 1214,
+              "matched_reference": 1249
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 46488,
+          "scores": {
+            "0": {
+              "precision": 0.39289709172259507,
+              "recall": 0.31515831248382364,
+              "f1": 0.3497601562574802,
+              "matched_candidate": 18265,
+              "matched_reference": 18265
+            },
+            "2": {
+              "precision": 0.7904620547237997,
+              "recall": 0.6449141575360193,
+              "f1": 0.7103087897545766,
+              "matched_candidate": 36747,
+              "matched_reference": 37376
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 367,
+          "scores": {
+            "0": {
+              "precision": 0.6130790190735694,
+              "recall": 0.45918367346938777,
+              "f1": 0.5250875145857642,
+              "matched_candidate": 225,
+              "matched_reference": 225
+            },
+            "2": {
+              "precision": 0.9237057220708447,
+              "recall": 0.7244897959183674,
+              "f1": 0.8120582331010983,
+              "matched_candidate": 339,
+              "matched_reference": 355
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1348,
+          "scores": {
+            "0": {
+              "precision": 0.5526706231454006,
+              "recall": 0.47725816784112746,
+              "f1": 0.5122035063595737,
+              "matched_candidate": 745,
+              "matched_reference": 745
+            },
+            "2": {
+              "precision": 0.879080118694362,
+              "recall": 0.7853939782190903,
+              "f1": 0.8296004520286326,
+              "matched_candidate": 1185,
+              "matched_reference": 1226
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 12633,
+          "scores": {
+            "0": {
+              "precision": 0.18253779783107735,
+              "recall": 0.03978949184712277,
+              "f1": 0.06533688445628152,
+              "matched_candidate": 2306,
+              "matched_reference": 2306
+            },
+            "2": {
+              "precision": 0.6642127760626929,
+              "recall": 0.16133206798378052,
+              "f1": 0.2596075101582478,
+              "matched_candidate": 8391,
+              "matched_reference": 9350
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 206,
+          "scores": {
+            "0": {
+              "precision": 0.16019417475728157,
+              "recall": 0.0673469387755102,
+              "f1": 0.09482758620689656,
+              "matched_candidate": 33,
+              "matched_reference": 33
+            },
+            "2": {
+              "precision": 0.7718446601941747,
+              "recall": 0.34285714285714286,
+              "f1": 0.4748040313549832,
+              "matched_candidate": 159,
+              "matched_reference": 168
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 695,
+          "scores": {
+            "0": {
+              "precision": 0.18129496402877698,
+              "recall": 0.08071748878923767,
+              "f1": 0.11170212765957446,
+              "matched_candidate": 126,
+              "matched_reference": 126
+            },
+            "2": {
+              "precision": 0.7913669064748201,
+              "recall": 0.35746316463805256,
+              "f1": 0.49247408453416347,
+              "matched_candidate": 550,
+              "matched_reference": 558
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "early",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 12286,
+          "scores": {
+            "0": {
+              "precision": 0.19111183460849748,
+              "recall": 0.04051419204555259,
+              "f1": 0.06685554021155736,
+              "matched_candidate": 2348,
+              "matched_reference": 2348
+            },
+            "2": {
+              "precision": 0.6745075695914049,
+              "recall": 0.1570011215598309,
+              "f1": 0.2547139820747474,
+              "matched_candidate": 8287,
+              "matched_reference": 9099
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 129,
+          "scores": {
+            "0": {
+              "precision": 0.34108527131782945,
+              "recall": 0.08979591836734693,
+              "f1": 0.14216478190630047,
+              "matched_candidate": 44,
+              "matched_reference": 44
+            },
+            "2": {
+              "precision": 0.8604651162790697,
+              "recall": 0.23265306122448978,
+              "f1": 0.36627301146231334,
+              "matched_candidate": 111,
+              "matched_reference": 114
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 447,
+          "scores": {
+            "0": {
+              "precision": 0.30201342281879195,
+              "recall": 0.08648302370275464,
+              "f1": 0.1344621513944223,
+              "matched_candidate": 135,
+              "matched_reference": 135
+            },
+            "2": {
+              "precision": 0.8568232662192393,
+              "recall": 0.25112107623318386,
+              "f1": 0.38840647947773016,
+              "matched_candidate": 383,
+              "matched_reference": 392
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "late",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 12400,
+          "scores": {
+            "0": {
+              "precision": 0.18758064516129033,
+              "recall": 0.04013458717970839,
+              "f1": 0.06612181081657309,
+              "matched_candidate": 2326,
+              "matched_reference": 2326
+            },
+            "2": {
+              "precision": 0.6711290322580645,
+              "recall": 0.15891640065568113,
+              "f1": 0.25698210231117563,
+              "matched_candidate": 8322,
+              "matched_reference": 9210
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 307,
+          "scores": {
+            "0": {
+              "precision": 0.18566775244299674,
+              "recall": 0.11632653061224489,
+              "f1": 0.14303638644918445,
+              "matched_candidate": 57,
+              "matched_reference": 57
+            },
+            "2": {
+              "precision": 0.755700325732899,
+              "recall": 0.5020408163265306,
+              "f1": 0.6032917199606769,
+              "matched_candidate": 232,
+              "matched_reference": 246
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 718,
+          "scores": {
+            "0": {
+              "precision": 0.1977715877437326,
+              "recall": 0.09096732863549008,
+              "f1": 0.1246160596752962,
+              "matched_candidate": 142,
+              "matched_reference": 142
+            },
+            "2": {
+              "precision": 0.745125348189415,
+              "recall": 0.35874439461883406,
+              "f1": 0.4843135590822937,
+              "matched_candidate": 535,
+              "matched_reference": 560
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "scaled",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 14119,
+          "scores": {
+            "0": {
+              "precision": 0.1817409164955025,
+              "recall": 0.04427573117073592,
+              "f1": 0.07120459527707634,
+              "matched_candidate": 2566,
+              "matched_reference": 2566
+            },
+            "2": {
+              "precision": 0.6497627310716056,
+              "recall": 0.17444569062203433,
+              "f1": 0.27504768303466137,
+              "matched_candidate": 9174,
+              "matched_reference": 10110
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 282,
+          "scores": {
+            "0": {
+              "precision": 0.19858156028368795,
+              "recall": 0.11428571428571428,
+              "f1": 0.1450777202072539,
+              "matched_candidate": 56,
+              "matched_reference": 56
+            },
+            "2": {
+              "precision": 0.7340425531914894,
+              "recall": 0.4326530612244898,
+              "f1": 0.5444192191745134,
+              "matched_candidate": 207,
+              "matched_reference": 212
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1045,
+          "scores": {
+            "0": {
+              "precision": 0.18564593301435406,
+              "recall": 0.12427930813581038,
+              "f1": 0.1488871834228703,
+              "matched_candidate": 194,
+              "matched_reference": 194
+            },
+            "2": {
+              "precision": 0.7167464114832536,
+              "recall": 0.46316463805253044,
+              "f1": 0.5627061334508221,
+              "matched_candidate": 749,
+              "matched_reference": 723
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "spring",
+      "source": "seed",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 10971,
+          "scores": {
+            "0": {
+              "precision": 0.20162245921064625,
+              "recall": 0.038167543783970324,
+              "f1": 0.06418477787772393,
+              "matched_candidate": 2212,
+              "matched_reference": 2212
+            },
+            "2": {
+              "precision": 0.7238173366147115,
+              "recall": 0.1493227504098007,
+              "f1": 0.24757171753716767,
+              "matched_candidate": 7941,
+              "matched_reference": 8654
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 85,
+          "scores": {
+            "0": {
+              "precision": 0.32941176470588235,
+              "recall": 0.05714285714285714,
+              "f1": 0.09739130434782607,
+              "matched_candidate": 28,
+              "matched_reference": 28
+            },
+            "2": {
+              "precision": 0.7294117647058823,
+              "recall": 0.13877551020408163,
+              "f1": 0.23318584070796458,
+              "matched_candidate": 62,
+              "matched_reference": 68
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 300,
+          "scores": {
+            "0": {
+              "precision": 0.26666666666666666,
+              "recall": 0.05124919923126201,
+              "f1": 0.08597528210639441,
+              "matched_candidate": 80,
+              "matched_reference": 80
+            },
+            "2": {
+              "precision": 0.9433333333333334,
+              "recall": 0.18577834721332478,
+              "f1": 0.3104226279070207,
+              "matched_candidate": 283,
+              "matched_reference": 290
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "summer",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 58959,
+          "scores": {
+            "0": {
+              "precision": 0.8755067080513578,
+              "recall": 0.8906737986368735,
+              "f1": 0.8830251295824282,
+              "matched_candidate": 51619,
+              "matched_reference": 51619
+            },
+            "2": {
+              "precision": 0.9445716514866263,
+              "recall": 0.9579328789578121,
+              "f1": 0.9512053474891258,
+              "matched_candidate": 55691,
+              "matched_reference": 55517
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 483,
+          "scores": {
+            "0": {
+              "precision": 0.9130434782608695,
+              "recall": 0.9,
+              "f1": 0.9064748201438848,
+              "matched_candidate": 441,
+              "matched_reference": 441
+            },
+            "2": {
+              "precision": 0.9917184265010351,
+              "recall": 0.9816326530612245,
+              "f1": 0.9866497656482519,
+              "matched_candidate": 479,
+              "matched_reference": 481
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1517,
+          "scores": {
+            "0": {
+              "precision": 0.8971654581410679,
+              "recall": 0.8718770019218449,
+              "f1": 0.8843404808317088,
+              "matched_candidate": 1361,
+              "matched_reference": 1361
+            },
+            "2": {
+              "precision": 0.972313777191826,
+              "recall": 0.9519538757206919,
+              "f1": 0.9620261164952026,
+              "matched_candidate": 1475,
+              "matched_reference": 1486
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 56737,
+          "scores": {
+            "0": {
+              "precision": 0.4948798843788004,
+              "recall": 0.4844793374169614,
+              "f1": 0.4896243853102221,
+              "matched_candidate": 28078,
+              "matched_reference": 28078
+            },
+            "2": {
+              "precision": 0.8143363237393588,
+              "recall": 0.8059874040203606,
+              "f1": 0.8101403544557613,
+              "matched_candidate": 46203,
+              "matched_reference": 46711
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 490,
+          "scores": {
+            "0": {
+              "precision": 0.6244897959183674,
+              "recall": 0.6244897959183674,
+              "f1": 0.6244897959183674,
+              "matched_candidate": 306,
+              "matched_reference": 306
+            },
+            "2": {
+              "precision": 0.9,
+              "recall": 0.8714285714285714,
+              "f1": 0.8854838709677421,
+              "matched_candidate": 441,
+              "matched_reference": 427
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1761,
+          "scores": {
+            "0": {
+              "precision": 0.5718341851220897,
+              "recall": 0.6450992953235106,
+              "f1": 0.6062612883804938,
+              "matched_candidate": 1007,
+              "matched_reference": 1007
+            },
+            "2": {
+              "precision": 0.8392958546280522,
+              "recall": 0.934657270980141,
+              "f1": 0.8844134173642871,
+              "matched_candidate": 1478,
+              "matched_reference": 1459
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 55811,
+          "scores": {
+            "0": {
+              "precision": 0.4977155041120926,
+              "recall": 0.47930290742817705,
+              "f1": 0.4883357066258812,
+              "matched_candidate": 27778,
+              "matched_reference": 27778
+            },
+            "2": {
+              "precision": 0.8201250649513536,
+              "recall": 0.8001725476662929,
+              "f1": 0.8100259575979103,
+              "matched_candidate": 45772,
+              "matched_reference": 46374
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 502,
+          "scores": {
+            "0": {
+              "precision": 0.6334661354581673,
+              "recall": 0.6489795918367347,
+              "f1": 0.6411290322580645,
+              "matched_candidate": 318,
+              "matched_reference": 318
+            },
+            "2": {
+              "precision": 0.8924302788844621,
+              "recall": 0.8938775510204081,
+              "f1": 0.8931533286602518,
+              "matched_candidate": 448,
+              "matched_reference": 438
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1752,
+          "scores": {
+            "0": {
+              "precision": 0.5713470319634704,
+              "recall": 0.6412556053811659,
+              "f1": 0.6042861454874736,
+              "matched_candidate": 1001,
+              "matched_reference": 1001
+            },
+            "2": {
+              "precision": 0.8424657534246576,
+              "recall": 0.9340166559897501,
+              "f1": 0.885882169876331,
+              "matched_candidate": 1476,
+              "matched_reference": 1458
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 10502,
+          "scores": {
+            "0": {
+              "precision": 0.18634545800799848,
+              "recall": 0.03376757829350358,
+              "f1": 0.05717457674160422,
+              "matched_candidate": 1957,
+              "matched_reference": 1957
+            },
+            "2": {
+              "precision": 0.6619691487335746,
+              "recall": 0.1332413079113105,
+              "f1": 0.2218321814990576,
+              "matched_candidate": 6952,
+              "matched_reference": 7722
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 218,
+          "scores": {
+            "0": {
+              "precision": 0.1834862385321101,
+              "recall": 0.08163265306122448,
+              "f1": 0.11299435028248588,
+              "matched_candidate": 40,
+              "matched_reference": 40
+            },
+            "2": {
+              "precision": 0.7660550458715596,
+              "recall": 0.33877551020408164,
+              "f1": 0.46979274347980815,
+              "matched_candidate": 167,
+              "matched_reference": 166
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 701,
+          "scores": {
+            "0": {
+              "precision": 0.21112696148359486,
+              "recall": 0.09481101857783472,
+              "f1": 0.1308576480990274,
+              "matched_candidate": 148,
+              "matched_reference": 148
+            },
+            "2": {
+              "precision": 0.7589158345221113,
+              "recall": 0.3452914798206278,
+              "f1": 0.47463400786731014,
+              "matched_candidate": 532,
+              "matched_reference": 539
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "early",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 11064,
+          "scores": {
+            "0": {
+              "precision": 0.19812002892263195,
+              "recall": 0.037822448451384695,
+              "f1": 0.06351874121618685,
+              "matched_candidate": 2192,
+              "matched_reference": 2192
+            },
+            "2": {
+              "precision": 0.6717281272595806,
+              "recall": 0.1422137865585368,
+              "f1": 0.2347317391909282,
+              "matched_candidate": 7432,
+              "matched_reference": 8242
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 147,
+          "scores": {
+            "0": {
+              "precision": 0.3129251700680272,
+              "recall": 0.09387755102040816,
+              "f1": 0.14442700156985872,
+              "matched_candidate": 46,
+              "matched_reference": 46
+            },
+            "2": {
+              "precision": 0.8639455782312925,
+              "recall": 0.2714285714285714,
+              "f1": 0.4130788324916545,
+              "matched_candidate": 127,
+              "matched_reference": 133
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 528,
+          "scores": {
+            "0": {
+              "precision": 0.3087121212121212,
+              "recall": 0.10442024343369635,
+              "f1": 0.1560555289612255,
+              "matched_candidate": 163,
+              "matched_reference": 163
+            },
+            "2": {
+              "precision": 0.8541666666666666,
+              "recall": 0.3113388853299167,
+              "f1": 0.4563432536728922,
+              "matched_candidate": 451,
+              "matched_reference": 486
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "late",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 11396,
+          "scores": {
+            "0": {
+              "precision": 0.1798876798876799,
+              "recall": 0.035372271590026746,
+              "f1": 0.059119551268186465,
+              "matched_candidate": 2050,
+              "matched_reference": 2050
+            },
+            "2": {
+              "precision": 0.6557564057564057,
+              "recall": 0.14171339832628763,
+              "f1": 0.23306078363899013,
+              "matched_candidate": 7473,
+              "matched_reference": 8213
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 237,
+          "scores": {
+            "0": {
+              "precision": 0.20253164556962025,
+              "recall": 0.09795918367346938,
+              "f1": 0.13204951856946356,
+              "matched_candidate": 48,
+              "matched_reference": 48
+            },
+            "2": {
+              "precision": 0.8270042194092827,
+              "recall": 0.39591836734693875,
+              "f1": 0.5354814178484417,
+              "matched_candidate": 196,
+              "matched_reference": 194
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 646,
+          "scores": {
+            "0": {
+              "precision": 0.1563467492260062,
+              "recall": 0.0647021140294683,
+              "f1": 0.0915269596737653,
+              "matched_candidate": 101,
+              "matched_reference": 101
+            },
+            "2": {
+              "precision": 0.804953560371517,
+              "recall": 0.3542600896860987,
+              "f1": 0.49199372432542493,
+              "matched_candidate": 520,
+              "matched_reference": 553
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "scaled",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 12620,
+          "scores": {
+            "0": {
+              "precision": 0.17789223454833597,
+              "recall": 0.03873695108273661,
+              "f1": 0.06362026213248317,
+              "matched_candidate": 2245,
+              "matched_reference": 2245
+            },
+            "2": {
+              "precision": 0.6420760697305864,
+              "recall": 0.15470623759813648,
+              "f1": 0.24933578992947328,
+              "matched_candidate": 8103,
+              "matched_reference": 8966
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 253,
+          "scores": {
+            "0": {
+              "precision": 0.16996047430830039,
+              "recall": 0.08775510204081632,
+              "f1": 0.11574697173620459,
+              "matched_candidate": 43,
+              "matched_reference": 43
+            },
+            "2": {
+              "precision": 0.6521739130434783,
+              "recall": 0.3551020408163265,
+              "f1": 0.459830866807611,
+              "matched_candidate": 165,
+              "matched_reference": 174
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1090,
+          "scores": {
+            "0": {
+              "precision": 0.15871559633027524,
+              "recall": 0.1108263933376041,
+              "f1": 0.1305167861184459,
+              "matched_candidate": 173,
+              "matched_reference": 173
+            },
+            "2": {
+              "precision": 0.6669724770642201,
+              "recall": 0.4791800128122998,
+              "f1": 0.5576917258880905,
+              "matched_candidate": 727,
+              "matched_reference": 748
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "autumn",
+      "source": "seed",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 10192,
+          "scores": {
+            "0": {
+              "precision": 0.20692700156985872,
+              "recall": 0.036390302821154345,
+              "f1": 0.06189560802383084,
+              "matched_candidate": 2109,
+              "matched_reference": 2109
+            },
+            "2": {
+              "precision": 0.7105572998430141,
+              "recall": 0.13696833750323528,
+              "f1": 0.2296658597019518,
+              "matched_candidate": 7242,
+              "matched_reference": 7938
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 94,
+          "scores": {
+            "0": {
+              "precision": 0.20212765957446807,
+              "recall": 0.03877551020408163,
+              "f1": 0.06506849315068493,
+              "matched_candidate": 19,
+              "matched_reference": 19
+            },
+            "2": {
+              "precision": 0.6808510638297872,
+              "recall": 0.1489795918367347,
+              "f1": 0.2444665375961488,
+              "matched_candidate": 64,
+              "matched_reference": 73
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 380,
+          "scores": {
+            "0": {
+              "precision": 0.29210526315789476,
+              "recall": 0.07110826393337603,
+              "f1": 0.11437403400309118,
+              "matched_candidate": 111,
+              "matched_reference": 111
+            },
+            "2": {
+              "precision": 0.8842105263157894,
+              "recall": 0.2319026265214606,
+              "f1": 0.36743719564508137,
+              "matched_candidate": 336,
+              "matched_reference": 362
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 71463,
+          "scores": {
+            "0": {
+              "precision": 0.2676070134195318,
+              "recall": 0.32998015701837635,
+              "f1": 0.2955384876910477,
+              "matched_candidate": 19124,
+              "matched_reference": 19124
+            },
+            "2": {
+              "precision": 0.6507983152120678,
+              "recall": 0.7954619963764991,
+              "f1": 0.7158950887457182,
+              "matched_candidate": 46508,
+              "matched_reference": 46101
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 515,
+          "scores": {
+            "0": {
+              "precision": 0.34757281553398056,
+              "recall": 0.3653061224489796,
+              "f1": 0.35621890547263685,
+              "matched_candidate": 179,
+              "matched_reference": 179
+            },
+            "2": {
+              "precision": 0.7669902912621359,
+              "recall": 0.8387755102040816,
+              "f1": 0.8012783337240724,
+              "matched_candidate": 395,
+              "matched_reference": 411
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1712,
+          "scores": {
+            "0": {
+              "precision": 0.3119158878504673,
+              "recall": 0.3420884048686739,
+              "f1": 0.32630614115490375,
+              "matched_candidate": 534,
+              "matched_reference": 534
+            },
+            "2": {
+              "precision": 0.7120327102803738,
+              "recall": 0.8071748878923767,
+              "f1": 0.7566246032307062,
+              "matched_candidate": 1219,
+              "matched_reference": 1260
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 70443,
+          "scores": {
+            "0": {
+              "precision": 0.2680465056854478,
+              "recall": 0.32580450349409024,
+              "f1": 0.29411673079019923,
+              "matched_candidate": 18882,
+              "matched_reference": 18882
+            },
+            "2": {
+              "precision": 0.6500432974177704,
+              "recall": 0.7869899059615219,
+              "f1": 0.7119912223360122,
+              "matched_candidate": 45791,
+              "matched_reference": 45610
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 546,
+          "scores": {
+            "0": {
+              "precision": 0.3443223443223443,
+              "recall": 0.3836734693877551,
+              "f1": 0.3629343629343629,
+              "matched_candidate": 188,
+              "matched_reference": 188
+            },
+            "2": {
+              "precision": 0.7673992673992674,
+              "recall": 0.8775510204081632,
+              "f1": 0.8187870662818969,
+              "matched_candidate": 419,
+              "matched_reference": 430
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 1706,
+          "scores": {
+            "0": {
+              "precision": 0.32532239155920284,
+              "recall": 0.3555413196668802,
+              "f1": 0.33976124885215797,
+              "matched_candidate": 555,
+              "matched_reference": 555
+            },
+            "2": {
+              "precision": 0.7209847596717468,
+              "recall": 0.820627802690583,
+              "f1": 0.7675860375659861,
+              "matched_candidate": 1230,
+              "matched_reference": 1281
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 14170,
+          "scores": {
+            "0": {
+              "precision": 0.1889908256880734,
+              "recall": 0.04620826503321543,
+              "f1": 0.07425996533795494,
+              "matched_candidate": 2678,
+              "matched_reference": 2678
+            },
+            "2": {
+              "precision": 0.6503175723359209,
+              "recall": 0.17413510482270728,
+              "f1": 0.27471102166116357,
+              "matched_candidate": 9215,
+              "matched_reference": 10092
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 224,
+          "scores": {
+            "0": {
+              "precision": 0.20535714285714285,
+              "recall": 0.09387755102040816,
+              "f1": 0.1288515406162465,
+              "matched_candidate": 46,
+              "matched_reference": 46
+            },
+            "2": {
+              "precision": 0.65625,
+              "recall": 0.3163265306122449,
+              "f1": 0.42688524590163934,
+              "matched_candidate": 147,
+              "matched_reference": 155
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 523,
+          "scores": {
+            "0": {
+              "precision": 0.19120458891013384,
+              "recall": 0.06406149903907751,
+              "f1": 0.09596928982725528,
+              "matched_candidate": 100,
+              "matched_reference": 100
+            },
+            "2": {
+              "precision": 0.7648183556405354,
+              "recall": 0.26713645099295324,
+              "f1": 0.3959686216232577,
+              "matched_candidate": 400,
+              "matched_reference": 417
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "early",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 12307,
+          "scores": {
+            "0": {
+              "precision": 0.20516779068822621,
+              "recall": 0.04356828573893538,
+              "f1": 0.07187384361390226,
+              "matched_candidate": 2525,
+              "matched_reference": 2525
+            },
+            "2": {
+              "precision": 0.6994393434630698,
+              "recall": 0.1634716590458114,
+              "f1": 0.2650064944018241,
+              "matched_candidate": 8608,
+              "matched_reference": 9474
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 116,
+          "scores": {
+            "0": {
+              "precision": 0.25862068965517243,
+              "recall": 0.061224489795918366,
+              "f1": 0.099009900990099,
+              "matched_candidate": 30,
+              "matched_reference": 30
+            },
+            "2": {
+              "precision": 0.8362068965517241,
+              "recall": 0.20612244897959184,
+              "f1": 0.3307227492151369,
+              "matched_candidate": 97,
+              "matched_reference": 101
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 441,
+          "scores": {
+            "0": {
+              "precision": 0.3219954648526077,
+              "recall": 0.09096732863549008,
+              "f1": 0.14185814185814186,
+              "matched_candidate": 142,
+              "matched_reference": 142
+            },
+            "2": {
+              "precision": 0.8752834467120182,
+              "recall": 0.2658552210121717,
+              "f1": 0.40783592871845725,
+              "matched_candidate": 386,
+              "matched_reference": 415
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "late",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 14561,
+          "scores": {
+            "0": {
+              "precision": 0.17443856877961678,
+              "recall": 0.0438271072383746,
+              "f1": 0.07005350543328369,
+              "matched_candidate": 2540,
+              "matched_reference": 2540
+            },
+            "2": {
+              "precision": 0.6321681203214065,
+              "recall": 0.17570528858597187,
+              "f1": 0.274981898874849,
+              "matched_candidate": 9205,
+              "matched_reference": 10183
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 283,
+          "scores": {
+            "0": {
+              "precision": 0.18374558303886926,
+              "recall": 0.10612244897959183,
+              "f1": 0.13454075032341525,
+              "matched_candidate": 52,
+              "matched_reference": 52
+            },
+            "2": {
+              "precision": 0.7102473498233216,
+              "recall": 0.4387755102040816,
+              "f1": 0.5424420246650139,
+              "matched_candidate": 201,
+              "matched_reference": 215
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 793,
+          "scores": {
+            "0": {
+              "precision": 0.17906683480453972,
+              "recall": 0.09096732863549008,
+              "f1": 0.12064570943075617,
+              "matched_candidate": 142,
+              "matched_reference": 142
+            },
+            "2": {
+              "precision": 0.7528373266078184,
+              "recall": 0.4196028187059577,
+              "f1": 0.5388636094291314,
+              "matched_candidate": 597,
+              "matched_reference": 655
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "scaled",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 16199,
+          "scores": {
+            "0": {
+              "precision": 0.17575158960429657,
+              "recall": 0.049124320593563975,
+              "f1": 0.07678614774658143,
+              "matched_candidate": 2847,
+              "matched_reference": 2847
+            },
+            "2": {
+              "precision": 0.6141119822211247,
+              "recall": 0.18590285566387715,
+              "f1": 0.2854076344237053,
+              "matched_candidate": 9948,
+              "matched_reference": 10774
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 266,
+          "scores": {
+            "0": {
+              "precision": 0.15789473684210525,
+              "recall": 0.08571428571428572,
+              "f1": 0.11111111111111112,
+              "matched_candidate": 42,
+              "matched_reference": 42
+            },
+            "2": {
+              "precision": 0.5902255639097744,
+              "recall": 0.32448979591836735,
+              "f1": 0.4187579681943233,
+              "matched_candidate": 157,
+              "matched_reference": 159
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 635,
+          "scores": {
+            "0": {
+              "precision": 0.1889763779527559,
+              "recall": 0.07687379884689302,
+              "f1": 0.1092896174863388,
+              "matched_candidate": 120,
+              "matched_reference": 120
+            },
+            "2": {
+              "precision": 0.7354330708661417,
+              "recall": 0.3164638052530429,
+              "f1": 0.44251095976989996,
+              "matched_candidate": 467,
+              "matched_reference": 494
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "bridge",
+      "season": "winter",
+      "source": "seed",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 57955,
+          "candidate_edges": 13489,
+          "scores": {
+            "0": {
+              "precision": 0.19297205130106013,
+              "recall": 0.04491415753601932,
+              "f1": 0.07286826045574156,
+              "matched_candidate": 2603,
+              "matched_reference": 2603
+            },
+            "2": {
+              "precision": 0.6947142115798057,
+              "recall": 0.1760676386851868,
+              "f1": 0.2809353244022593,
+              "matched_candidate": 9371,
+              "matched_reference": 10204
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 490,
+          "candidate_edges": 100,
+          "scores": {
+            "0": {
+              "precision": 0.21,
+              "recall": 0.04285714285714286,
+              "f1": 0.0711864406779661,
+              "matched_candidate": 21,
+              "matched_reference": 21
+            },
+            "2": {
+              "precision": 0.78,
+              "recall": 0.17142857142857143,
+              "f1": 0.2810810810810811,
+              "matched_candidate": 78,
+              "matched_reference": 84
+            }
+          }
+        },
+        "bridge_crop": {
+          "pixels": 11808,
+          "reference_edges": 1561,
+          "candidate_edges": 351,
+          "scores": {
+            "0": {
+              "precision": 0.31054131054131057,
+              "recall": 0.06982703395259449,
+              "f1": 0.11401673640167363,
+              "matched_candidate": 109,
+              "matched_reference": 109
+            },
+            "2": {
+              "precision": 0.9430199430199431,
+              "recall": 0.21780909673286356,
+              "f1": 0.35388212209782227,
+              "matched_candidate": 331,
+              "matched_reference": 340
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "spring",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 63839,
+          "scores": {
+            "0": {
+              "precision": 0.41645389182161374,
+              "recall": 0.4356004128913866,
+              "f1": 0.42581203152027675,
+              "matched_candidate": 26586,
+              "matched_reference": 26586
+            },
+            "2": {
+              "precision": 0.7387803693666881,
+              "recall": 0.7730244294070421,
+              "f1": 0.7555145663647056,
+              "matched_candidate": 47163,
+              "matched_reference": 47180
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 323,
+          "scores": {
+            "0": {
+              "precision": 0.48606811145510836,
+              "recall": 0.615686274509804,
+              "f1": 0.5432525951557093,
+              "matched_candidate": 157,
+              "matched_reference": 157
+            },
+            "2": {
+              "precision": 0.6749226006191951,
+              "recall": 0.8941176470588236,
+              "f1": 0.7692093411950415,
+              "matched_candidate": 218,
+              "matched_reference": 228
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "spring",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 62523,
+          "scores": {
+            "0": {
+              "precision": 0.42203669049789677,
+              "recall": 0.4323398817033408,
+              "f1": 0.4271261614166856,
+              "matched_candidate": 26387,
+              "matched_reference": 26387
+            },
+            "2": {
+              "precision": 0.745821537674136,
+              "recall": 0.7665197516097849,
+              "f1": 0.7560290046354481,
+              "matched_candidate": 46631,
+              "matched_reference": 46783
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 352,
+          "scores": {
+            "0": {
+              "precision": 0.4375,
+              "recall": 0.6039215686274509,
+              "f1": 0.5074135090609555,
+              "matched_candidate": 154,
+              "matched_reference": 154
+            },
+            "2": {
+              "precision": 0.6306818181818182,
+              "recall": 0.8823529411764706,
+              "f1": 0.73558648111332,
+              "matched_candidate": 222,
+              "matched_reference": 225
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "spring",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 13937,
+          "scores": {
+            "0": {
+              "precision": 0.18102891583554567,
+              "recall": 0.04133829239919388,
+              "f1": 0.06730692276910764,
+              "matched_candidate": 2523,
+              "matched_reference": 2523
+            },
+            "2": {
+              "precision": 0.6289732367080434,
+              "recall": 0.1600937197909328,
+              "f1": 0.25522464040392034,
+              "matched_candidate": 8766,
+              "matched_reference": 9771
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 172,
+          "scores": {
+            "0": {
+              "precision": 0.05813953488372093,
+              "recall": 0.0392156862745098,
+              "f1": 0.0468384074941452,
+              "matched_candidate": 10,
+              "matched_reference": 10
+            },
+            "2": {
+              "precision": 0.38372093023255816,
+              "recall": 0.26666666666666666,
+              "f1": 0.3146603098927295,
+              "matched_candidate": 66,
+              "matched_reference": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "summer",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 62189,
+          "scores": {
+            "0": {
+              "precision": 0.8906880638054961,
+              "recall": 0.9075582062163092,
+              "f1": 0.8990440018827807,
+              "matched_candidate": 55391,
+              "matched_reference": 55391
+            },
+            "2": {
+              "precision": 0.9552975606618533,
+              "recall": 0.9680173021152492,
+              "f1": 0.9616153707187741,
+              "matched_candidate": 59409,
+              "matched_reference": 59081
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 281,
+          "scores": {
+            "0": {
+              "precision": 0.8718861209964412,
+              "recall": 0.9607843137254902,
+              "f1": 0.914179104477612,
+              "matched_candidate": 245,
+              "matched_reference": 245
+            },
+            "2": {
+              "precision": 0.9110320284697508,
+              "recall": 0.996078431372549,
+              "f1": 0.9516589342426859,
+              "matched_candidate": 256,
+              "matched_reference": 254
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "autumn",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 64952,
+          "scores": {
+            "0": {
+              "precision": 0.4893305825840621,
+              "recall": 0.5207510690937689,
+              "f1": 0.5045521292217328,
+              "matched_candidate": 31783,
+              "matched_reference": 31783
+            },
+            "2": {
+              "precision": 0.7865500677423328,
+              "recall": 0.8365802107056838,
+              "f1": 0.8107940935358807,
+              "matched_candidate": 51088,
+              "matched_reference": 51059
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 301,
+          "scores": {
+            "0": {
+              "precision": 0.584717607973422,
+              "recall": 0.6901960784313725,
+              "f1": 0.6330935251798562,
+              "matched_candidate": 176,
+              "matched_reference": 176
+            },
+            "2": {
+              "precision": 0.770764119601329,
+              "recall": 0.9490196078431372,
+              "f1": 0.8506537779730611,
+              "matched_candidate": 232,
+              "matched_reference": 242
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "autumn",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 64165,
+          "scores": {
+            "0": {
+              "precision": 0.49283877503311774,
+              "recall": 0.5181295364802648,
+              "f1": 0.5051678141823353,
+              "matched_candidate": 31623,
+              "matched_reference": 31623
+            },
+            "2": {
+              "precision": 0.7914439336086652,
+              "recall": 0.8325987580489244,
+              "f1": 0.811499894150397,
+              "matched_candidate": 50783,
+              "matched_reference": 50816
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 306,
+          "scores": {
+            "0": {
+              "precision": 0.5751633986928104,
+              "recall": 0.6901960784313725,
+              "f1": 0.6274509803921569,
+              "matched_candidate": 176,
+              "matched_reference": 176
+            },
+            "2": {
+              "precision": 0.7647058823529411,
+              "recall": 0.9529411764705882,
+              "f1": 0.8485092667203867,
+              "matched_candidate": 234,
+              "matched_reference": 243
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "autumn",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 11779,
+          "scores": {
+            "0": {
+              "precision": 0.1787078699380253,
+              "recall": 0.03448953844641423,
+              "f1": 0.057820139537438885,
+              "matched_candidate": 2105,
+              "matched_reference": 2105
+            },
+            "2": {
+              "precision": 0.6356227183971475,
+              "recall": 0.13443546933626072,
+              "f1": 0.22193190028931425,
+              "matched_candidate": 7487,
+              "matched_reference": 8205
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 227,
+          "scores": {
+            "0": {
+              "precision": 0.048458149779735685,
+              "recall": 0.043137254901960784,
+              "f1": 0.04564315352697096,
+              "matched_candidate": 11,
+              "matched_reference": 11
+            },
+            "2": {
+              "precision": 0.3039647577092511,
+              "recall": 0.3176470588235294,
+              "f1": 0.3106553276638319,
+              "matched_candidate": 69,
+              "matched_reference": 81
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "winter",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 68722,
+          "scores": {
+            "0": {
+              "precision": 0.33361951049154565,
+              "recall": 0.37564923893631313,
+              "f1": 0.3533890794189049,
+              "matched_candidate": 22927,
+              "matched_reference": 22927
+            },
+            "2": {
+              "precision": 0.6671953668403131,
+              "recall": 0.7545753936395065,
+              "f1": 0.7082002536021771,
+              "matched_candidate": 45851,
+              "matched_reference": 46054
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 438,
+          "scores": {
+            "0": {
+              "precision": 0.1872146118721461,
+              "recall": 0.3215686274509804,
+              "f1": 0.23665223665223664,
+              "matched_candidate": 82,
+              "matched_reference": 82
+            },
+            "2": {
+              "precision": 0.5136986301369864,
+              "recall": 0.8901960784313725,
+              "f1": 0.6514626819982016,
+              "matched_candidate": 225,
+              "matched_reference": 227
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "winter",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 67755,
+          "scores": {
+            "0": {
+              "precision": 0.33253634418124123,
+              "recall": 0.3691609457178903,
+              "f1": 0.3498928471596732,
+              "matched_candidate": 22531,
+              "matched_reference": 22531
+            },
+            "2": {
+              "precision": 0.6658991956313187,
+              "recall": 0.7474153326888733,
+              "f1": 0.7043064496500789,
+              "matched_candidate": 45118,
+              "matched_reference": 45617
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 432,
+          "scores": {
+            "0": {
+              "precision": 0.1875,
+              "recall": 0.3176470588235294,
+              "f1": 0.23580786026200873,
+              "matched_candidate": 81,
+              "matched_reference": 81
+            },
+            "2": {
+              "precision": 0.5185185185185185,
+              "recall": 0.8941176470588236,
+              "f1": 0.6563849475632325,
+              "matched_candidate": 224,
+              "matched_reference": 228
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "temple",
+      "season": "winter",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 61033,
+          "candidate_edges": 16596,
+          "scores": {
+            "0": {
+              "precision": 0.1737768136900458,
+              "recall": 0.04725312535841266,
+              "f1": 0.0743021293588736,
+              "matched_candidate": 2884,
+              "matched_reference": 2884
+            },
+            "2": {
+              "precision": 0.6158712942877802,
+              "recall": 0.18335982173578227,
+              "f1": 0.28258672233542936,
+              "matched_candidate": 10221,
+              "matched_reference": 11191
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 255,
+          "candidate_edges": 269,
+          "scores": {
+            "0": {
+              "precision": 0.048327137546468404,
+              "recall": 0.050980392156862744,
+              "f1": 0.04961832061068702,
+              "matched_candidate": 13,
+              "matched_reference": 13
+            },
+            "2": {
+              "precision": 0.3754646840148699,
+              "recall": 0.4745098039215686,
+              "f1": 0.4192165203073545,
+              "matched_candidate": 101,
+              "matched_reference": 121
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "spring",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 35867,
+          "scores": {
+            "0": {
+              "precision": 0.49086904396799286,
+              "recall": 0.4238222478996654,
+              "f1": 0.45488838362959905,
+              "matched_candidate": 17606,
+              "matched_reference": 17606
+            },
+            "2": {
+              "precision": 0.7692307692307693,
+              "recall": 0.6725885269974242,
+              "f1": 0.717670780730257,
+              "matched_candidate": 27590,
+              "matched_reference": 27940
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 353,
+          "scores": {
+            "0": {
+              "precision": 0.7875354107648725,
+              "recall": 0.6731234866828087,
+              "f1": 0.7258485639686685,
+              "matched_candidate": 278,
+              "matched_reference": 278
+            },
+            "2": {
+              "precision": 0.9943342776203966,
+              "recall": 0.8958837772397095,
+              "f1": 0.9425451695195103,
+              "matched_candidate": 351,
+              "matched_reference": 370
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "spring",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 34989,
+          "scores": {
+            "0": {
+              "precision": 0.498528108834205,
+              "recall": 0.41989841361546426,
+              "f1": 0.45584738011237425,
+              "matched_candidate": 17443,
+              "matched_reference": 17443
+            },
+            "2": {
+              "precision": 0.779273485952728,
+              "recall": 0.6654630365181387,
+              "f1": 0.7178854997771881,
+              "matched_candidate": 27266,
+              "matched_reference": 27644
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 380,
+          "scores": {
+            "0": {
+              "precision": 0.7315789473684211,
+              "recall": 0.6731234866828087,
+              "f1": 0.7011349306431274,
+              "matched_candidate": 278,
+              "matched_reference": 278
+            },
+            "2": {
+              "precision": 0.9315789473684211,
+              "recall": 0.8958837772397095,
+              "f1": 0.913382751863655,
+              "matched_candidate": 354,
+              "matched_reference": 370
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "spring",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 6251,
+          "scores": {
+            "0": {
+              "precision": 0.1748520236762118,
+              "recall": 0.02631135504682121,
+              "f1": 0.045739872782055574,
+              "matched_candidate": 1093,
+              "matched_reference": 1093
+            },
+            "2": {
+              "precision": 0.6229403295472724,
+              "recall": 0.10517320237837317,
+              "f1": 0.17996267471050456,
+              "matched_candidate": 3894,
+              "matched_reference": 4369
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 263,
+          "scores": {
+            "0": {
+              "precision": 0.1634980988593156,
+              "recall": 0.10411622276029056,
+              "f1": 0.1272189349112426,
+              "matched_candidate": 43,
+              "matched_reference": 43
+            },
+            "2": {
+              "precision": 0.6045627376425855,
+              "recall": 0.4891041162227603,
+              "f1": 0.5407389324286784,
+              "matched_candidate": 159,
+              "matched_reference": 202
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "summer",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 41965,
+          "scores": {
+            "0": {
+              "precision": 0.8816632908376028,
+              "recall": 0.8906622373077201,
+              "f1": 0.886139918089718,
+              "matched_candidate": 36999,
+              "matched_reference": 36999
+            },
+            "2": {
+              "precision": 0.9438341475038723,
+              "recall": 0.9528899159866157,
+              "f1": 0.9483404136974765,
+              "matched_candidate": 39608,
+              "matched_reference": 39584
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 383,
+          "scores": {
+            "0": {
+              "precision": 0.9399477806788512,
+              "recall": 0.8716707021791767,
+              "f1": 0.9045226130653267,
+              "matched_candidate": 360,
+              "matched_reference": 360
+            },
+            "2": {
+              "precision": 1.0,
+              "recall": 0.9539951573849879,
+              "f1": 0.976456009913259,
+              "matched_candidate": 383,
+              "matched_reference": 394
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "autumn",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 50334,
+          "scores": {
+            "0": {
+              "precision": 0.5420987801486074,
+              "recall": 0.6568450446546785,
+              "f1": 0.5939809523809524,
+              "matched_candidate": 27286,
+              "matched_reference": 27286
+            },
+            "2": {
+              "precision": 0.76584416100449,
+              "recall": 0.9096073758455502,
+              "f1": 0.8315579200907455,
+              "matched_candidate": 38548,
+              "matched_reference": 37786
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 419,
+          "scores": {
+            "0": {
+              "precision": 0.711217183770883,
+              "recall": 0.7215496368038741,
+              "f1": 0.716346153846154,
+              "matched_candidate": 298,
+              "matched_reference": 298
+            },
+            "2": {
+              "precision": 0.9355608591885441,
+              "recall": 0.9685230024213075,
+              "f1": 0.9517566222351712,
+              "matched_candidate": 392,
+              "matched_reference": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "autumn",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 49179,
+          "scores": {
+            "0": {
+              "precision": 0.5510278777526993,
+              "recall": 0.652343467899184,
+              "f1": 0.5974206349206349,
+              "matched_candidate": 27099,
+              "matched_reference": 27099
+            },
+            "2": {
+              "precision": 0.7744565769942455,
+              "recall": 0.9032762812642932,
+              "f1": 0.8339209110968433,
+              "matched_candidate": 38087,
+              "matched_reference": 37523
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 425,
+          "scores": {
+            "0": {
+              "precision": 0.7223529411764706,
+              "recall": 0.7433414043583535,
+              "f1": 0.7326968973747017,
+              "matched_candidate": 307,
+              "matched_reference": 307
+            },
+            "2": {
+              "precision": 0.9435294117647058,
+              "recall": 0.9733656174334141,
+              "f1": 0.9582153163943733,
+              "matched_candidate": 401,
+              "matched_reference": 402
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "autumn",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 6385,
+          "scores": {
+            "0": {
+              "precision": 0.17963978073610024,
+              "recall": 0.02761127560723141,
+              "f1": 0.047865459249676584,
+              "matched_candidate": 1147,
+              "matched_reference": 1147
+            },
+            "2": {
+              "precision": 0.6537196554424433,
+              "recall": 0.10945812570713272,
+              "f1": 0.18751837380501074,
+              "matched_candidate": 4174,
+              "matched_reference": 4547
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 179,
+          "scores": {
+            "0": {
+              "precision": 0.2122905027932961,
+              "recall": 0.09200968523002422,
+              "f1": 0.12837837837837837,
+              "matched_candidate": 38,
+              "matched_reference": 38
+            },
+            "2": {
+              "precision": 0.6480446927374302,
+              "recall": 0.39951573849878935,
+              "f1": 0.4942990328370544,
+              "matched_candidate": 116,
+              "matched_reference": 165
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "winter",
+      "source": "resize",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 63224,
+          "scores": {
+            "0": {
+              "precision": 0.17816019233202582,
+              "recall": 0.2711537998603789,
+              "f1": 0.2150336467331647,
+              "matched_candidate": 11264,
+              "matched_reference": 11264
+            },
+            "2": {
+              "precision": 0.5170188535998987,
+              "recall": 0.7504633976071833,
+              "f1": 0.6122432485820404,
+              "matched_candidate": 32688,
+              "matched_reference": 31175
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 734,
+          "scores": {
+            "0": {
+              "precision": 0.19618528610354224,
+              "recall": 0.3486682808716707,
+              "f1": 0.25108979947689625,
+              "matched_candidate": 144,
+              "matched_reference": 144
+            },
+            "2": {
+              "precision": 0.5640326975476839,
+              "recall": 0.9709443099273608,
+              "f1": 0.7135537999982807,
+              "matched_candidate": 414,
+              "matched_reference": 401
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "winter",
+      "source": "ImageGen",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 62227,
+          "scores": {
+            "0": {
+              "precision": 0.18040400469249682,
+              "recall": 0.2702390409474977,
+              "f1": 0.21636728085729706,
+              "matched_candidate": 11226,
+              "matched_reference": 11226
+            },
+            "2": {
+              "precision": 0.5208028669227185,
+              "recall": 0.7473821044269516,
+              "f1": 0.6138516879884521,
+              "matched_candidate": 32408,
+              "matched_reference": 31047
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 733,
+          "scores": {
+            "0": {
+              "precision": 0.19508867667121418,
+              "recall": 0.34624697336561744,
+              "f1": 0.24956369982547993,
+              "matched_candidate": 143,
+              "matched_reference": 143
+            },
+            "2": {
+              "precision": 0.5648021828103683,
+              "recall": 0.9685230024213075,
+              "f1": 0.7135132340332025,
+              "matched_candidate": 414,
+              "matched_reference": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "scene": "pavilion",
+      "season": "winter",
+      "source": "baseline",
+      "regions": {
+        "whole": {
+          "pixels": 589824,
+          "reference_edges": 41541,
+          "candidate_edges": 8364,
+          "scores": {
+            "0": {
+              "precision": 0.15710186513629842,
+              "recall": 0.0316314003033148,
+              "f1": 0.05266005410279531,
+              "matched_candidate": 1314,
+              "matched_reference": 1314
+            },
+            "2": {
+              "precision": 0.5946915351506457,
+              "recall": 0.1321345177053995,
+              "f1": 0.21622581874119354,
+              "matched_candidate": 4974,
+              "matched_reference": 5489
+            }
+          }
+        },
+        "landmarks": {
+          "pixels": 3267,
+          "reference_edges": 413,
+          "candidate_edges": 237,
+          "scores": {
+            "0": {
+              "precision": 0.20675105485232068,
+              "recall": 0.11864406779661017,
+              "f1": 0.1507692307692308,
+              "matched_candidate": 49,
+              "matched_reference": 49
+            },
+            "2": {
+              "precision": 0.6497890295358649,
+              "recall": 0.41404358353510895,
+              "f1": 0.5057956957235736,
+              "matched_candidate": 154,
+              "matched_reference": 171
+            }
+          }
+        }
+      }
+    }
+  ]
+}

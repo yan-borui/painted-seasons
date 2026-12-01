@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-01",
+  "environment": "Windows 11 build 26300, Intel Core i7-1355U / Iris Xe, Edge 158.0.4370.45",
+  "entry": "python experiments/verify_studio.py --history",
+  "workload": "Jiangnan bridge, 768 x 768, five levels. Redraw the demonstration using its six normalized polylines: four autumn strokes and two winter strokes. The exact vertices, diameters, pigment strengths and softness settings are in measure_history().",
+  "timing": "One warmup, then five rounds per build, in a separate Edge profile for each build. Each round appends stroke six, undoes it, visits temple and returns to the five-stroke bridge, opens the single sheet, and selects the quad layout. The browser clock runs from the control click to canvas-ready or download-enabled. Quad timing excludes PNG encoding and disk writes.",
+  "units": "Milliseconds, rounded to 0.1 ms. Each stage has five sequential measurements. Builds ran in the order listed.",
+  "builds": {
+    "whole_image": {
+      "studio_worker_preview_blend_versions": [6, 4, 4, 4],
+      "undo_ms": [180.9, 212.1, 225.2, 125.3, 217.1],
+      "revisit_ms": [1204.4, 1092.8, 626.1, 507.8, 860.1],
+      "quad_ms": [695.5, 626.3, 297.2, 629.2, 557.0],
+      "medians_ms": {"undo": 212.1, "revisit": 860.1, "quad": 626.3}
+    },
+    "regional_image": {
+      "studio_worker_preview_blend_versions": [7, 5, 5, 4],
+      "undo_ms": [86.4, 178.7, 185.8, 109.8, 179.7],
+      "revisit_ms": [458.0, 677.8, 831.8, 1011.3, 585.8],
+      "quad_ms": [349.6, 442.2, 459.3, 370.4, 474.6],
+      "medians_ms": {"undo": 178.7, "revisit": 677.8, "quad": 442.2}
+    },
+    "regional_image_and_mask": {
+      "studio_worker_preview_blend_versions": [8, 6, 6, 5],
+      "undo_ms": [38.2, 129.0, 116.1, 96.6, 66.3],
+      "revisit_ms": [455.4, 979.1, 909.5, 452.6, 388.7],
+      "quad_ms": [398.9, 501.8, 373.6, 265.8, 514.3],
+      "medians_ms": {"undo": 96.6, "revisit": 455.4, "quad": 398.9}
+    }
+  },
+  "nominal_sixth_stroke_geometry": {
+    "basis": "Derived from normalized control points (before browser coordinate rounding), 95 px diameter, 60 px analysis/reconstruction support and 16 px coarse grid. Half-open bounds.",
+    "mask_xyxy": [213, 73, 486, 192],
+    "mask_pixels": 32487,
+    "six_float32_patch_bytes": 779688,
+    "affected_output_xyxy": [153, 13, 546, 252],
+    "affected_output_pixels": 93927,
+    "filter_input_xyxy": [80, 0, 608, 320],
+    "filter_input_pixels": 168960,
+    "full_image_pixels": 589824
+  },
+  "restoration": {
+    "reference": "Read the actual 768 px bridge canvas after each of the first five strokes. Compare decoded RGB after the corresponding undo or scene return.",
+    "pixels_per_frame": 589824,
+    "final_build_changed_pixels": {"undo": 0, "revisit": 0, "undo_winter_overpaint": 0, "undo_to_4": 0, "undo_to_3": 0, "undo_to_2": 0, "undo_to_1": 0, "undo_to_0": 0},
+    "winter_overpaint_changed_pixels_before_undo": 19884,
+    "tool_in_original_run": "The season control selected the winter brush immediately after the eraser control was clicked. Undo restored the five-stroke picture after that winter brush stroke."
+  },
+  "gesture_verification": {
+    "entry": "verify_studio.py --history in Edge 158.0.4370.45. Compare studio.js?v=9 with studio.js?v=10. Full event trace and current canvas comparisons are in verify_studio.json under history.",
+    "edge_stroke": {
+      "matching_delivered_pointer_events": 8,
+      "outside_pointer_moves": 4,
+      "canvas_size_px": [768, 768], "diameter_px": 40, "strength": 1, "softness": 0.25,
+      "reference": "Compare decoded RGB with the original summer canvas. Rectangles are half-open native pixel coordinates. Each changed pixel differs in at least one channel.",
+      "formerly_connected_tree_region": {"xyxy": [59, 326, 94, 416], "pixels": 3150, "before_changed": 2918, "after_changed": 0},
+      "out_of_reach_edge": {"xyxy": [0, 300, 24, 420], "pixels": 2880, "before_changed": 0, "after_changed": 0},
+      "grazed_edge": {"xyxy": [0, 506, 7, 551], "pixels": 315, "before_changed": 0, "after_changed": 315},
+      "revisit_strokes": 1, "revisit_changed": 0, "single_download_painting_changed": 0, "undo_to_summer_changed": 0
+    },
+    "actual_eraser": {
+      "diameter_px": 95, "strength": 1, "softness": 0, "whole_canvas_changed": 18649,
+      "core_xyxy": [568, 40, 592, 64], "pixels": 576,
+      "before_different_from_summer": 576, "after_different_from_summer": 0,
+      "undo_different_from_five_stroke_canvas": 0
+    }
+  },
+  "between_builds": {
+    "comparison": "Decode and compare all RGBA channels between the first and final builds without resizing. The five-stroke quad is an actual PNG download.",
+    "changed_pixels": {"history_five": 0, "history_six": 0, "history_quad": 0, "verify_single": 0, "verify_quad": 0, "verify_inscribed_single": 0, "verify_inscribed_quad": 0}
+  },
+  "standard_process_tree_private_commit_mib": {
+    "scope": "Separate from the six-stroke timing. Stage-end snapshots from the standard scenario: two strokes, undo to one, both exports, two cycles of three scenes.",
+    "whole_image": {"painted": 727.6, "after_export": 758.9, "scene_cycle_1": 731.9, "scene_cycle_2": 753.1},
+    "regional_image": {"painted": 674.3, "after_export": 808.1, "scene_cycle_1": 796.8, "scene_cycle_2": 804.9},
+    "regional_image_and_mask": {"painted": 675.9, "after_export": 812.3, "scene_cycle_1": 804.1, "scene_cycle_2": 792.4}
+  },
+  "errors_by_build": [0, 0, 0]
+}
