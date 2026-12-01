@@ -1,0 +1,267 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "device_scale_factor": 1,
+  "baseline": "042202a",
+  "before": {
+    "single": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          231.125,
+          253.1875
+        ],
+        "download_visible": true
+      }
+    },
+    "quad": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          280.953125,
+          95.75
+        ],
+        "download_visible": true
+      }
+    }
+  },
+  "after": {
+    "single": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          231.125,
+          253.1875
+        ],
+        "origin": [
+          71.9375,
+          157.359375
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          145.359375,
+          305,
+          277
+        ],
+        "download_visible": true
+      },
+      "detail": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          880,
+          964
+        ],
+        "origin": [
+          19,
+          73
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          19,
+          73,
+          322,
+          740
+        ],
+        "download_visible": false
+      },
+      "restored": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          231.125,
+          253.1875
+        ],
+        "origin": [
+          71.9375,
+          157.359375
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          145.359375,
+          305,
+          277
+        ],
+        "download_visible": true
+      }
+    },
+    "quad": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          280.953125,
+          95.75
+        ],
+        "origin": [
+          47.015625,
+          224.53125
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          212.53125,
+          305,
+          120
+        ],
+        "download_visible": true
+      },
+      "target_png_xy": [
+        1722,
+        288
+      ],
+      "detail": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          2010,
+          685
+        ],
+        "origin": [
+          -1529,
+          73
+        ],
+        "scroll": [
+          1548,
+          0
+        ],
+        "visible_area": [
+          19,
+          73,
+          337,
+          740
+        ],
+        "download_visible": false
+      },
+      "restored": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          280.953125,
+          95.75
+        ],
+        "origin": [
+          47.015625,
+          224.53125
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          212.53125,
+          305,
+          120
+        ],
+        "download_visible": true
+      }
+    }
+  },
+  "quad_panel_width_px": 456,
+  "quad_panel_overview_css_px": 63.73861940298507,
+  "screen_vs_download_rgb": {
+    "download": "verify_quad.png",
+    "screen": "figures/verify_mobile_quad_detail.png",
+    "archived_crop_reference": "figures/verify_quad.png",
+    "archived_crop_equals_this_download": true,
+    "box_convention": "[left, top, right, bottom), pixels",
+    "source_box": [
+      1594,
+      160,
+      1850,
+      416
+    ],
+    "screen_box": [
+      65,
+      233,
+      321,
+      489
+    ],
+    "pixels": 65536,
+    "different_pixels": 0,
+    "max_channel_error": 0
+  },
+  "downloads_byte_identical": {
+    "verify_single.png": true,
+    "verify_quad.png": true,
+    "verify_long_single.png": true,
+    "verify_long_quad.png": true,
+    "verify_inscribed_single.png": true,
+    "verify_inscribed_quad.png": true
+  },
+  "titles": {
+    "temple_quad": "山中四时",
+    "single": "溪桥秋意",
+    "quad": "一溪四时"
+  },
+  "closed_canvas_size": [
+    0,
+    0
+  ],
+  "browser_errors": []
+}

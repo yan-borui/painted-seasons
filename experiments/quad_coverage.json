@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-01",
+  "environment": "Windows 11 build 26300, Core i7-1355U, Iris Xe, Edg/158.0.4370.45",
+  "entry": "python experiments/verify_studio.py --history",
+  "grid_px": 768,
+  "scene": "bridge",
+  "versions": {
+    "before": {
+      "studio": 11,
+      "worker": 7,
+      "renderer": 7
+    },
+    "after": {
+      "studio": 12,
+      "worker": 8,
+      "renderer": 8
+    },
+    "sheet": 5,
+    "protocol": 3
+  },
+  "method": "Read ArrayBuffer byteLength at the page on receipt of the worker reply. Each patch contains 8-bit RGBA. The region uses exclusive right and bottom edges on the 768 px grid. Allocation sizes omit the message metadata, browser buffers and the compositor.",
+  "strokes": [
+    {
+      "tool": "brush",
+      "season": "autumn",
+      "diameter_px": 88,
+      "strength": 0.88,
+      "softness": 0.55,
+      "points": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          0.27,
+          0.34
+        ],
+        [
+          0.34,
+          0.36
+        ]
+      ]
+    },
+    {
+      "tool": "brush",
+      "season": "winter",
+      "diameter_px": 48,
+      "strength": 1,
+      "softness": 0.25,
+      "points": [
+        [
+          0.75,
+          0.81
+        ],
+        [
+          0.82,
+          0.85
+        ]
+      ]
+    },
+    {
+      "tool": "eraser",
+      "diameter_px": 96,
+      "strength": 1,
+      "softness": 0,
+      "points": [
+        [
+          0.75,
+          0.81
+        ],
+        [
+          0.82,
+          0.85
+        ]
+      ]
+    },
+    {
+      "tool": "eraser",
+      "diameter_px": 140,
+      "strength": 1,
+      "softness": 0,
+      "points": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          0.27,
+          0.34
+        ],
+        [
+          0.34,
+          0.36
+        ]
+      ]
+    }
+  ],
+  "wire_payloads": {
+    "standard_one": {
+      "before": {
+        "region_ltrb_exclusive": {
+          "left": 171,
+          "top": 232,
+          "right": 292,
+          "bottom": 321
+        },
+        "bytes_spring_summer_autumn_winter": [
+          43076,
+          2359296,
+          43076,
+          43076
+        ],
+        "total_bytes": 2488524
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 171,
+          "top": 232,
+          "right": 291,
+          "bottom": 320
+        },
+        "bytes_spring_summer_autumn_winter": [
+          42240,
+          2359296,
+          42240,
+          42240
+        ],
+        "total_bytes": 2486016
+      },
+      "percent_reduction": 0.1008
+    },
+    "standard_five": {
+      "before": {
+        "region_ltrb_exclusive": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 444
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1363968,
+          2359296,
+          1363968,
+          1363968
+        ],
+        "total_bytes": 6451200
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 0,
+          "top": 0,
+          "right": 768,
+          "bottom": 443
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1360896,
+          2359296,
+          1360896,
+          1360896
+        ],
+        "total_bytes": 6441984
+      },
+      "percent_reduction": 0.1429
+    },
+    "blank": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "percent_reduction": 0.0
+    },
+    "tree": {
+      "before": {
+        "region_ltrb_exclusive": {
+          "left": 109,
+          "top": 217,
+          "right": 306,
+          "bottom": 352
+        },
+        "bytes_spring_summer_autumn_winter": [
+          106380,
+          2359296,
+          106380,
+          106380
+        ],
+        "total_bytes": 2678436
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 110,
+          "top": 217,
+          "right": 305,
+          "bottom": 351
+        },
+        "bytes_spring_summer_autumn_winter": [
+          104520,
+          2359296,
+          104520,
+          104520
+        ],
+        "total_bytes": 2672856
+      },
+      "percent_reduction": 0.2083
+    },
+    "tree_and_bank": {
+      "before": {
+        "region_ltrb_exclusive": {
+          "left": 109,
+          "top": 217,
+          "right": 654,
+          "bottom": 677
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1002800,
+          2359296,
+          1002800,
+          1002800
+        ],
+        "total_bytes": 5367696
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 110,
+          "top": 217,
+          "right": 654,
+          "bottom": 677
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1000960,
+          2359296,
+          1000960,
+          1000960
+        ],
+        "total_bytes": 5362176
+      },
+      "percent_reduction": 0.1028
+    },
+    "bank_erased": {
+      "before": {
+        "region_ltrb_exclusive": {
+          "left": 109,
+          "top": 217,
+          "right": 654,
+          "bottom": 677
+        },
+        "bytes_spring_summer_autumn_winter": [
+          1002800,
+          2359296,
+          1002800,
+          1002800
+        ],
+        "total_bytes": 5367696
+      },
+      "after": {
+        "region_ltrb_exclusive": {
+          "left": 110,
+          "top": 217,
+          "right": 305,
+          "bottom": 351
+        },
+        "bytes_spring_summer_autumn_winter": [
+          104520,
+          2359296,
+          104520,
+          104520
+        ],
+        "total_bytes": 2672856
+      },
+      "percent_reduction": 50.2048
+    },
+    "both_erased": {
+      "before": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "after": {
+        "region_ltrb_exclusive": null,
+        "bytes_spring_summer_autumn_winter": [
+          2359296,
+          2359296,
+          2359296,
+          2359296
+        ],
+        "total_bytes": 9437184
+      },
+      "percent_reduction": 0.0
+    }
+  },
+  "canvas_and_downloads": {
+    "before": {
+      "added_bank": {
+        "pixels": 589824,
+        "changed": 4691,
+        "max_channel_error": 78,
+        "rgb_rmse": 1.1009305158635347
+      },
+      "after_bank_eraser": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "after_both_erasers": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "identical_tree_quad": true,
+      "identical_blank_quad": true
+    },
+    "after": {
+      "added_bank": {
+        "pixels": 589824,
+        "changed": 4691,
+        "max_channel_error": 78,
+        "rgb_rmse": 1.1009305158635347
+      },
+      "after_bank_eraser": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "after_both_erasers": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "identical_tree_quad": true,
+      "identical_blank_quad": true
+    }
+  },
+  "paired_downloads": {
+    "verify_single.png": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_single.png": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_long_single.png": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_long_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_full_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_direct_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_blank_quad.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_tree.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_tree_and_bank.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_bank_erased.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_both_erased.png": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    }
+  },
+  "browser_errors": {
+    "before": [],
+    "after": []
+  }
+}

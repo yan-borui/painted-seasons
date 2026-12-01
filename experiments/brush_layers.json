@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-01",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "scene": "bridge",
+  "mode": "\u591a\u5c3a\u5ea6\u878d\u5408",
+  "studio": "studio.js?v=13",
+  "viewport_css_px": [
+    1440,
+    980
+  ],
+  "device_scale_factor": 1,
+  "source_size": [
+    768,
+    768
+  ],
+  "first_two": [
+    "autumn",
+    "winter"
+  ],
+  "points_xy_normalized": [
+    [
+      0.13,
+      0.33
+    ],
+    [
+      0.33,
+      0.4
+    ],
+    [
+      0.6,
+      0.46
+    ]
+  ],
+  "diameter_px": 88,
+  "strength_percent": 50,
+  "softness_percent": 55,
+  "core_xyxy": [
+    246,
+    299,
+    262,
+    315
+  ],
+  "two_stroke_core_vs_original": {
+    "pixels": 256,
+    "changed": 256,
+    "max_channel_error": 95,
+    "rgb_rmse": 28.533286482632874
+  },
+  "two_strokes_vs_original": {
+    "pixels": 589824,
+    "changed": 38171,
+    "max_channel_error": 123,
+    "rgb_rmse": 6.491547003227905
+  },
+  "branches": {
+    "summer": {
+      "feedback": "\u590f\u836b\u6309\u6d53\u5ea6\u5237\u56de\u590f\u8272\uff0c\u8fd9\u5904\u7b14\u8ff9\u4ecd\u80fd\u5728\u56db\u8054\u91cc\u6362\u5b63\u3002",
+      "count": "3 \u7b14",
+      "canvas_vs_original": {
+        "pixels": 589824,
+        "changed": 37956,
+        "max_channel_error": 62,
+        "rgb_rmse": 3.488911497308758
+      },
+      "canvas_vs_two_strokes": {
+        "pixels": 589824,
+        "changed": 37881,
+        "max_channel_error": 61,
+        "rgb_rmse": 3.04462919146486
+      },
+      "core_vs_original": {
+        "pixels": 256,
+        "changed": 256,
+        "max_channel_error": 48,
+        "rgb_rmse": 14.328411824646397
+      },
+      "single_vs_canvas": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    "eraser": {
+      "feedback": "\u6a61\u76ae\u6309\u6d53\u5ea6\u64e6\u6de1\u5b63\u8272\uff0c\u56db\u8054\u91cc\u8fd9\u5904\u7b14\u8ff9\u4e5f\u968f\u4e4b\u51cf\u6de1\u3002",
+      "count": "3 \u7b14",
+      "canvas_vs_original": {
+        "pixels": 589824,
+        "changed": 37956,
+        "max_channel_error": 62,
+        "rgb_rmse": 3.488911497308758
+      },
+      "canvas_vs_two_strokes": {
+        "pixels": 589824,
+        "changed": 37881,
+        "max_channel_error": 61,
+        "rgb_rmse": 3.04462919146486
+      },
+      "core_vs_original": {
+        "pixels": 256,
+        "changed": 256,
+        "max_channel_error": 48,
+        "rgb_rmse": 14.328411824646397
+      },
+      "single_vs_canvas": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    }
+  },
+  "restored_start_vs_two_strokes": {
+    "pixels": 589824,
+    "changed": 0,
+    "max_channel_error": 0,
+    "rgb_rmse": 0.0
+  },
+  "summer_vs_eraser": {
+    "single": {
+      "pixels": 589824,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0.0
+    },
+    "spring": {
+      "pixels": 207936,
+      "changed": 13748,
+      "max_channel_error": 83,
+      "rgb_rmse": 5.312548468689392
+    },
+    "summer": {
+      "pixels": 207936,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0.0
+    },
+    "autumn": {
+      "pixels": 207936,
+      "changed": 13737,
+      "max_channel_error": 66,
+      "rgb_rmse": 4.002214411542406
+    },
+    "winter": {
+      "pixels": 207936,
+      "changed": 13771,
+      "max_channel_error": 83,
+      "rgb_rmse": 5.536926918233231
+    }
+  },
+  "figure_crop_xyxy_at_768": [
+    192,
+    256,
+    320,
+    352
+  ],
+  "errors": [],
+  "browser": "Edg/158.0.4370.45"
+}

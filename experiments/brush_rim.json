@@ -1,0 +1,1668 @@
+{
+  "method": "Use archived full-strength strokes and the studio's native 88 px, 88% strength, 55% softness brush on the same three paths. Use identical five-level reconstruction. For 0 < footprint F < 0.1, t = 10F, h = t*t*(3-2*t). Candidate RGB = summer + (1-h)*unrounded_direct_delta + h*raw_pyramid_delta. Production RGB = summer + t*raw_pyramid_delta. Quantize once on writeback. Both use the same painting outside that shape interval.",
+  "gradient": "RGB channel RMSE per adjacent right/down pair using the average-weight gradient reference. Rim crosses zero weight. Inner fringe has both weights positive and the smaller shape footprint below 0.1. Band starts at weight strictly inside (0.05,0.95). Whole includes every pair.",
+  "contours": {
+    "blur_ksize": 5,
+    "sigma": 1.4,
+    "thresholds": [
+      40,
+      100
+    ],
+    "radius_px": 2,
+    "description": "Use the archived fixed full-resolution crops at 25% softness. Count centres at 0 < weight < 0.1. Shared reference = summer Canny edge within 2 px of a seasonal edge. Retained = matching output edge within 2 px. Detect and search on each whole image."
+  },
+  "outer_tenth_fraction_of_feather": 0.19580010565909167,
+  "environment": {
+    "python": "3.10.11",
+    "node": "v26.13.0",
+    "numpy": "2.2.6",
+    "opencv": "4.13.0",
+    "pillow": "12.1.1",
+    "webp": "1.6.0"
+  },
+  "rows": [
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 61,
+      "changed": 41,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 1.7052185303242877,
+          "rim": 26.58073569148963,
+          "band": 21.07286439824566,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "innerFringe": 33.724843079741056,
+          "innerFringePairs": 122
+        },
+        "current": {
+          "whole": 1.0770060454665498,
+          "rim": 18.879629709643257,
+          "band": 12.691425305173276,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "innerFringe": 19.121458936413177,
+          "innerFringePairs": 122
+        },
+        "candidate": {
+          "whole": 1.0795506413634288,
+          "rim": 18.917184135243915,
+          "band": 12.715470326822704,
+          "rimPairs": 738,
+          "bandPairs": 538,
+          "outsideMax": 0,
+          "innerFringe": 19.242514584592904,
+          "innerFringePairs": 122
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 1001,
+      "changed": 722,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.634714921003036,
+          "rim": 0.507635507277258,
+          "band": 3.9688026933032083,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "innerFringe": 2.482299939714853,
+          "innerFringePairs": 1995
+        },
+        "current": {
+          "whole": 0.5829048203921336,
+          "rim": 1.6913113811022291,
+          "band": 2.682741964933875,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "innerFringe": 6.0254140262748965,
+          "innerFringePairs": 1995
+        },
+        "candidate": {
+          "whole": 0.6077430370052954,
+          "rim": 1.4182443432006127,
+          "band": 2.6955880285099174,
+          "rimPairs": 738,
+          "bandPairs": 7116,
+          "outsideMax": 0,
+          "innerFringe": 6.401567664065885,
+          "innerFringePairs": 1995
+        }
+      },
+      "feather_px": 8.64,
+      "outer_tenth_width_px": 1.691712912894552
+    },
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 2181,
+      "changed": 1399,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.432316839756282,
+          "rim": 0.0615508452839733,
+          "band": 1.875737753189999,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "innerFringe": 1.0463861732707784,
+          "innerFringePairs": 4346
+        },
+        "current": {
+          "whole": 0.3938178778258597,
+          "rim": 0.24677794388375274,
+          "band": 1.4313707712387391,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "innerFringe": 2.460142422750704,
+          "innerFringePairs": 4346
+        },
+        "candidate": {
+          "whole": 0.40170697850781023,
+          "rim": 0.12375354114097178,
+          "band": 1.3612876997191894,
+          "rimPairs": 738,
+          "bandPairs": 14780,
+          "outsideMax": 0,
+          "innerFringe": 2.5465288587737493,
+          "innerFringePairs": 4346
+        }
+      },
+      "feather_px": 19.008000000000003,
+      "outer_tenth_width_px": 3.721768408368015
+    },
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 143,
+      "changed": 107,
+      "maxChange": 5,
+      "metrics": {
+        "direct": {
+          "whole": 1.297796895162481,
+          "rim": 29.097985111395815,
+          "band": 22.59365316771477,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "innerFringe": 33.86879825272222,
+          "innerFringePairs": 286
+        },
+        "current": {
+          "whole": 0.8697141206059997,
+          "rim": 21.577221041164208,
+          "band": 14.468410284380234,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "innerFringe": 19.155953657722968,
+          "innerFringePairs": 286
+        },
+        "candidate": {
+          "whole": 0.8715498449674886,
+          "rim": 21.656693364353963,
+          "band": 14.492950747389829,
+          "rimPairs": 1474,
+          "bandPairs": 1032,
+          "outsideMax": 0,
+          "innerFringe": 19.037059599572025,
+          "innerFringePairs": 286
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 3970,
+      "changed": 2692,
+      "maxChange": 5,
+      "metrics": {
+        "direct": {
+          "whole": 0.3503855048600847,
+          "rim": 0.13660244285308423,
+          "band": 2.196179086447852,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "innerFringe": 1.2235553113929578,
+          "innerFringePairs": 7927
+        },
+        "current": {
+          "whole": 0.3300115487514394,
+          "rim": 0.36394358073904326,
+          "band": 1.7259233607493116,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "innerFringe": 2.9509928757621253,
+          "innerFringePairs": 7927
+        },
+        "candidate": {
+          "whole": 0.3356190931314506,
+          "rim": 0.20428551769264852,
+          "band": 1.6552026957818875,
+          "rimPairs": 1474,
+          "bandPairs": 28520,
+          "outsideMax": 0,
+          "innerFringe": 3.0463028667504797,
+          "innerFringePairs": 7927
+        }
+      },
+      "feather_px": 17.28,
+      "outer_tenth_width_px": 3.383425825789104
+    },
+    {
+      "setting": "ablation",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 8623,
+      "changed": 5134,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.2482085415513604,
+          "rim": 0.012253961611822017,
+          "band": 1.0691983933986644,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 0.6090220596166338,
+          "innerFringePairs": 17216
+        },
+        "current": {
+          "whole": 0.24105090580585242,
+          "rim": 0.012253961611822017,
+          "band": 0.9441086397438584,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 1.1475556784880006,
+          "innerFringePairs": 17216
+        },
+        "candidate": {
+          "whole": 0.23129441144198096,
+          "rim": 0.012253961611822017,
+          "band": 0.8921000468512262,
+          "rimPairs": 1474,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 1.0007613172087237,
+          "innerFringePairs": 17216
+        }
+      },
+      "feather_px": 38.016000000000005,
+      "outer_tenth_width_px": 7.44353681673603
+    },
+    {
+      "setting": "studio_default",
+      "scene": "bridge",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.13,
+            0.33
+          ],
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.46
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 0.88,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "autumn",
+        "id": 1
+      },
+      "eligible": 4797,
+      "changed": 2945,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.26447000226596806,
+          "rim": 0.027637506428715646,
+          "band": 1.0579729208877455,
+          "rimPairs": 1274,
+          "bandPairs": 71036,
+          "outsideMax": 0,
+          "innerFringe": 0.8288336906711274,
+          "innerFringePairs": 9575
+        },
+        "current": {
+          "whole": 0.24417339694913157,
+          "rim": 0.05278013525479223,
+          "band": 0.8874075239089178,
+          "rimPairs": 1274,
+          "bandPairs": 71036,
+          "outsideMax": 0,
+          "innerFringe": 1.8112159317141074,
+          "innerFringePairs": 9575
+        },
+        "candidate": {
+          "whole": 0.2431060892030009,
+          "rim": 0.030721595382742297,
+          "band": 0.8423141392109211,
+          "rimPairs": 1274,
+          "bandPairs": 71036,
+          "outsideMax": 0,
+          "innerFringe": 1.793532189899701,
+          "innerFringePairs": 9575
+        }
+      },
+      "feather_px": 24.200000000000003,
+      "outer_tenth_width_px": 4.738362556950019
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 52,
+      "changed": 36,
+      "maxChange": 5,
+      "metrics": {
+        "direct": {
+          "whole": 1.6676247414223533,
+          "rim": 29.32016847663383,
+          "band": 23.5596537834817,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "innerFringe": 32.05731098189747,
+          "innerFringePairs": 104
+        },
+        "current": {
+          "whole": 1.002973229804585,
+          "rim": 19.352365487749026,
+          "band": 14.396100920109122,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "innerFringe": 15.292741868555549,
+          "innerFringePairs": 104
+        },
+        "candidate": {
+          "whole": 1.0041226755969086,
+          "rim": 19.40424075927472,
+          "band": 14.403916719426489,
+          "rimPairs": 616,
+          "bandPairs": 424,
+          "outsideMax": 0,
+          "innerFringe": 15.115706832385689,
+          "innerFringePairs": 104
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 806,
+      "changed": 499,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.5534882952178167,
+          "rim": 0.5662662272823598,
+          "band": 3.843121485072492,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "innerFringe": 2.59425042434586,
+          "innerFringePairs": 1604
+        },
+        "current": {
+          "whole": 0.48415994489488984,
+          "rim": 1.3984354992779358,
+          "band": 2.6501416260261683,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "innerFringe": 5.157399593499473,
+          "innerFringePairs": 1604
+        },
+        "candidate": {
+          "whole": 0.49946163898466783,
+          "rim": 1.2662224181842048,
+          "band": 2.6446105926865147,
+          "rimPairs": 616,
+          "bandPairs": 5768,
+          "outsideMax": 0,
+          "innerFringe": 5.430852467965119,
+          "innerFringePairs": 1604
+        }
+      },
+      "feather_px": 8.64,
+      "outer_tenth_width_px": 1.691712912894552
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 1757,
+      "changed": 953,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.3612105587526564,
+          "rim": 0.10613262127446968,
+          "band": 1.7463777394717708,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "innerFringe": 1.0367189745380336,
+          "innerFringePairs": 3498
+        },
+        "current": {
+          "whole": 0.3144281542387958,
+          "rim": 0.18252634884286173,
+          "band": 1.316332438763637,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "innerFringe": 2.0132764455082186,
+          "innerFringePairs": 3498
+        },
+        "candidate": {
+          "whole": 0.31820331459772455,
+          "rim": 0.14190861276024297,
+          "band": 1.2582050566872895,
+          "rimPairs": 616,
+          "bandPairs": 11780,
+          "outsideMax": 0,
+          "innerFringe": 2.0631121268642247,
+          "innerFringePairs": 3498
+        }
+      },
+      "feather_px": 19.008000000000003,
+      "outer_tenth_width_px": 3.721768408368015
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 117,
+      "changed": 74,
+      "maxChange": 6,
+      "metrics": {
+        "direct": {
+          "whole": 1.2429095098969047,
+          "rim": 31.217190526629736,
+          "band": 22.838215200757343,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "innerFringe": 33.67751270474124,
+          "innerFringePairs": 233
+        },
+        "current": {
+          "whole": 0.7776354459438889,
+          "rim": 21.30945332350809,
+          "band": 14.767335003987531,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "innerFringe": 17.377191530031837,
+          "innerFringePairs": 233
+        },
+        "candidate": {
+          "whole": 0.7798091696723978,
+          "rim": 21.377914437800616,
+          "band": 14.866475903762936,
+          "rimPairs": 1228,
+          "bandPairs": 810,
+          "outsideMax": 0,
+          "innerFringe": 17.42648171811926,
+          "innerFringePairs": 233
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 3239,
+      "changed": 1823,
+      "maxChange": 5,
+      "metrics": {
+        "direct": {
+          "whole": 0.29667071526952293,
+          "rim": 0.14556842597470193,
+          "band": 2.0651671096785718,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "innerFringe": 1.2506767925569613,
+          "innerFringePairs": 6465
+        },
+        "current": {
+          "whole": 0.2719597832069625,
+          "rim": 0.28588837524341904,
+          "band": 1.6074995961498881,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "innerFringe": 2.6405016406466206,
+          "innerFringePairs": 6465
+        },
+        "candidate": {
+          "whole": 0.27559885685158625,
+          "rim": 0.1875718497507456,
+          "band": 1.533535876908564,
+          "rimPairs": 1228,
+          "bandPairs": 23088,
+          "outsideMax": 0,
+          "innerFringe": 2.7100187826811957,
+          "innerFringePairs": 6465
+        }
+      },
+      "feather_px": 17.28,
+      "outer_tenth_width_px": 3.383425825789104
+    },
+    {
+      "setting": "ablation",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 7027,
+      "changed": 3493,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.20531803850855074,
+          "rim": 0.008063293000936063,
+          "band": 0.986152503588522,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "innerFringe": 0.5955737647133017,
+          "innerFringePairs": 14025
+        },
+        "current": {
+          "whole": 0.19064849374031378,
+          "rim": 0.008063293000936063,
+          "band": 0.8442251949264619,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "innerFringe": 0.9625850280261345,
+          "innerFringePairs": 14025
+        },
+        "candidate": {
+          "whole": 0.18504473292793377,
+          "rim": 0.008063293000936063,
+          "band": 0.8028867398695956,
+          "rimPairs": 1228,
+          "bandPairs": 47118,
+          "outsideMax": 0,
+          "innerFringe": 0.8658656688236545,
+          "innerFringePairs": 14025
+        }
+      },
+      "feather_px": 38.016000000000005,
+      "outer_tenth_width_px": 7.44353681673603
+    },
+    {
+      "setting": "studio_default",
+      "scene": "temple",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.49
+          ],
+          [
+            0.59,
+            0.45
+          ],
+          [
+            0.78,
+            0.38
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 0.88,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "winter",
+        "id": 1
+      },
+      "eligible": 3785,
+      "changed": 1937,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.22968462829866634,
+          "rim": 0.016000029299138827,
+          "band": 1.0620334017347404,
+          "rimPairs": 1026,
+          "bandPairs": 53602,
+          "outsideMax": 0,
+          "innerFringe": 0.7512953899212109,
+          "innerFringePairs": 7552
+        },
+        "current": {
+          "whole": 0.20457855959904656,
+          "rim": 0.03969441588713016,
+          "band": 0.8803521694636156,
+          "rimPairs": 1026,
+          "bandPairs": 53602,
+          "outsideMax": 0,
+          "innerFringe": 1.6747996449667233,
+          "innerFringePairs": 7552
+        },
+        "candidate": {
+          "whole": 0.20480488529277877,
+          "rim": 0.03093284129720156,
+          "band": 0.8503038062097772,
+          "rimPairs": 1026,
+          "bandPairs": 53602,
+          "outsideMax": 0,
+          "innerFringe": 1.6791342838895744,
+          "innerFringePairs": 7552
+        }
+      },
+      "feather_px": 24.200000000000003,
+      "outer_tenth_width_px": 4.738362556950019
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 72,
+      "changed": 30,
+      "maxChange": 3,
+      "metrics": {
+        "direct": {
+          "whole": 0.5432579015382655,
+          "rim": 9.748775700834592,
+          "band": 6.370263951246604,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "innerFringe": 9.366635707915867,
+          "innerFringePairs": 143
+        },
+        "current": {
+          "whole": 0.35969934824031086,
+          "rim": 6.63154977731889,
+          "band": 4.180295546768647,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "innerFringe": 5.518170782493529,
+          "innerFringePairs": 143
+        },
+        "candidate": {
+          "whole": 0.3611351709981722,
+          "rim": 6.6667519252453555,
+          "band": 4.196479629856228,
+          "rimPairs": 608,
+          "bandPairs": 496,
+          "outsideMax": 0,
+          "innerFringe": 5.530711352308186,
+          "innerFringePairs": 143
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 887,
+      "changed": 309,
+      "maxChange": 3,
+      "metrics": {
+        "direct": {
+          "whole": 0.23698451472099955,
+          "rim": 0.21617460248058523,
+          "band": 1.5837058666410795,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "innerFringe": 1.072844281316746,
+          "innerFringePairs": 1766
+        },
+        "current": {
+          "whole": 0.21578358535902373,
+          "rim": 0.5814413570312622,
+          "band": 1.1650682070592762,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "innerFringe": 2.0059398229680876,
+          "innerFringePairs": 1766
+        },
+        "candidate": {
+          "whole": 0.22015097629324099,
+          "rim": 0.5280025837758361,
+          "band": 1.1653885560816828,
+          "rimPairs": 608,
+          "bandPairs": 6196,
+          "outsideMax": 0,
+          "innerFringe": 2.0883768949836603,
+          "innerFringePairs": 1766
+        }
+      },
+      "feather_px": 8.64,
+      "outer_tenth_width_px": 1.691712912894552
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 384,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 1889,
+      "changed": 577,
+      "maxChange": 3,
+      "metrics": {
+        "direct": {
+          "whole": 0.15919963927644037,
+          "rim": 0.01760708668370667,
+          "band": 0.7369939343454933,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "innerFringe": 0.5113279899978141,
+          "innerFringePairs": 3762
+        },
+        "current": {
+          "whole": 0.15626061205516079,
+          "rim": 0.03161306590770287,
+          "band": 0.6424719677236734,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "innerFringe": 0.8303113848155388,
+          "innerFringePairs": 3762
+        },
+        "candidate": {
+          "whole": 0.1565209564027363,
+          "rim": 0.02679785728871247,
+          "band": 0.6222519039625447,
+          "rimPairs": 608,
+          "bandPairs": 12716,
+          "outsideMax": 0,
+          "innerFringe": 0.8341638858170128,
+          "innerFringePairs": 3762
+        }
+      },
+      "feather_px": 19.008000000000003,
+      "outer_tenth_width_px": 3.721768408368015
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 110,
+      "changed": 50,
+      "maxChange": 4,
+      "metrics": {
+        "direct": {
+          "whole": 0.4462690442043927,
+          "rim": 11.611432423407258,
+          "band": 7.583438265723118,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "innerFringe": 12.862486001132472,
+          "innerFringePairs": 219
+        },
+        "current": {
+          "whole": 0.33107712591416444,
+          "rim": 8.690489264827667,
+          "band": 5.720498396037152,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "innerFringe": 9.07835174090385,
+          "innerFringePairs": 219
+        },
+        "candidate": {
+          "whole": 0.33169963205276815,
+          "rim": 8.72440759585614,
+          "band": 5.736242611406093,
+          "rimPairs": 1214,
+          "bandPairs": 894,
+          "outsideMax": 0,
+          "innerFringe": 9.020065114304712,
+          "innerFringePairs": 219
+        }
+      },
+      "feather_px": 0.6,
+      "outer_tenth_width_px": 0.117480063395455
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.25,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 3456,
+      "changed": 1216,
+      "maxChange": 3,
+      "metrics": {
+        "direct": {
+          "whole": 0.14475864006728623,
+          "rim": 0.048208166562140116,
+          "band": 0.9684415018137829,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "innerFringe": 0.6001455966775557,
+          "innerFringePairs": 6898
+        },
+        "current": {
+          "whole": 0.1401965354666259,
+          "rim": 0.10678457356235825,
+          "band": 0.8184425344161953,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "innerFringe": 1.1179400267759925,
+          "innerFringePairs": 6898
+        },
+        "candidate": {
+          "whole": 0.14026207200515242,
+          "rim": 0.06349007594521078,
+          "band": 0.7962422578623117,
+          "rimPairs": 1214,
+          "bandPairs": 24752,
+          "outsideMax": 0,
+          "innerFringe": 1.119922538526268,
+          "innerFringePairs": 6898
+        }
+      },
+      "feather_px": 17.28,
+      "outer_tenth_width_px": 3.383425825789104
+    },
+    {
+      "setting": "ablation",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 1,
+        "diameter": 0.18,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 7516,
+      "changed": 2336,
+      "maxChange": 3,
+      "metrics": {
+        "direct": {
+          "whole": 0.11983295377235093,
+          "rim": 0.0065325836399661935,
+          "band": 0.5482639219379128,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "innerFringe": 0.380473822461264,
+          "innerFringePairs": 15002
+        },
+        "current": {
+          "whole": 0.12142855163566853,
+          "rim": 0.0065325836399661935,
+          "band": 0.525313955739678,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "innerFringe": 0.5174789847350493,
+          "innerFringePairs": 15002
+        },
+        "candidate": {
+          "whole": 0.11839756443894686,
+          "rim": 0.0065325836399661935,
+          "band": 0.5098942719941972,
+          "rimPairs": 1214,
+          "bandPairs": 50832,
+          "outsideMax": 0,
+          "innerFringe": 0.4590207259286012,
+          "innerFringePairs": 15002
+        }
+      },
+      "feather_px": 38.016000000000005,
+      "outer_tenth_width_px": 7.44353681673603
+    },
+    {
+      "setting": "studio_default",
+      "scene": "pavilion",
+      "size": 768,
+      "stroke": {
+        "points": [
+          [
+            0.45,
+            0.71
+          ],
+          [
+            0.6,
+            0.73
+          ],
+          [
+            0.84,
+            0.75
+          ]
+        ],
+        "softness": 0.55,
+        "strength": 0.88,
+        "diameter": 0.11458333333333333,
+        "tool": "brush",
+        "season": "spring",
+        "id": 1
+      },
+      "eligible": 4096,
+      "changed": 1249,
+      "maxChange": 2,
+      "metrics": {
+        "direct": {
+          "whole": 0.11914351990877414,
+          "rim": 0.013502218750118054,
+          "band": 0.520718398033489,
+          "rimPairs": 1012,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 0.42451888898638657,
+          "innerFringePairs": 8173
+        },
+        "current": {
+          "whole": 0.11623656506776577,
+          "rim": 0.013502218750118054,
+          "band": 0.4929933083941226,
+          "rimPairs": 1012,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 0.616527081816949,
+          "innerFringePairs": 8173
+        },
+        "candidate": {
+          "whole": 0.11444563837968551,
+          "rim": 0.013502218750118054,
+          "band": 0.48343818082261003,
+          "rimPairs": 1012,
+          "bandPairs": 59116,
+          "outsideMax": 0,
+          "innerFringe": 0.5661744929006963,
+          "innerFringePairs": 8173
+        }
+      },
+      "feather_px": 24.200000000000003,
+      "outer_tenth_width_px": 4.738362556950019
+    }
+  ],
+  "crop_contours": {
+    "bridge": {
+      "crop_xyxy": [
+        398,
+        258,
+        508,
+        326
+      ],
+      "fringe_pixels": 393,
+      "shared_summer_edges": 48,
+      "methods": {
+        "direct": {
+          "shared_edges_retained": 41,
+          "output_edges": 54,
+          "edges_far_from_both_sources": 0
+        },
+        "current": {
+          "shared_edges_retained": 41,
+          "output_edges": 58,
+          "edges_far_from_both_sources": 0
+        },
+        "candidate": {
+          "shared_edges_retained": 41,
+          "output_edges": 55,
+          "edges_far_from_both_sources": 0
+        }
+      }
+    },
+    "temple": {
+      "crop_xyxy": [
+        498,
+        325,
+        608,
+        393
+      ],
+      "fringe_pixels": 316,
+      "shared_summer_edges": 22,
+      "methods": {
+        "direct": {
+          "shared_edges_retained": 22,
+          "output_edges": 50,
+          "edges_far_from_both_sources": 16
+        },
+        "current": {
+          "shared_edges_retained": 22,
+          "output_edges": 59,
+          "edges_far_from_both_sources": 23
+        },
+        "candidate": {
+          "shared_edges_retained": 22,
+          "output_edges": 57,
+          "edges_far_from_both_sources": 21
+        }
+      }
+    },
+    "pavilion": {
+      "crop_xyxy": [
+        251,
+        516,
+        361,
+        584
+      ],
+      "fringe_pixels": 239,
+      "shared_summer_edges": 0,
+      "methods": {
+        "direct": {
+          "shared_edges_retained": 0,
+          "output_edges": 5,
+          "edges_far_from_both_sources": 0
+        },
+        "current": {
+          "shared_edges_retained": 0,
+          "output_edges": 6,
+          "edges_far_from_both_sources": 0
+        },
+        "candidate": {
+          "shared_edges_retained": 0,
+          "output_edges": 5,
+          "edges_far_from_both_sources": 0
+        }
+      }
+    }
+  },
+  "bridge_profile": {
+    "x": 453,
+    "first_inside_y": 281,
+    "pairs": [
+      {
+        "y": 277,
+        "offset": -4,
+        "weight": 0.0,
+        "rmse": {
+          "direct": 0.0,
+          "current": 0.0,
+          "candidate": 0.0
+        }
+      },
+      {
+        "y": 278,
+        "offset": -3,
+        "weight": 0.0,
+        "rmse": {
+          "direct": 0.0,
+          "current": 0.0,
+          "candidate": 0.0
+        }
+      },
+      {
+        "y": 279,
+        "offset": -2,
+        "weight": 0.0,
+        "rmse": {
+          "direct": 0.0,
+          "current": 0.0,
+          "candidate": 0.0
+        }
+      },
+      {
+        "y": 280,
+        "offset": -1,
+        "weight": 0.0,
+        "rmse": {
+          "direct": 0.06242593410729031,
+          "current": 0.5349697317636074,
+          "candidate": 0.06242593410729031
+        }
+      },
+      {
+        "y": 281,
+        "offset": 0,
+        "weight": 0.00392597820609808,
+        "rmse": {
+          "direct": 1.148672683458563,
+          "current": 2.6884800507191473,
+          "candidate": 3.0174804778855417
+        }
+      },
+      {
+        "y": 282,
+        "offset": 1,
+        "weight": 0.024397840723395348,
+        "rmse": {
+          "direct": 1.3561450088508087,
+          "current": 5.185521202456175,
+          "candidate": 7.296929565428412
+        }
+      },
+      {
+        "y": 283,
+        "offset": 2,
+        "weight": 0.06045190244913101,
+        "rmse": {
+          "direct": 2.447433299709702,
+          "current": 7.374960474673851,
+          "candidate": 5.4900467718324
+        }
+      },
+      {
+        "y": 284,
+        "offset": 3,
+        "weight": 0.10992470383644104,
+        "rmse": {
+          "direct": 2.166036769415973,
+          "current": 1.4953501362412263,
+          "candidate": 1.4953501362412263
+        }
+      },
+      {
+        "y": 285,
+        "offset": 4,
+        "weight": 0.17065277695655823,
+        "rmse": {
+          "direct": 3.2613235875771878,
+          "current": 1.7562579058806471,
+          "candidate": 1.7562579058806471
+        }
+      },
+      {
+        "y": 286,
+        "offset": 5,
+        "weight": 0.240472674369812,
+        "rmse": {
+          "direct": 3.5223519032800525,
+          "current": 2.578856019578059,
+          "candidate": 2.578856019578059
+        }
+      },
+      {
+        "y": 287,
+        "offset": 6,
+        "weight": 0.31722092628479004,
+        "rmse": {
+          "direct": 3.6659020909631135,
+          "current": 1.5310638361150561,
+          "candidate": 1.5310638361150561
+        }
+      },
+      {
+        "y": 288,
+        "offset": 7,
+        "weight": 0.39873406291007996,
+        "rmse": {
+          "direct": 3.9352460111968637,
+          "current": 1.5975608132563317,
+          "candidate": 1.5975608132563317
+        }
+      },
+      {
+        "y": 289,
+        "offset": 8,
+        "weight": 0.4828486144542694,
+        "rmse": {
+          "direct": 4.869961413322643,
+          "current": 3.828339769656633,
+          "candidate": 3.828339769656633
+        }
+      },
+      {
+        "y": 290,
+        "offset": 9,
+        "weight": 0.5674011707305908,
+        "rmse": {
+          "direct": 5.126653246187346,
+          "current": 2.0234441979025863,
+          "candidate": 2.0234441979025863
+        }
+      },
+      {
+        "y": 291,
+        "offset": 10,
+        "weight": 0.6502282023429871,
+        "rmse": {
+          "direct": 5.051612417052946,
+          "current": 2.0767119994301235,
+          "candidate": 2.0767119994301235
+        }
+      },
+      {
+        "y": 292,
+        "offset": 11,
+        "weight": 0.7291662693023682,
+        "rmse": {
+          "direct": 4.174826743850681,
+          "current": 2.490029045853165,
+          "candidate": 2.490029045853165
+        }
+      },
+      {
+        "y": 293,
+        "offset": 12,
+        "weight": 0.8020519614219666,
+        "rmse": {
+          "direct": 3.6545664632104655,
+          "current": 1.8313243814140698,
+          "candidate": 1.8313243814140698
+        }
+      },
+      {
+        "y": 294,
+        "offset": 13,
+        "weight": 0.8667217493057251,
+        "rmse": {
+          "direct": 3.374971391975538,
+          "current": 1.5399939904565718,
+          "candidate": 1.5399939904565718
+        }
+      },
+      {
+        "y": 295,
+        "offset": 14,
+        "weight": 0.9210122227668762,
+        "rmse": {
+          "direct": 1.982734653218485,
+          "current": 1.4499280624277873,
+          "candidate": 1.4499280624277873
+        }
+      },
+      {
+        "y": 296,
+        "offset": 15,
+        "weight": 0.9627599120140076,
+        "rmse": {
+          "direct": 1.4034320435935566,
+          "current": 1.4034320435935566,
+          "candidate": 1.4034320435935566
+        }
+      },
+      {
+        "y": 297,
+        "offset": 16,
+        "weight": 0.989801287651062,
+        "rmse": {
+          "direct": 0.6003188703785567,
+          "current": 1.2961796617968122,
+          "candidate": 1.2961796617968122
+        }
+      }
+    ]
+  }
+}

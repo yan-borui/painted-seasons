@@ -1,0 +1,628 @@
+{
+  "date": "2026-12-01",
+  "browser": "Edg/158.0.4370.45",
+  "os": "Windows 11 26H2 build 26300",
+  "cpu": "Intel Core i7-1355U",
+  "graphics": "Intel Iris Xe",
+  "viewport_css_px": [
+    1440,
+    980
+  ],
+  "protocol": "Each build ran in a fresh local Edge profile. The same four autumn strokes and one winter stroke were saved. Each click returned from the temple to the bridge. JS sampled two painted locations after synchronous selection, at export enablement and at worker completion. These are canvas events, not monitor presentation times. Only the separate warmup and changed-mode return captured full 768 px images. Visible composites used the decoded bridge original under the painting canvas.",
+  "witness_xy": {
+    "tree": [
+      216,
+      276
+    ],
+    "mountain": [
+      578,
+      52
+    ]
+  },
+  "five_stroke_rgba": {
+    "tree": [
+      151,
+      89,
+      55,
+      255
+    ],
+    "mountain": [
+      179,
+      183,
+      182,
+      255
+    ]
+  },
+  "builds": {
+    "before": {
+      "warmup": {
+        "selected": {
+          "ms": 1.100000023841858,
+          "enabled": false,
+          "busy": "true",
+          "status": "正在载入江南溪桥的四季图…",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          }
+        },
+        "controls": {
+          "ms": 114.39999997615814,
+          "enabled": true,
+          "busy": "true",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          },
+          "visible": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 439416,
+            "max_channel_error": 169,
+            "rgb_rmse": 16.178903988587063
+          }
+        },
+        "settled": {
+          "ms": 528.5,
+          "enabled": true,
+          "busy": "false",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        }
+      },
+      "trials": [
+        {
+          "first_matching_stage": "settled",
+          "first_match_ms": 629.2000000476837,
+          "selected_ms": 2.100000023841858,
+          "controls_ms": 150.60000002384186,
+          "settled_ms": 629.2000000476837
+        },
+        {
+          "first_matching_stage": "settled",
+          "first_match_ms": 911,
+          "selected_ms": 2,
+          "controls_ms": 169.30000001192093,
+          "settled_ms": 911
+        },
+        {
+          "first_matching_stage": "settled",
+          "first_match_ms": 702.8999999761581,
+          "selected_ms": 0.699999988079071,
+          "controls_ms": 99.89999997615814,
+          "settled_ms": 702.8999999761581
+        },
+        {
+          "first_matching_stage": "settled",
+          "first_match_ms": 870.0999999642372,
+          "selected_ms": 1.5999999642372131,
+          "controls_ms": 139.69999998807907,
+          "settled_ms": 870.0999999642372
+        },
+        {
+          "first_matching_stage": "settled",
+          "first_match_ms": 831,
+          "selected_ms": 1.100000023841858,
+          "controls_ms": 104.60000002384186,
+          "settled_ms": 831
+        }
+      ],
+      "changed_mode": {
+        "selected": {
+          "ms": 1,
+          "enabled": false,
+          "busy": "true",
+          "status": "正在载入江南溪桥的四季图…",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          }
+        },
+        "controls": {
+          "ms": 93.5,
+          "enabled": true,
+          "busy": "true",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          },
+          "visible": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 439416,
+            "max_channel_error": 169,
+            "rgb_rmse": 16.178903988587063
+          }
+        },
+        "settled": {
+          "ms": 463.4000000357628,
+          "enabled": true,
+          "busy": "false",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        }
+      },
+      "medians_ms": {
+        "first_match_ms": 831,
+        "selected_ms": 1.5999999642372131,
+        "controls_ms": 139.69999998807907,
+        "settled_ms": 831
+      }
+    },
+    "after": {
+      "warmup": {
+        "selected": {
+          "ms": 3.399999976158142,
+          "enabled": false,
+          "busy": "true",
+          "status": "已显示江南溪桥的画稿，正在准备画笔…",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        },
+        "controls": {
+          "ms": 315.7999999523163,
+          "enabled": true,
+          "busy": "true",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          },
+          "visible": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        },
+        "settled": {
+          "ms": 804.8999999761581,
+          "enabled": true,
+          "busy": "false",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        }
+      },
+      "trials": [
+        {
+          "first_matching_stage": "selected",
+          "first_match_ms": 5.400000035762787,
+          "selected_ms": 5.400000035762787,
+          "controls_ms": 171.10000002384186,
+          "settled_ms": 910.7000000476837
+        },
+        {
+          "first_matching_stage": "selected",
+          "first_match_ms": 6,
+          "selected_ms": 6,
+          "controls_ms": 133.0999999642372,
+          "settled_ms": 954.8000000119209
+        },
+        {
+          "first_matching_stage": "selected",
+          "first_match_ms": 3,
+          "selected_ms": 3,
+          "controls_ms": 131.69999998807907,
+          "settled_ms": 972.8000000119209
+        },
+        {
+          "first_matching_stage": "selected",
+          "first_match_ms": 3.5,
+          "selected_ms": 3.5,
+          "controls_ms": 100.60000002384186,
+          "settled_ms": 461.69999998807907
+        },
+        {
+          "first_matching_stage": "selected",
+          "first_match_ms": 3.600000023841858,
+          "selected_ms": 3.600000023841858,
+          "controls_ms": 158.5,
+          "settled_ms": 476.19999998807907
+        }
+      ],
+      "changed_mode": {
+        "selected": {
+          "ms": 2.099999964237213,
+          "enabled": false,
+          "busy": "true",
+          "status": "正在还原江南溪桥的笔迹…",
+          "tree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mountain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "raster": {
+            "opaque": 0,
+            "pixels": 589824,
+            "changed": 589824,
+            "max_channel_error": 255,
+            "rgb_rmse": 162.74182474716187
+          }
+        },
+        "controls": {
+          "ms": 796.3000000119209,
+          "enabled": true,
+          "busy": "false",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          },
+          "visible": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        },
+        "settled": {
+          "ms": 1050,
+          "enabled": true,
+          "busy": "false",
+          "status": "已带回这个场景的笔迹。",
+          "tree": [
+            151,
+            89,
+            55,
+            255
+          ],
+          "mountain": [
+            179,
+            183,
+            182,
+            255
+          ],
+          "raster": {
+            "opaque": 589824,
+            "pixels": 589824,
+            "changed": 0,
+            "max_channel_error": 0,
+            "rgb_rmse": 0.0
+          }
+        }
+      },
+      "medians_ms": {
+        "first_match_ms": 3.600000023841858,
+        "selected_ms": 3.600000023841858,
+        "controls_ms": 133.0999999642372,
+        "settled_ms": 910.7000000476837
+      }
+    }
+  },
+  "downloaded_pngs": 14,
+  "native_canvas_pngs": 6,
+  "paired_pngs": {
+    "verify_single": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_single": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_inscribed_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_long_single": {
+      "dimensions_px": [
+        880,
+        964
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "verify_long_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_full_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_direct_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_blank_quad": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_tree": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_tree_and_bank": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_bank_erased": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_coverage_both_erased": {
+      "dimensions_px": [
+        2010,
+        685
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "preview_held": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "preview_settled": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_five": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_six": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_canvas_edge": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    },
+    "history_canvas_original": {
+      "dimensions_px": [
+        768,
+        768
+      ],
+      "changed_rgba_pixels": 0,
+      "byte_identical": true
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "os": "Windows 11 build 26300",
+  "cpu": "Intel Core i7-1355U",
+  "graphics": "Intel Iris Xe",
+  "browser": "Edg/158.0.4370.45",
+  "before_entry": "studio.js?v=16",
+  "after_entry": "studio.js?v=17",
+  "method": "Fresh Edge profile per build. Start with a titled one-stroke bridge, then paint winter and spring on the temple in direct mode. Select eraser and edit both temple captions. Reload the same tab with Page.reload(ignoreCache=true) from the open mounting dialog. Read controls, compare the native paintings, paint another stroke, undo it and the earlier second temple stroke, then hard-refresh again. Switch back to bridge/pyramid and compare actual named single and four-panel PNG downloads from before and after the refreshes. Storage bytes count UTF-8 encoded values at the fresh test origin, excluding keys.",
+  "before": {
+    "before": {
+      "scene": "temple",
+      "season": "spring",
+      "tool": "eraser",
+      "count": "2 笔",
+      "mode": "直接覆盖",
+      "brush": [
+        64,
+        72,
+        30
+      ],
+      "signature": "溪上客"
+    },
+    "landing": {
+      "scene": "bridge",
+      "season": "autumn",
+      "tool": "brush",
+      "count": "0 笔",
+      "mode": "多尺度融合",
+      "brush": [
+        88,
+        88,
+        55
+      ],
+      "signature": ""
+    },
+    "second_landing": {
+      "scene": "bridge",
+      "season": "autumn",
+      "tool": "brush",
+      "count": "0 笔",
+      "mode": "多尺度融合",
+      "brush": [
+        88,
+        88,
+        55
+      ],
+      "signature": ""
+    },
+    "temple_titles": {
+      "single": "一溪秋色",
+      "quad": "山中四时"
+    },
+    "storage_value_utf8_bytes": 0,
+    "differences": {
+      "temple": {
+        "pixels": 589824,
+        "changed": 45186,
+        "max_channel_error": 138,
+        "rgb_rmse": 8.981304294838253
+      },
+      "undo_new_stroke": {
+        "pixels": 589824,
+        "changed": 45186,
+        "max_channel_error": 138,
+        "rgb_rmse": 8.981304294838253
+      },
+      "undo_restored_stroke_after_reload": {
+        "pixels": 589824,
+        "changed": 29041,
+        "max_channel_error": 114,
+        "rgb_rmse": 6.6875404787142445
+      },
+      "bridge": {
+        "pixels": 589824,
+        "changed": 8540,
+        "max_channel_error": 127,
+        "rgb_rmse": 3.187095378163023
+      }
+    },
+    "new_stroke": {
+      "pixels": 589824,
+      "changed": 11157,
+      "max_channel_error": 137,
+      "rgb_rmse": 4.035980244424391
+    },
+    "sheets": {
+      "single": {
+        "dimensions": [
+          880,
+          964
+        ],
+        "pixels": 848320,
+        "changed": 11485,
+        "max_channel_error": 200,
+        "rgb_rmse": 7.268525582864031,
+        "byte_identical": false
+      },
+      "quad": {
+        "dimensions": [
+          2010,
+          685
+        ],
+        "pixels": 1376850,
+        "changed": 624907,
+        "max_channel_error": 200,
+        "rgb_rmse": 20.10609861727367,
+        "byte_identical": false
+      }
+    },
+    "checks": {
+      "landing": false,
+      "temple_titles": false,
+      "editable_after_reload": true,
+      "latest_undo": false,
+      "restored_paintings": false,
+      "downloads": false
+    }
+  },
+  "after": {
+    "before": {
+      "scene": "temple",
+      "season": "spring",
+      "tool": "eraser",
+      "count": "2 笔",
+      "mode": "直接覆盖",
+      "brush": [
+        64,
+        72,
+        30
+      ],
+      "signature": "溪上客"
+    },
+    "landing": {
+      "scene": "temple",
+      "season": "spring",
+      "tool": "eraser",
+      "count": "2 笔",
+      "mode": "直接覆盖",
+      "brush": [
+        64,
+        72,
+        30
+      ],
+      "signature": "溪上客"
+    },
+    "second_landing": {
+      "scene": "temple",
+      "season": "autumn",
+      "tool": "brush",
+      "count": "1 笔",
+      "mode": "直接覆盖",
+      "brush": [
+        88,
+        88,
+        55
+      ],
+      "signature": "溪上客"
+    },
+    "temple_titles": {
+      "single": "寺前春雪",
+      "quad": "山寺四时"
+    },
+    "storage_value_utf8_bytes": 985,
+    "differences": {
+      "temple": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_new_stroke": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "undo_restored_stroke_after_reload": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "bridge": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    "new_stroke": {
+      "pixels": 589824,
+      "changed": 11010,
+      "max_channel_error": 146,
+      "rgb_rmse": 4.476157616337186
+    },
+    "sheets": {
+      "single": {
+        "dimensions": [
+          880,
+          964
+        ],
+        "pixels": 848320,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0,
+        "byte_identical": true
+      },
+      "quad": {
+        "dimensions": [
+          2010,
+          685
+        ],
+        "pixels": 1376850,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0,
+        "byte_identical": true
+      }
+    },
+    "checks": {
+      "landing": true,
+      "temple_titles": true,
+      "editable_after_reload": true,
+      "latest_undo": true,
+      "restored_paintings": true,
+      "downloads": true
+    }
+  },
+  "standard_pngs_byte_identical": {
+    "preview_held.png": true,
+    "preview_settled.png": true,
+    "verify_desktop.png": true,
+    "verify_inscribed_quad.png": true,
+    "verify_inscribed_single.png": true,
+    "verify_long_quad.png": true,
+    "verify_long_single.png": true,
+    "verify_mobile.png": true,
+    "verify_quad.png": true,
+    "verify_single.png": true
+  },
+  "console_errors": {
+    "before": [],
+    "after": []
+  }
+}

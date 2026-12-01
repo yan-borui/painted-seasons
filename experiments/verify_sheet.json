@@ -1,0 +1,119 @@
+{
+  "platform": "Windows 11 build 26300",
+  "cpu": "Intel Core i7-1355U",
+  "browser": "Edg/158.0.4370.45",
+  "verification_entry": "experiments/verify_studio.py",
+  "scene": "bridge",
+  "sequence": "Title the first bridge stroke in both layouts, add a second stroke, undo it, visit temple, then return to bridge and download both layouts.",
+  "expected_titles": {
+    "single": "溪桥秋意",
+    "quad": "一溪四时",
+    "temple_quad": "山中四时"
+  },
+  "titles_before": {
+    "temple_quad": "一溪四时",
+    "single": "一溪秋色",
+    "quad": "一溪四时"
+  },
+  "titles_after": {
+    "temple_quad": "山中四时",
+    "single": "溪桥秋意",
+    "quad": "一溪四时"
+  },
+  "title_regression_after_standard_scenario": {
+    "temple_quad": "山中四时",
+    "single": "溪桥秋意",
+    "quad": "一溪四时"
+  },
+  "errors": [],
+  "download_dimensions_px": {
+    "single": [
+      880,
+      964
+    ],
+    "quad": [
+      2010,
+      685
+    ]
+  },
+  "single_canvas_comparison": {
+    "reference": "First committed stroke at 768 px, captured from the Edge painting canvas before the second stroke.",
+    "download": "Bridge single-sheet PNG after undoing the second stroke and returning from temple.",
+    "crop_xyxy_half_open": [
+      56,
+      56,
+      824,
+      824
+    ],
+    "channels": "RGB, decoded PNG, no resizing",
+    "pixels": 589824,
+    "changed": 0,
+    "max_channel_error": 0,
+    "rgb_rmse": 0
+  },
+  "between_builds": {
+    "single_changed_pixels": 2199,
+    "single_change_bbox_xyxy_half_open": [
+      57,
+      863,
+      216,
+      901
+    ],
+    "quad_changed_pixels": 0,
+    "quad_pixels": 1376850
+  },
+  "export_canvas": {
+    "date": "2026-12-01",
+    "studio_versions": [5, 6],
+    "workflow": "Run verify_studio.py in installed Edge with the same bridge stroke. Download both layouts with their defaults. Replace a longer title and signature with the final text, download both layouts again, and close the quad dialog on the same turn as the download click.",
+    "final_signature": "溪上客",
+    "closed_quad_canvas_px": {"before": [2010, 685], "after": [0, 0]},
+    "source_canvas_count_from_code": {
+      "during_quad_composition": {"before": 4, "after": 1},
+      "while_editing_caption": {"before": 4, "after": 0}
+    },
+    "logical_rgba_bytes": {"one_768px_panel": 2359296, "quad_sheet": 5507400},
+    "decoded_rgba_comparison": {
+      "reference": "Matching downloaded sheet from studio.js?v=5, no resizing or cropping.",
+      "single": {"pixels": 848320, "changed": 0},
+      "quad": {"pixels": 1376850, "changed": 0},
+      "inscribed_single": {"pixels": 848320, "changed": 0},
+      "inscribed_quad": {"pixels": 1376850, "changed": 0}
+    },
+    "matching_first_stroke_rgb_pixels": {"single": 589824, "inscribed_single": 589824},
+    "process_tree_private_commit_mib": {
+      "note": "One Edge process tree per version. Measurements are phase-end snapshots from the standard scenario before the extra caption edits.",
+      "before": {"painted": 719.1, "after_export": 768.6, "scene_cycle_1": 731.1, "scene_cycle_2": 752.3},
+      "after": {"painted": 694.5, "after_export": 740.4, "scene_cycle_1": 716.7, "scene_cycle_2": 727.4}
+    },
+    "errors": []
+  },
+  "long_captions": {
+    "entry": "experiments/verify_studio.py, default scenario, same bridge stroke on both runs",
+    "browser": "Edg/158.0.4370.45",
+    "baseline": "studio.js?v=10, sheet.js?v=4. Title and signature limited to 58% and 30% of the inner width.",
+    "current": "studio.js?v=11, sheet.js?v=5. Measure title and signature at their preferred sizes. If both cannot fit, move the signature and seal to the scene-credit line.",
+    "title": "江南溪桥四时图记，桥畔春花初放，两岸秋叶渐红，远山初雪映一溪碧水",
+    "signature": "写于初冬午后，记溪桥春花秋叶与远山薄雪，谨赠曾同游的朋友",
+    "field_lengths": {"title": 32, "signature": 28},
+    "measurement": "Half-open xyxy ink bounds on the decoded native-size PNG. Find all RGB pixels differing from the solid sheet paper within each text region, excluding the seal, credit and frame.",
+    "single": {
+      "size": [880, 964],
+      "before": {"title": [56, 883, 502, 897], "signature": [545, 887, 775, 896]},
+      "after": {"title": [56, 866, 824, 890], "signature": [232, 909, 775, 928], "credit": [56, 911, 207, 926]},
+      "all_changed_pixels_bbox": [56, 866, 824, 932],
+      "equal_pixels_above_caption": 742720
+    },
+    "quad": {
+      "size": [2010, 685],
+      "before": {"title": [61, 588, 1156, 622], "signature": [1335, 599, 1901, 619]},
+      "after": {"title": [61, 574, 1339, 614], "signature": [1146, 624, 1901, 650], "credit": [60, 632, 211, 647]},
+      "all_changed_pixels_bbox": [61, 574, 1950, 653],
+      "equal_pixels_above_caption": 1135650
+    },
+    "long_downloads": ["verify_long_single.png", "verify_long_quad.png"],
+    "byte_identical_default_and_short_pngs": ["verify_single.png", "verify_quad.png", "verify_inscribed_single.png", "verify_inscribed_quad.png"],
+    "figure": "figures/sheet_captions.png",
+    "errors": []
+  }
+}

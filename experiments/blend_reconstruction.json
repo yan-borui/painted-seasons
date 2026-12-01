@@ -1,0 +1,93 @@
+{
+  "scene": "bridge",
+  "size_px": 768,
+  "stroke": {
+    "points": [
+      [
+        0.13,
+        0.33
+      ],
+      [
+        0.33,
+        0.4
+      ],
+      [
+        0.6,
+        0.46
+      ]
+    ],
+    "softness": 0.25,
+    "strength": 1,
+    "diameter": 0.18,
+    "tool": "brush",
+    "season": "autumn",
+    "id": 1
+  },
+  "crop_xyxy_half_open": [
+    398,
+    258,
+    508,
+    326
+  ],
+  "method": "Capture each cumulative residual from one five-level blend. Expand to the original grid using the studio's interpolation, apply the original support and footprint gate, add to summer and quantize to 8-bit RGBA. Each RMSE compares all RGB channels in the same crop with the full five-level output. The raw-add comparison omits support and edge gating.",
+  "display": "The coarsest source tiles use original RGB. Finer source residuals use 128 + 3 * residual. Cumulative residual crops use 128 + residual. Only these visualizations are biased; the numerical reconstruction uses unshifted floats.",
+  "stages_coarse_to_fine": [
+    {
+      "native_side_px": 48,
+      "crop_rgb_rmse_to_final": 18.642296129798158,
+      "figure_panel_xywh": [
+        183,
+        706,
+        198,
+        122
+      ]
+    },
+    {
+      "native_side_px": 96,
+      "crop_rgb_rmse_to_final": 17.949842227917497,
+      "figure_panel_xywh": [
+        398,
+        706,
+        198,
+        122
+      ]
+    },
+    {
+      "native_side_px": 192,
+      "crop_rgb_rmse_to_final": 16.985294310561688,
+      "figure_panel_xywh": [
+        613,
+        706,
+        198,
+        122
+      ]
+    },
+    {
+      "native_side_px": 384,
+      "crop_rgb_rmse_to_final": 15.44135013907939,
+      "figure_panel_xywh": [
+        828,
+        706,
+        198,
+        122
+      ]
+    },
+    {
+      "native_side_px": 768,
+      "crop_rgb_rmse_to_final": 0.0,
+      "figure_panel_xywh": [
+        1043,
+        706,
+        198,
+        122
+      ]
+    }
+  ],
+  "pixels": 589824,
+  "outside_pixels": 522957,
+  "raw_add_outside_changed": 26185,
+  "raw_add_outside_max_rgb_error": 19,
+  "final_outside_changed": 0,
+  "final_stage_vs_full_blend_changed_rgba_pixels": 0,
+  "final_stage_vs_scene_renderer_changed_rgba_pixels": 0
+}
