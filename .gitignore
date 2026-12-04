@@ -1,8 +1,35 @@
+# Python & virtualenvs
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
+venv/
+
+# Model weights & local caches (download via ModelScope / HuggingFace)
+*.safetensors
+*.bin
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+.cache/
+models/
+
+# Generated scratch & heavy raw experiment outputs (reproducible via scripts)
 generated/
+experiments/generative_synth/*/raw/
+experiments/traditional_synth/v1/
+experiments/traditional_synth/v3/
+experiments/traditional_synth/v4/
+
+# Node / OS / Editor
+node_modules/
 Thumbs.db
 .DS_Store
+.vscode/
+.idea/
+
+# Course report drafts (local)
 画中四时项目总结报告.*
 /experiments/REPORT.md

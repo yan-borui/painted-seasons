@@ -1,0 +1,282 @@
+{
+  "bridge_winter": {
+    "title": "江南溪桥 · 冬（桥洞与望柱微偏消融）",
+    "timeSec": 21.63,
+    "before": {
+      "whole": {
+        "0px": {
+          "precision": 0.2435,
+          "recall": 0.172,
+          "f1": 0.2016
+        },
+        "2px": {
+          "precision": 0.6325,
+          "recall": 0.4607,
+          "f1": 0.5331
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.2169,
+          "recall": 0.2434,
+          "f1": 0.2294
+        },
+        "2px": {
+          "precision": 0.6535,
+          "recall": 0.7617,
+          "f1": 0.7035
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 12.1,
+        "wholeP90Px": 33.48,
+        "cropMeanPx": 5.72,
+        "cropP90Px": 16.82,
+        "cropMaxPx": 21.42
+      }
+    },
+    "after": {
+      "whole": {
+        "0px": {
+          "precision": 0.3039,
+          "recall": 0.2306,
+          "f1": 0.2622
+        },
+        "2px": {
+          "precision": 0.6723,
+          "recall": 0.528,
+          "f1": 0.5915
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.3359,
+          "recall": 0.3306,
+          "f1": 0.3332
+        },
+        "2px": {
+          "precision": 0.7383,
+          "recall": 0.7373,
+          "f1": 0.7378
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 4.31,
+        "wholeP90Px": 14.77,
+        "cropMeanPx": 1.42,
+        "cropP90Px": 2.94,
+        "cropMaxPx": 9.69
+      }
+    }
+  },
+  "07_winter_pavilion_spring": {
+    "title": "07 冬雪山亭 · 春（消除窗前枯枝幻觉 + 保留屋顶融雪）",
+    "timeSec": 22.77,
+    "before": {
+      "whole": {
+        "0px": {
+          "precision": 0.3926,
+          "recall": 0.4135,
+          "f1": 0.4028
+        },
+        "2px": {
+          "precision": 0.6812,
+          "recall": 0.7253,
+          "f1": 0.7026
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.3605,
+          "recall": 0.3339,
+          "f1": 0.3467
+        },
+        "2px": {
+          "precision": 0.6902,
+          "recall": 0.6373,
+          "f1": 0.6627
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 5.08,
+        "wholeP90Px": 17.42,
+        "cropMeanPx": 4.09,
+        "cropP90Px": 13.97,
+        "cropMaxPx": 26.96
+      }
+    },
+    "after": {
+      "whole": {
+        "0px": {
+          "precision": 0.4278,
+          "recall": 0.4741,
+          "f1": 0.4497
+        },
+        "2px": {
+          "precision": 0.704,
+          "recall": 0.7816,
+          "f1": 0.7408
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.4165,
+          "recall": 0.4195,
+          "f1": 0.418
+        },
+        "2px": {
+          "precision": 0.7174,
+          "recall": 0.7177,
+          "f1": 0.7175
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 2.92,
+        "wholeP90Px": 10.68,
+        "cropMeanPx": 2.44,
+        "cropP90Px": 7.65,
+        "cropMaxPx": 19.67
+      }
+    }
+  },
+  "04_naiwa_autumn": {
+    "title": "04 奶龙 · 秋（锁住白底抠图背景 + 角色五官）",
+    "timeSec": 24.02,
+    "before": {
+      "whole": {
+        "0px": {
+          "precision": 0.0483,
+          "recall": 0.474,
+          "f1": 0.0877
+        },
+        "2px": {
+          "precision": 0.0805,
+          "recall": 0.7695,
+          "f1": 0.1458
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.2042,
+          "recall": 0.474,
+          "f1": 0.2854
+        },
+        "2px": {
+          "precision": 0.3403,
+          "recall": 0.7695,
+          "f1": 0.4719
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 53.39,
+        "wholeP90Px": 106.33,
+        "cropMeanPx": 33.96,
+        "cropP90Px": 82.24,
+        "cropMaxPx": 133.19
+      }
+    },
+    "after": {
+      "whole": {
+        "0px": {
+          "precision": 0.8709,
+          "recall": 0.8274,
+          "f1": 0.8486
+        },
+        "2px": {
+          "precision": 0.9981,
+          "recall": 0.9569,
+          "f1": 0.9771
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.8709,
+          "recall": 0.8274,
+          "f1": 0.8486
+        },
+        "2px": {
+          "precision": 0.9981,
+          "recall": 0.9569,
+          "f1": 0.9771
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 7.87,
+        "wholeP90Px": 22.39,
+        "cropMeanPx": 4.26,
+        "cropP90Px": 7.54,
+        "cropMaxPx": 97.94
+      }
+    }
+  },
+  "05_monochrome_ink_spring": {
+    "title": "05 纯黑白水墨 · 春（无语义掩码场景的边缘骨架锚定）",
+    "timeSec": 30.72,
+    "before": {
+      "whole": {
+        "0px": {
+          "precision": 0.5012,
+          "recall": 0.3003,
+          "f1": 0.3755
+        },
+        "2px": {
+          "precision": 0.8943,
+          "recall": 0.5577,
+          "f1": 0.687
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.558,
+          "recall": 0.2478,
+          "f1": 0.3432
+        },
+        "2px": {
+          "precision": 0.9477,
+          "recall": 0.4446,
+          "f1": 0.6053
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 3.87,
+        "wholeP90Px": 8.5,
+        "cropMeanPx": 1.21,
+        "cropP90Px": 1.31,
+        "cropMaxPx": 64.58
+      }
+    },
+    "after": {
+      "whole": {
+        "0px": {
+          "precision": 0.5525,
+          "recall": 0.401,
+          "f1": 0.4647
+        },
+        "2px": {
+          "precision": 0.9057,
+          "recall": 0.6775,
+          "f1": 0.7751
+        }
+      },
+      "rigidCrop": {
+        "0px": {
+          "precision": 0.6178,
+          "recall": 0.3668,
+          "f1": 0.4603
+        },
+        "2px": {
+          "precision": 0.9591,
+          "recall": 0.5944,
+          "f1": 0.7339
+        }
+      },
+      "flow": {
+        "wholeMeanPx": 0.95,
+        "wholeP90Px": 1.0,
+        "cropMeanPx": 0.38,
+        "cropP90Px": 0.68,
+        "cropMaxPx": 5.6
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { artUrl, SEASONS } from "./seasons.js?v=2";
 import { mountSheet, writeSheetCaption } from "./sheet.js?v=5";
-import { readTabDraft, writeTabDraft } from "./drafts.js?v=1";
+import { readTabDraft, writeTabDraft } from "./drafts.js?v=2";
 
 const byId = id => document.getElementById(id);
 const canvas = byId("painting");
@@ -20,7 +20,11 @@ let worker, mode = "pyramid";
 let drafts = new Map();
 const settings = { season: "autumn", tool: "brush", diameter: 88, strength: 88, softness: 55 };
 const sliders = ["diameter", "strength", "softness"];
-let scenes = [], scene;
+let scenes = [], scene, customScene = null;
+const CUSTOM_SIZE = 768;
+let customEngine = "fast";
+let aiBackend = { available: false, device: null, model: null };
+let activeAiJob = null; // { jobId, epoch, pollTimer, tickTimer, startedAt }
 let epoch = 0, nextStrokeId = 1, revision = 0, lastSent = -1, paintedRevision = -1;
 let ready = false, busy = false, scheduled = false, active = null;
 let exportRequest = 0, exportFormat = "single", automaticTitle = "";
@@ -131,33 +135,53 @@ function chooseScene(next) {
   if (!drafts.has(scene.id)) drafts.set(scene.id, { strokes: [], titles: {} });
   ready = busy = false;
   canvas.setAttribute("aria-busy", "true");
+  hideAiOverlay();
+  cancelActiveAiJob(true);
   active = null;
   comparePointer = compareKey = false;
   cursor.hidden = true;
   picture.classList.remove("ready");
   setComparing();
   byId("retry").hidden = true;
-  byId("original").src = artUrl(scene.id, "summer");
-  byId("original").alt = scene.name + "夏景原画";
+  byId("original").src = next.custom ? next.originalUrl : artUrl(scene.id, "summer");
+  byId("original").alt = scene.name + (next.custom ? "原图" : "夏景原画");
   byId("scene-name").textContent = scene.name;
   byId("titles").replaceChildren(...Object.values(scene.titles ?? {}).map(title => new Option(title)));
   revision = 0;
   lastSent = -1;
   paintedRevision = displaySavedPainting() ? revision : -1;
+  const useAi = next.custom && customEngine === "ai" && aiBackend.available;
   if (paintedRevision === revision) status.textContent = "已显示" + scene.name + "的画稿，正在准备画笔…";
   else if (history().length) status.textContent = "正在还原" + scene.name + "的笔迹…";
-  else status.textContent = "正在载入" + scene.name + "的四季图…";
+  else if (useAi) status.textContent = "正在通过本地 AI（FLUX.2-klein-4B + 几何锚定）合成四季底图，请稍候…";
+  else status.textContent = next.custom ? "正在用传统算法合成四季底图…" : "正在载入" + scene.name + "的四季图…";
   updatePressed(byId("scenes"), next.id);
   byId("seasons").style.setProperty("--subject", scene.focus);
   for (const button of byId("seasons").querySelectorAll("button")) {
-    button.querySelector("img").src = artUrl(scene.id, button.dataset.id);
+    const sid = button.dataset.id;
+    button.querySelector("img").src = next.custom
+      ? (next.previewUrls?.[sid] ?? next.originalUrl)
+      : artUrl(scene.id, sid);
   }
   updateButtons();
   worker?.terminate();
-  worker = new Worker(new URL("./worker.js?v=14", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./worker.js?v=16", import.meta.url), { type: "module" });
   worker.onmessage = receive;
   worker.onerror = () => showFailure("画笔未能启动，请强制刷新页面（Ctrl+F5）。");
-  worker.postMessage({ type: "load", protocol: PROTOCOL, epoch, scene: next.id });
+  if (next.custom) {
+    if (useAi) {
+      if (next.aiBuffers) {
+        postCustomSeasonsToWorker(next.aiBuffers, next.size, next.aiSynthMs ?? 0, "AI（FLUX.2-klein-4B + 几何锚定）");
+      } else {
+        runAiSynthesis(next, epoch);
+      }
+    } else {
+      const copy = next.summerBuffer.slice();
+      worker.postMessage({ type: "loadCustom", protocol: PROTOCOL, epoch, size: next.size, buffer: copy.buffer }, [copy.buffer]);
+    }
+  } else {
+    worker.postMessage({ type: "load", protocol: PROTOCOL, epoch, scene: next.id });
+  }
 }
 
 function sendFrame() {
@@ -195,10 +219,17 @@ function showFailure(message) {
   if (scene) updateButtons();
 }
 
-function enablePainting() {
+function previewDataUrl(buffer, size) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(buffer), size, size), 0, 0);
+  return c.toDataURL("image/png");
+}
+
+function enablePainting(customHint) {
   ready = true;
   picture.classList.add("ready");
-  status.textContent = history().length ? "已带回这个场景的笔迹。" : brushHint(settings, scene.hint);
+  status.textContent = history().length ? "已带回这个场景的笔迹。" : (customHint ?? brushHint(settings, scene.hint));
   updateButtons();
 }
 
@@ -213,18 +244,37 @@ function receive({ data }) {
   if (data.type === "ready") {
     if (data.protocol !== PROTOCOL) return showFailure("画室版本不一致，请强制刷新页面（Ctrl+F5）。");
     originalSize = data.size;
+    if (data.previews && scene?.custom) {
+      scene.previewUrls = {};
+      for (const { id } of SEASONS) {
+        scene.previewUrls[id] = previewDataUrl(data.previews[id], data.previewSize);
+      }
+      for (const button of byId("seasons").querySelectorAll("button")) {
+        button.querySelector("img").src = scene.previewUrls[button.dataset.id];
+      }
+      scene.lastSynthMs = data.synthMs;
+      scene.lastEngineLabel = data.engineLabel || "传统算法 v2";
+    }
     if (canvas.width !== data.size || canvas.height !== data.size) {
       canvas.width = canvas.height = data.size;
       paintedRevision = -1;
     }
-    if (paintedRevision === revision) enablePainting();
+    const formatDuration = ms => (ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms} ms`);
+    const readyHint = scene?.custom && scene.lastSynthMs != null
+      ? `已用${scene.lastEngineLabel || "传统算法"}合成四季底图（${formatDuration(scene.lastSynthMs)}），可直接落笔局部换季。`
+      : undefined;
+    if (paintedRevision === revision) enablePainting(readyHint);
     sendFrame();
   } else if (data.type === "frame") {
     busy = false;
     if (data.buffers.length) drawFrame(data);
     paintedRevision = data.revision;
     if (paintedRevision === revision) {
-      if (!ready) enablePainting();
+      const formatDuration = ms => (ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms} ms`);
+      const readyHint = scene?.custom && scene.lastSynthMs != null
+        ? `已用${scene.lastEngineLabel || "传统算法"}合成四季底图（${formatDuration(scene.lastSynthMs)}），可直接落笔局部换季。`
+        : undefined;
+      if (!ready) enablePainting(readyHint);
       canvas.setAttribute("aria-busy", "false");
     }
     scheduleFrame();
@@ -528,6 +578,319 @@ byId("help-open").addEventListener("click", () => byId("help-dialog").showModal(
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
 }
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("无法读取图片文件"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function dataUrlToRgba(dataUrl, size) {
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const bmp = await createImageBitmap(blob);
+  try {
+    const surface = document.createElement("canvas");
+    surface.width = surface.height = size;
+    const sctx = surface.getContext("2d", { willReadFrequently: true });
+    sctx.drawImage(bmp, 0, 0, size, size);
+    return sctx.getImageData(0, 0, size, size).data;
+  } finally {
+    bmp.close();
+  }
+}
+
+function postCustomSeasonsToWorker(buffersMap, size, synthMs, engineLabel) {
+  const images = {};
+  const transfer = [];
+  for (const { id } of SEASONS) {
+    const copy = buffersMap[id].slice();
+    images[id] = copy.buffer;
+    transfer.push(copy.buffer);
+  }
+  worker.postMessage(
+    { type: "loadCustomSeasons", protocol: PROTOCOL, epoch, size, images, synthMs, engineLabel },
+    transfer,
+  );
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function showAiOverlay(message, progress = 0.04) {
+  const overlay = byId("ai-overlay");
+  if (!overlay) return;
+  overlay.hidden = false;
+  byId("ai-overlay-msg").textContent = message;
+  byId("ai-progress-bar").style.width = `${Math.max(4, Math.min(100, Math.round(progress * 100)))}%`;
+}
+
+function hideAiOverlay() {
+  const overlay = byId("ai-overlay");
+  if (overlay) overlay.hidden = true;
+}
+
+function updateAiMeta(elapsedSec) {
+  const el = byId("ai-overlay-meta");
+  if (!el) return;
+  const speedHint = aiBackend.device === "cuda"
+    ? "独显约 10–15 秒"
+    : "16G Mac 约需 2–4 分钟，独显约 10 秒";
+  el.textContent = `已等待 ${formatClock(elapsedSec)} · ${speedHint}（首次需加载模型）`;
+}
+
+function cancelActiveAiJob(silent = false) {
+  if (!activeAiJob) return;
+  const { jobId, pollTimer, tickTimer } = activeAiJob;
+  clearTimeout(pollTimer);
+  clearInterval(tickTimer);
+  activeAiJob = null;
+  if (jobId) {
+    fetch(`/api/jobs/${jobId}/cancel`, { method: "POST" }).catch(() => {});
+  }
+  hideAiOverlay();
+  if (!silent) {
+    status.textContent = "已取消本地 AI 合成，可随时切换引擎重试。";
+  }
+}
+
+async function runAiSynthesis(targetScene, jobEpoch) {
+  const startedAt = Date.now();
+  showAiOverlay("正在提交图片到本地 AI 引擎（FLUX.2-klein-4B + 几何锚定）…", 0.04);
+  updateAiMeta(0);
+  const tickTimer = setInterval(() => {
+    if (!activeAiJob || activeAiJob.epoch !== jobEpoch) return;
+    updateAiMeta((Date.now() - startedAt) / 1000);
+  }, 1000);
+  activeAiJob = { jobId: null, epoch: jobEpoch, pollTimer: 0, tickTimer, startedAt };
+
+  try {
+    const res = await fetch("/api/synthesize", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: targetScene.rawDataUrl || targetScene.originalUrl, geoLock: true, seed: 42 }),
+    });
+    if (!res.ok) throw new Error(`本地 AI 服务返回异常（${res.status}）`);
+    const { jobId } = await res.json();
+    if (!activeAiJob || activeAiJob.epoch !== jobEpoch || epoch !== jobEpoch) {
+      fetch(`/api/jobs/${jobId}/cancel`, { method: "POST" }).catch(() => {});
+      return;
+    }
+    activeAiJob.jobId = jobId;
+
+    const poll = async () => {
+      if (!activeAiJob || activeAiJob.epoch !== jobEpoch || epoch !== jobEpoch) return;
+      try {
+        const jr = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
+        if (!jr.ok) throw new Error(`查询生成进度失败（${jr.status}）`);
+        const job = await jr.json();
+        if (!activeAiJob || activeAiJob.epoch !== jobEpoch || epoch !== jobEpoch) return;
+
+        showAiOverlay(job.message || "正在生成四季底图…", job.progress ?? 0.1);
+        status.textContent = job.message || status.textContent;
+
+        if (job.status === "done" && job.images) {
+          clearInterval(activeAiJob.tickTimer);
+          activeAiJob = null;
+          showAiOverlay("正在载入四季高清画心到画布…", 0.98);
+          const aiBuffers = {};
+          for (const { id } of SEASONS) {
+            aiBuffers[id] = await dataUrlToRgba(job.images[id], targetScene.size);
+          }
+          if (epoch !== jobEpoch) return;
+          targetScene.aiBuffers = aiBuffers;
+          targetScene.aiSynthMs = Math.round((job.elapsedSec ?? ((Date.now() - startedAt) / 1000)) * 1000);
+          hideAiOverlay();
+          postCustomSeasonsToWorker(aiBuffers, targetScene.size, targetScene.aiSynthMs, "AI（FLUX.2-klein-4B + 几何锚定）");
+          return;
+        }
+        if (job.status === "cancelled") {
+          clearInterval(activeAiJob.tickTimer);
+          activeAiJob = null;
+          hideAiOverlay();
+          return;
+        }
+        if (job.status === "error") {
+          throw new Error(job.error || job.message || "AI 合成失败");
+        }
+        activeAiJob.pollTimer = setTimeout(poll, 1200);
+      } catch (err) {
+        if (!activeAiJob || activeAiJob.epoch !== jobEpoch) return;
+        clearInterval(activeAiJob.tickTimer);
+        activeAiJob = null;
+        hideAiOverlay();
+        showFailure(err.message + "（可点「前端极速」立即离线合成）");
+      }
+    };
+    activeAiJob.pollTimer = setTimeout(poll, 700);
+  } catch (err) {
+    if (!activeAiJob || activeAiJob.epoch !== jobEpoch) return;
+    clearInterval(activeAiJob.tickTimer);
+    activeAiJob = null;
+    hideAiOverlay();
+    showFailure(err.message + "（请确认已运行 tools/studio_ai_server.py，或切回「前端极速」）");
+  }
+}
+
+function updateEngineUI() {
+  for (const btn of document.querySelectorAll(".engine-switch button")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.engine === customEngine));
+  }
+  const badge = byId("ai-badge");
+  const hint = byId("ai-hint");
+  if (badge) {
+    badge.classList.toggle("online", aiBackend.available);
+    badge.textContent = aiBackend.available
+      ? `本地 AI 就绪 (${(aiBackend.device || "cpu").toUpperCase()})`
+      : "仅前端极速";
+  }
+  if (hint) {
+    if (customEngine === "ai" && !aiBackend.available) {
+      hint.hidden = false;
+      hint.innerHTML = "当前未检测到本地 AI 后端，上传时将自动用前端极速。如需 AI 精细模式，请在终端运行：<code>.venv/bin/python tools/studio_ai_server.py</code>";
+    } else if (customEngine === "ai" && aiBackend.available) {
+      hint.hidden = false;
+      hint.textContent = "已启用 FLUX.2-klein-4B + 几何轨迹锚定；生成四季耗时较长，画面会显示进度与等待提示。";
+    } else {
+      hint.hidden = true;
+    }
+  }
+}
+
+async function probeAiBackend() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 1500);
+  try {
+    const res = await fetch("/api/health", { signal: ctrl.signal, cache: "no-store" });
+    if (res.ok) {
+      const info = await res.json();
+      if (info?.ok) {
+        aiBackend = { available: true, device: info.device, model: info.model };
+        customEngine = "ai";
+      }
+    }
+  } catch {
+    aiBackend = { available: false, device: null, model: null };
+  } finally {
+    clearTimeout(timer);
+    updateEngineUI();
+  }
+}
+
+for (const btn of document.querySelectorAll(".engine-switch button")) {
+  btn.addEventListener("click", () => {
+    const nextEngine = btn.dataset.engine;
+    if (nextEngine === customEngine) return;
+    customEngine = nextEngine;
+    updateEngineUI();
+    if (scene?.custom) {
+      chooseScene(customScene);
+    }
+  });
+}
+byId("ai-fallback-fast")?.addEventListener("click", () => {
+  cancelActiveAiJob(true);
+  customEngine = "fast";
+  updateEngineUI();
+  if (customScene) chooseScene(customScene);
+});
+byId("ai-cancel")?.addEventListener("click", () => {
+  cancelActiveAiJob(false);
+});
+
+async function loadUploadedFile(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    status.textContent = "请选择 PNG、JPG 或 WebP 格式的图片文件。";
+    return;
+  }
+  status.textContent = "正在读取图片并裁切为方形画心…";
+  let bitmap;
+  try {
+    const rawDataUrl = await fileToDataUrl(file);
+    bitmap = await createImageBitmap(file);
+    const side = Math.min(bitmap.width, bitmap.height);
+    const sx = Math.floor((bitmap.width - side) / 2);
+    const sy = Math.floor((bitmap.height - side) / 2);
+    const surface = document.createElement("canvas");
+    surface.width = surface.height = CUSTOM_SIZE;
+    const sctx = surface.getContext("2d", { willReadFrequently: true });
+    sctx.fillStyle = "#ffffff";
+    sctx.fillRect(0, 0, CUSTOM_SIZE, CUSTOM_SIZE);
+    sctx.imageSmoothingQuality = "high";
+    sctx.drawImage(bitmap, sx, sy, side, side, 0, 0, CUSTOM_SIZE, CUSTOM_SIZE);
+    const summerBuffer = sctx.getImageData(0, 0, CUSTOM_SIZE, CUSTOM_SIZE).data;
+    const originalUrl = surface.toDataURL("image/png");
+    const stem = (file.name || "").replace(/\.[^.]+$/, "").trim();
+    const label = stem ? stem.slice(0, 6) : "自选画作";
+    customScene = {
+      id: "custom",
+      name: label,
+      hint: "四季底图已就绪，直接落笔即可局部换季。",
+      titles: {
+        spring: label + "春色",
+        summer: label + "清夏",
+        autumn: label + "秋韵",
+        winter: label + "初雪",
+        mixed: label + "小景",
+        quad: label + "四时",
+      },
+      focus: "50% 50%",
+      custom: true,
+      size: CUSTOM_SIZE,
+      summerBuffer,
+      originalUrl,
+      rawDataUrl,
+      aiBuffers: null,
+      aiSynthMs: null,
+      previewUrls: null,
+      lastSynthMs: null,
+      lastEngineLabel: null,
+    };
+    // Start fresh strokes for each newly uploaded image.
+    drafts.set("custom", { strokes: [], titles: {} });
+    let button = byId("scenes").querySelector('button[data-id="custom"]');
+    if (!button) {
+      button = choiceButton(byId("scenes"), "custom", "自选画作");
+      button.addEventListener("click", () => {
+        if (!customScene || scene?.id === "custom") return;
+        chooseScene(customScene);
+      });
+    }
+    chooseScene(customScene);
+  } catch {
+    showFailure("无法解码这张图片，请换一张 PNG 或 JPG 重试。");
+  } finally {
+    bitmap?.close();
+  }
+}
+
+const uploadInput = byId("custom-upload");
+byId("upload-trigger")?.addEventListener("click", () => uploadInput?.click());
+uploadInput?.addEventListener("change", () => {
+  const file = uploadInput.files?.[0];
+  uploadInput.value = "";
+  if (file) loadUploadedFile(file);
+});
+picture.addEventListener("dragover", event => {
+  if (event.dataTransfer?.types?.includes("Files")) {
+    event.preventDefault();
+    picture.classList.add("drag-over");
+  }
+});
+picture.addEventListener("dragleave", () => picture.classList.remove("drag-over"));
+picture.addEventListener("drop", event => {
+  event.preventDefault();
+  picture.classList.remove("drag-over");
+  const file = event.dataTransfer?.files?.[0];
+  if (file) loadUploadedFile(file);
+});
+
 byId("retry").addEventListener("click", () => scene ? chooseScene(scene) : location.reload());
 
 async function start() {
@@ -574,6 +937,7 @@ async function start() {
     });
   }
   updateTools();
+  probeAiBackend();
   chooseScene(scenes.find(item => item.id === saved?.scene) ?? scenes[0]);
 }
 start().catch(error => showFailure(error.message));

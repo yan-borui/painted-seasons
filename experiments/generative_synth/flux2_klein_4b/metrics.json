@@ -1,0 +1,278 @@
+{
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "generatedAt": "2026-12-04T06:55:01.589570+00:00",
+  "hardware": "arm64 / mps (torch.bfloat16)",
+  "optimization": "Two-phase prompt pre-encoding (free 8GB text_encoder before loading 8GB transformer+VAE on MPS)",
+  "config": {
+    "size": 768,
+    "steps": 4,
+    "guidanceScale": 1.0,
+    "seed": 42
+  },
+  "promptEncodeOnceSec": 10.01,
+  "loadTransformerSec": 16.29,
+  "overallAvgSecPerImage": 62.64,
+  "steadyAvgSecPerImage": 63.99,
+  "results": {
+    "bridge": {
+      "label": "江南溪桥（国画 Baseline 对照）",
+      "kind": "baseline",
+      "totalSec": 141.81,
+      "avgPerSeasonSec": 35.45,
+      "seasons": {
+        "spring": {
+          "timeSec": 31.59,
+          "vsOriginal": {
+            "psnr": 13.71,
+            "meanDeltaE": 21.16,
+            "edgeCorr": 0.5696
+          },
+          "vsBaseline": {
+            "psnr": 16.17,
+            "meanDeltaE": 18.07,
+            "edgeCorr": 0.5259
+          }
+        },
+        "summer": {
+          "timeSec": 45.85,
+          "vsOriginal": {
+            "psnr": 13.19,
+            "meanDeltaE": 30.37,
+            "edgeCorr": 0.5768
+          },
+          "vsBaseline": {
+            "psnr": 13.19,
+            "meanDeltaE": 30.37,
+            "edgeCorr": 0.5768
+          }
+        },
+        "autumn": {
+          "timeSec": 31.29,
+          "vsOriginal": {
+            "psnr": 16.74,
+            "meanDeltaE": 27.22,
+            "edgeCorr": 0.7789
+          },
+          "vsBaseline": {
+            "psnr": 18.47,
+            "meanDeltaE": 17.94,
+            "edgeCorr": 0.6444
+          }
+        },
+        "winter": {
+          "timeSec": 33.08,
+          "vsOriginal": {
+            "psnr": 10.96,
+            "meanDeltaE": 31.9,
+            "edgeCorr": 0.3156
+          },
+          "vsBaseline": {
+            "psnr": 13.56,
+            "meanDeltaE": 20.04,
+            "edgeCorr": 0.3179
+          }
+        }
+      }
+    },
+    "03_courtyard": {
+      "label": "03 园林古建（实景+倒影）",
+      "kind": "custom",
+      "totalSec": 340.9,
+      "avgPerSeasonSec": 85.22,
+      "seasons": {
+        "spring": {
+          "timeSec": 43.39,
+          "vsOriginal": {
+            "psnr": 11.49,
+            "meanDeltaE": 27.5,
+            "edgeCorr": 0.4937
+          }
+        },
+        "summer": {
+          "timeSec": 62.05,
+          "vsOriginal": {
+            "psnr": 16.69,
+            "meanDeltaE": 22.81,
+            "edgeCorr": 0.8048
+          }
+        },
+        "autumn": {
+          "timeSec": 165.54,
+          "vsOriginal": {
+            "psnr": 15.2,
+            "meanDeltaE": 35.36,
+            "edgeCorr": 0.8301
+          }
+        },
+        "winter": {
+          "timeSec": 69.92,
+          "vsOriginal": {
+            "psnr": 9.86,
+            "meanDeltaE": 33.7,
+            "edgeCorr": 0.342
+          }
+        }
+      }
+    },
+    "06_autumn_creek": {
+      "label": "06 秋林溪谷（秋景输入）",
+      "kind": "custom",
+      "totalSec": 294.28,
+      "avgPerSeasonSec": 73.57,
+      "seasons": {
+        "spring": {
+          "timeSec": 70.88,
+          "vsOriginal": {
+            "psnr": 10.27,
+            "meanDeltaE": 43.45,
+            "edgeCorr": 0.5322
+          }
+        },
+        "summer": {
+          "timeSec": 91.22,
+          "vsOriginal": {
+            "psnr": 11.55,
+            "meanDeltaE": 48.85,
+            "edgeCorr": 0.4876
+          }
+        },
+        "autumn": {
+          "timeSec": 64.61,
+          "vsOriginal": {
+            "psnr": 15.93,
+            "meanDeltaE": 23.63,
+            "edgeCorr": 0.7395
+          }
+        },
+        "winter": {
+          "timeSec": 67.57,
+          "vsOriginal": {
+            "psnr": 6.57,
+            "meanDeltaE": 54.83,
+            "edgeCorr": 0.1336
+          }
+        }
+      }
+    },
+    "07_winter_pavilion": {
+      "label": "07 冬雪山亭（厚雪冬景输入）",
+      "kind": "custom",
+      "totalSec": 274.49,
+      "avgPerSeasonSec": 68.62,
+      "seasons": {
+        "spring": {
+          "timeSec": 66.77,
+          "vsOriginal": {
+            "psnr": 10.75,
+            "meanDeltaE": 43.6,
+            "edgeCorr": 0.583
+          }
+        },
+        "summer": {
+          "timeSec": 59.44,
+          "vsOriginal": {
+            "psnr": 8.18,
+            "meanDeltaE": 48.75,
+            "edgeCorr": 0.4975
+          }
+        },
+        "autumn": {
+          "timeSec": 71.1,
+          "vsOriginal": {
+            "psnr": 9.15,
+            "meanDeltaE": 48.66,
+            "edgeCorr": 0.5283
+          }
+        },
+        "winter": {
+          "timeSec": 77.18,
+          "vsOriginal": {
+            "psnr": 17.55,
+            "meanDeltaE": 8.83,
+            "edgeCorr": 0.7323
+          }
+        }
+      }
+    },
+    "04_naiwa": {
+      "label": "04 奶龙（卡通角色压力测试）",
+      "kind": "custom",
+      "totalSec": 169.47,
+      "avgPerSeasonSec": 42.37,
+      "seasons": {
+        "spring": {
+          "timeSec": 21.88,
+          "vsOriginal": {
+            "psnr": 9.92,
+            "meanDeltaE": 32.67,
+            "edgeCorr": 0.0584
+          }
+        },
+        "summer": {
+          "timeSec": 39.11,
+          "vsOriginal": {
+            "psnr": 5.5,
+            "meanDeltaE": 46.52,
+            "edgeCorr": 0.112
+          }
+        },
+        "autumn": {
+          "timeSec": 48.29,
+          "vsOriginal": {
+            "psnr": 7.12,
+            "meanDeltaE": 40.45,
+            "edgeCorr": 0.1447
+          }
+        },
+        "winter": {
+          "timeSec": 60.19,
+          "vsOriginal": {
+            "psnr": 10.5,
+            "meanDeltaE": 34.71,
+            "edgeCorr": 0.039
+          }
+        }
+      }
+    },
+    "05_monochrome_ink": {
+      "label": "05 纯黑白水墨（无彩度水墨测试）",
+      "kind": "custom",
+      "totalSec": 282.32,
+      "avgPerSeasonSec": 70.58,
+      "seasons": {
+        "spring": {
+          "timeSec": 73.6,
+          "vsOriginal": {
+            "psnr": 13.77,
+            "meanDeltaE": 21.16,
+            "edgeCorr": 0.5943
+          }
+        },
+        "summer": {
+          "timeSec": 77.77,
+          "vsOriginal": {
+            "psnr": 13.05,
+            "meanDeltaE": 27.7,
+            "edgeCorr": 0.6489
+          }
+        },
+        "autumn": {
+          "timeSec": 66.97,
+          "vsOriginal": {
+            "psnr": 14.9,
+            "meanDeltaE": 23.03,
+            "edgeCorr": 0.8091
+          }
+        },
+        "winter": {
+          "timeSec": 63.98,
+          "vsOriginal": {
+            "psnr": 11.08,
+            "meanDeltaE": 23.36,
+            "edgeCorr": 0.4088
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "tag": "v5",
+  "generatedAt": "2026-12-03T05:34:28.011939+00:00",
+  "algorithm": "v5: Season-Agnostic 5-Col (Original|Spr|Sum|Aut|Win) + SegFormer Tree/Grass/Trunk + Water Reflection + Textured N_up Snow",
+  "resolution": "768x768",
+  "baseline": {
+    "bridge": {
+      "synthMs": 1872,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 9.33,
+        "brightBgRatioPct": 1.27,
+        "brightBgDriftDeltaE": {
+          "spring": 0.59,
+          "summer": 0.64,
+          "autumn": 1.04,
+          "winter": 2.76
+        }
+      },
+      "seasons": {
+        "spring": {
+          "vsBaseline": {
+            "psnr": 19.56,
+            "rgbRmse": 26.84,
+            "meanDeltaE": 9.08,
+            "lRmse": 9.29
+          },
+          "synthVsOriginal": {
+            "psnr": 28.72,
+            "rgbRmse": 9.34,
+            "meanDeltaE": 4.65,
+            "lRmse": 4.15,
+            "edgeCorr": 0.9788
+          }
+        },
+        "summer": {
+          "vsBaseline": {
+            "psnr": 28.8,
+            "rgbRmse": 9.26,
+            "meanDeltaE": 3.87,
+            "lRmse": 2.44
+          },
+          "synthVsOriginal": {
+            "psnr": 28.8,
+            "rgbRmse": 9.26,
+            "meanDeltaE": 3.87,
+            "lRmse": 2.44,
+            "edgeCorr": 0.9951
+          }
+        },
+        "autumn": {
+          "vsBaseline": {
+            "psnr": 22.2,
+            "rgbRmse": 19.79,
+            "meanDeltaE": 8.75,
+            "lRmse": 7.05
+          },
+          "synthVsOriginal": {
+            "psnr": 22.94,
+            "rgbRmse": 18.17,
+            "meanDeltaE": 11.78,
+            "lRmse": 0.6,
+            "edgeCorr": 0.9992
+          }
+        },
+        "winter": {
+          "vsBaseline": {
+            "psnr": 17.77,
+            "rgbRmse": 32.95,
+            "meanDeltaE": 10.9,
+            "lRmse": 12.17
+          },
+          "synthVsOriginal": {
+            "psnr": 20.02,
+            "rgbRmse": 25.45,
+            "meanDeltaE": 11.33,
+            "lRmse": 6.84,
+            "edgeCorr": 0.962
+          }
+        }
+      }
+    },
+    "temple": {
+      "synthMs": 888,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 17.02,
+        "brightBgRatioPct": 2.8,
+        "brightBgDriftDeltaE": {
+          "spring": 0.16,
+          "summer": 0.17,
+          "autumn": 0.24,
+          "winter": 2.0
+        }
+      },
+      "seasons": {
+        "spring": {
+          "vsBaseline": {
+            "psnr": 19.09,
+            "rgbRmse": 28.32,
+            "meanDeltaE": 11.53,
+            "lRmse": 10.83
+          },
+          "synthVsOriginal": {
+            "psnr": 32.09,
+            "rgbRmse": 6.34,
+            "meanDeltaE": 2.7,
+            "lRmse": 2.95,
+            "edgeCorr": 0.9915
+          }
+        },
+        "summer": {
+          "vsBaseline": {
+            "psnr": 31.92,
+            "rgbRmse": 6.47,
+            "meanDeltaE": 2.1,
+            "lRmse": 1.64
+          },
+          "synthVsOriginal": {
+            "psnr": 31.92,
+            "rgbRmse": 6.47,
+            "meanDeltaE": 2.1,
+            "lRmse": 1.64,
+            "edgeCorr": 0.9963
+          }
+        },
+        "autumn": {
+          "vsBaseline": {
+            "psnr": 20.18,
+            "rgbRmse": 24.98,
+            "meanDeltaE": 12.29,
+            "lRmse": 7.95
+          },
+          "synthVsOriginal": {
+            "psnr": 27.31,
+            "rgbRmse": 10.99,
+            "meanDeltaE": 5.53,
+            "lRmse": 0.33,
+            "edgeCorr": 0.9996
+          }
+        },
+        "winter": {
+          "vsBaseline": {
+            "psnr": 17.1,
+            "rgbRmse": 35.6,
+            "meanDeltaE": 11.4,
+            "lRmse": 13.03
+          },
+          "synthVsOriginal": {
+            "psnr": 17.96,
+            "rgbRmse": 32.26,
+            "meanDeltaE": 10.47,
+            "lRmse": 10.41,
+            "edgeCorr": 0.9449
+          }
+        }
+      }
+    },
+    "pavilion": {
+      "synthMs": 1369,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 8.49,
+        "brightBgRatioPct": 0.0,
+        "brightBgDriftDeltaE": {
+          "spring": 7.06,
+          "summer": 8.12,
+          "autumn": 9.57,
+          "winter": 18.89
+        }
+      },
+      "seasons": {
+        "spring": {
+          "vsBaseline": {
+            "psnr": 22.71,
+            "rgbRmse": 18.67,
+            "meanDeltaE": 8.46,
+            "lRmse": 6.59
+          },
+          "synthVsOriginal": {
+            "psnr": 29.56,
+            "rgbRmse": 8.48,
+            "meanDeltaE": 4.22,
+            "lRmse": 3.95,
+            "edgeCorr": 0.9841
+          }
+        },
+        "summer": {
+          "vsBaseline": {
+            "psnr": 28.42,
+            "rgbRmse": 9.67,
+            "meanDeltaE": 3.97,
+            "lRmse": 2.29
+          },
+          "synthVsOriginal": {
+            "psnr": 28.42,
+            "rgbRmse": 9.67,
+            "meanDeltaE": 3.97,
+            "lRmse": 2.29,
+            "edgeCorr": 0.9949
+          }
+        },
+        "autumn": {
+          "vsBaseline": {
+            "psnr": 24.69,
+            "rgbRmse": 14.86,
+            "meanDeltaE": 7.19,
+            "lRmse": 5.17
+          },
+          "synthVsOriginal": {
+            "psnr": 24.86,
+            "rgbRmse": 14.57,
+            "meanDeltaE": 8.69,
+            "lRmse": 0.57,
+            "edgeCorr": 0.9993
+          }
+        },
+        "winter": {
+          "vsBaseline": {
+            "psnr": 16.22,
+            "rgbRmse": 39.4,
+            "meanDeltaE": 13.56,
+            "lRmse": 14.33
+          },
+          "synthVsOriginal": {
+            "psnr": 20.06,
+            "rgbRmse": 25.31,
+            "meanDeltaE": 10.61,
+            "lRmse": 6.99,
+            "edgeCorr": 0.9599
+          }
+        }
+      }
+    }
+  },
+  "custom": {
+    "01_ink_mountain": {
+      "label": "01 青绿山水（国画）",
+      "file": "01_青绿山水.jpg",
+      "synthMs": 878,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 7.28,
+        "brightBgRatioPct": 37.3,
+        "brightBgDriftDeltaE": {
+          "spring": 0.07,
+          "summer": 0.06,
+          "autumn": 0.13,
+          "winter": 0.21
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 32.83,
+          "rgbRmse": 5.82,
+          "meanDeltaE": 2.52,
+          "lRmse": 1.91,
+          "edgeCorr": 0.9981
+        },
+        "summer": {
+          "psnr": 35.5,
+          "rgbRmse": 4.28,
+          "meanDeltaE": 1.47,
+          "lRmse": 1.21,
+          "edgeCorr": 0.9988
+        },
+        "autumn": {
+          "psnr": 27.69,
+          "rgbRmse": 10.52,
+          "meanDeltaE": 4.75,
+          "lRmse": 0.3,
+          "edgeCorr": 0.9998
+        },
+        "winter": {
+          "psnr": 21.81,
+          "rgbRmse": 20.69,
+          "meanDeltaE": 5.66,
+          "lRmse": 6.84,
+          "edgeCorr": 0.9622
+        }
+      }
+    },
+    "02_real_valley": {
+      "label": "02 实景山谷（春夏实景）",
+      "file": "02_实景山谷.jpg",
+      "synthMs": 983,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 14.34,
+        "brightBgRatioPct": 9.44,
+        "brightBgDriftDeltaE": {
+          "spring": 0.76,
+          "summer": 0.85,
+          "autumn": 0.95,
+          "winter": 1.83
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 22.73,
+          "rgbRmse": 18.61,
+          "meanDeltaE": 6.26,
+          "lRmse": 3.32,
+          "edgeCorr": 0.983
+        },
+        "summer": {
+          "psnr": 24.88,
+          "rgbRmse": 14.55,
+          "meanDeltaE": 6.69,
+          "lRmse": 1.93,
+          "edgeCorr": 0.9958
+        },
+        "autumn": {
+          "psnr": 20.66,
+          "rgbRmse": 23.64,
+          "meanDeltaE": 14.62,
+          "lRmse": 0.32,
+          "edgeCorr": 0.9983
+        },
+        "winter": {
+          "psnr": 14.11,
+          "rgbRmse": 50.24,
+          "meanDeltaE": 21.75,
+          "lRmse": 9.06,
+          "edgeCorr": 0.9385
+        }
+      }
+    },
+    "03_courtyard": {
+      "label": "03 园林古建（带倒影）",
+      "file": "03_园林古建.jpg",
+      "synthMs": 1079,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 8.68,
+        "brightBgRatioPct": 7.65,
+        "brightBgDriftDeltaE": {
+          "spring": 1.25,
+          "summer": 1.05,
+          "autumn": 2.02,
+          "winter": 1.8
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 28.2,
+          "rgbRmse": 9.92,
+          "meanDeltaE": 3.77,
+          "lRmse": 3.0,
+          "edgeCorr": 0.9858
+        },
+        "summer": {
+          "psnr": 30.74,
+          "rgbRmse": 7.41,
+          "meanDeltaE": 2.85,
+          "lRmse": 1.97,
+          "edgeCorr": 0.9956
+        },
+        "autumn": {
+          "psnr": 21.96,
+          "rgbRmse": 20.35,
+          "meanDeltaE": 12.67,
+          "lRmse": 0.51,
+          "edgeCorr": 0.999
+        },
+        "winter": {
+          "psnr": 18.81,
+          "rgbRmse": 29.25,
+          "meanDeltaE": 12.78,
+          "lRmse": 8.26,
+          "edgeCorr": 0.9521
+        }
+      }
+    },
+    "06_autumn_creek": {
+      "label": "06 秋林溪谷（秋景输入）",
+      "file": "06_秋林溪谷.jpg",
+      "synthMs": 990,
+      "stats": {
+        "detectedInputRegime": "autumn",
+        "snowLiftRatioPct": 14.56,
+        "brightBgRatioPct": 2.59,
+        "brightBgDriftDeltaE": {
+          "spring": 3.15,
+          "summer": 4.57,
+          "autumn": 1.05,
+          "winter": 5.33
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 21.76,
+          "rgbRmse": 20.82,
+          "meanDeltaE": 13.52,
+          "lRmse": 3.81,
+          "edgeCorr": 0.9874
+        },
+        "summer": {
+          "psnr": 18.6,
+          "rgbRmse": 29.97,
+          "meanDeltaE": 19.13,
+          "lRmse": 2.4,
+          "edgeCorr": 0.9907
+        },
+        "autumn": {
+          "psnr": 35.86,
+          "rgbRmse": 4.11,
+          "meanDeltaE": 2.21,
+          "lRmse": 0.08,
+          "edgeCorr": 0.9997
+        },
+        "winter": {
+          "psnr": 15.35,
+          "rgbRmse": 43.53,
+          "meanDeltaE": 22.84,
+          "lRmse": 9.87,
+          "edgeCorr": 0.9175
+        }
+      }
+    },
+    "07_winter_pavilion": {
+      "label": "07 冬雪山亭（冬景输入）",
+      "file": "07_冬雪山亭.jpg",
+      "synthMs": 910,
+      "stats": {
+        "detectedInputRegime": "winter",
+        "snowLiftRatioPct": 0.0,
+        "brightBgRatioPct": 28.48,
+        "brightBgDriftDeltaE": {
+          "spring": 4.69,
+          "summer": 5.33,
+          "autumn": 6.7,
+          "winter": 0.35
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 22.74,
+          "rgbRmse": 18.6,
+          "meanDeltaE": 9.26,
+          "lRmse": 4.38,
+          "edgeCorr": 0.965
+        },
+        "summer": {
+          "psnr": 18.98,
+          "rgbRmse": 28.69,
+          "meanDeltaE": 9.62,
+          "lRmse": 8.22,
+          "edgeCorr": 0.963
+        },
+        "autumn": {
+          "psnr": 19.12,
+          "rgbRmse": 28.22,
+          "meanDeltaE": 13.2,
+          "lRmse": 6.0,
+          "edgeCorr": 0.9661
+        },
+        "winter": {
+          "psnr": 50.18,
+          "rgbRmse": 0.79,
+          "meanDeltaE": 0.48,
+          "lRmse": 0.04,
+          "edgeCorr": 1.0
+        }
+      }
+    },
+    "04_naiwa": {
+      "label": "04 奶蛙（非风景对照）",
+      "file": "04_奶蛙.png",
+      "synthMs": 892,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 1.38,
+        "brightBgRatioPct": 61.99,
+        "brightBgDriftDeltaE": {
+          "spring": 3.59,
+          "summer": 3.6,
+          "autumn": 3.6,
+          "winter": 3.55
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 29.3,
+          "rgbRmse": 8.74,
+          "meanDeltaE": 2.23,
+          "lRmse": 3.03,
+          "edgeCorr": 0.9975
+        },
+        "summer": {
+          "psnr": 29.28,
+          "rgbRmse": 8.76,
+          "meanDeltaE": 2.25,
+          "lRmse": 3.03,
+          "edgeCorr": 0.996
+        },
+        "autumn": {
+          "psnr": 29.3,
+          "rgbRmse": 8.74,
+          "meanDeltaE": 2.24,
+          "lRmse": 3.03,
+          "edgeCorr": 0.9975
+        },
+        "winter": {
+          "psnr": 23.19,
+          "rgbRmse": 17.67,
+          "meanDeltaE": 6.53,
+          "lRmse": 2.79,
+          "edgeCorr": 0.9233
+        }
+      }
+    },
+    "05_mono_ink": {
+      "label": "05 纯黑白水墨（无色对照）",
+      "file": "05_纯黑白水墨.jpg",
+      "synthMs": 840,
+      "stats": {
+        "detectedInputRegime": "green",
+        "snowLiftRatioPct": 3.52,
+        "brightBgRatioPct": 38.45,
+        "brightBgDriftDeltaE": {
+          "spring": 0.03,
+          "summer": 0.03,
+          "autumn": 0.05,
+          "winter": 0.19
+        }
+      },
+      "seasons": {
+        "spring": {
+          "psnr": 52.06,
+          "rgbRmse": 0.64,
+          "meanDeltaE": 0.17,
+          "lRmse": 0.24,
+          "edgeCorr": 0.9998
+        },
+        "summer": {
+          "psnr": 40.93,
+          "rgbRmse": 2.29,
+          "meanDeltaE": 0.26,
+          "lRmse": 0.75,
+          "edgeCorr": 0.9983
+        },
+        "autumn": {
+          "psnr": 48.22,
+          "rgbRmse": 0.99,
+          "meanDeltaE": 0.27,
+          "lRmse": 0.14,
+          "edgeCorr": 0.9999
+        },
+        "winter": {
+          "psnr": 25.74,
+          "rgbRmse": 13.18,
+          "meanDeltaE": 1.91,
+          "lRmse": 4.95,
+          "edgeCorr": 0.9648
+        }
+      }
+    }
+  }
+}

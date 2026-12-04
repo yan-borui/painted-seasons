@@ -1,0 +1,730 @@
+{
+  "gpt_imagegen_builtin3": {
+    "bridge": {
+      "spring": {
+        "whole": {
+          "0px": 0.3498,
+          "2px": 0.7103
+        },
+        "landmarks": {
+          "0px": 0.5251,
+          "2px": 0.8121
+        },
+        "bridge_crop": {
+          "0px": 0.5122,
+          "2px": 0.8296
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.4883,
+          "2px": 0.81
+        },
+        "landmarks": {
+          "0px": 0.6411,
+          "2px": 0.8932
+        },
+        "bridge_crop": {
+          "0px": 0.6043,
+          "2px": 0.8859
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.2941,
+          "2px": 0.712
+        },
+        "landmarks": {
+          "0px": 0.3629,
+          "2px": 0.8188
+        },
+        "bridge_crop": {
+          "0px": 0.3398,
+          "2px": 0.7676
+        }
+      }
+    },
+    "temple": {
+      "spring": {
+        "whole": {
+          "0px": 0.4271,
+          "2px": 0.756
+        },
+        "landmarks": {
+          "0px": 0.5074,
+          "2px": 0.7356
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.5052,
+          "2px": 0.8115
+        },
+        "landmarks": {
+          "0px": 0.6275,
+          "2px": 0.8485
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.3499,
+          "2px": 0.7043
+        },
+        "landmarks": {
+          "0px": 0.2358,
+          "2px": 0.6564
+        }
+      }
+    },
+    "pavilion": {
+      "spring": {
+        "whole": {
+          "0px": 0.4558,
+          "2px": 0.7179
+        },
+        "landmarks": {
+          "0px": 0.7011,
+          "2px": 0.9134
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.5974,
+          "2px": 0.8339
+        },
+        "landmarks": {
+          "0px": 0.7327,
+          "2px": 0.9582
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.2164,
+          "2px": 0.6139
+        },
+        "landmarks": {
+          "0px": 0.2496,
+          "2px": 0.7135
+        }
+      }
+    }
+  },
+  "chordedit_builtin3": {
+    "bridge": {
+      "spring": {
+        "whole": {
+          "0px": 0.0653,
+          "2px": 0.2596
+        },
+        "landmarks": {
+          "0px": 0.0948,
+          "2px": 0.4748
+        },
+        "bridge_crop": {
+          "0px": 0.1117,
+          "2px": 0.4925
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.0572,
+          "2px": 0.2218
+        },
+        "landmarks": {
+          "0px": 0.113,
+          "2px": 0.4698
+        },
+        "bridge_crop": {
+          "0px": 0.1309,
+          "2px": 0.4746
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.0743,
+          "2px": 0.2747
+        },
+        "landmarks": {
+          "0px": 0.1289,
+          "2px": 0.4269
+        },
+        "bridge_crop": {
+          "0px": 0.096,
+          "2px": 0.396
+        }
+      }
+    },
+    "temple": {
+      "spring": {
+        "whole": {
+          "0px": 0.0673,
+          "2px": 0.2552
+        },
+        "landmarks": {
+          "0px": 0.0468,
+          "2px": 0.3147
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.0578,
+          "2px": 0.2219
+        },
+        "landmarks": {
+          "0px": 0.0456,
+          "2px": 0.3107
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.0743,
+          "2px": 0.2826
+        },
+        "landmarks": {
+          "0px": 0.0496,
+          "2px": 0.4192
+        }
+      }
+    },
+    "pavilion": {
+      "spring": {
+        "whole": {
+          "0px": 0.0457,
+          "2px": 0.18
+        },
+        "landmarks": {
+          "0px": 0.1272,
+          "2px": 0.5407
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.0479,
+          "2px": 0.1875
+        },
+        "landmarks": {
+          "0px": 0.1284,
+          "2px": 0.4943
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.0527,
+          "2px": 0.2162
+        },
+        "landmarks": {
+          "0px": 0.1508,
+          "2px": 0.5058
+        }
+      }
+    }
+  },
+  "trad_v2": {
+    "bridge": {
+      "spring": {
+        "whole": {
+          "0px": 0.8287,
+          "2px": 0.9057
+        },
+        "rigidCrop": {
+          "0px": 0.9246,
+          "2px": 0.9625
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.8473,
+          "2px": 0.9103
+        },
+        "rigidCrop": {
+          "0px": 0.86,
+          "2px": 0.9224
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.542,
+          "2px": 0.6876
+        },
+        "rigidCrop": {
+          "0px": 0.2995,
+          "2px": 0.3976
+        }
+      }
+    },
+    "03_courtyard": {
+      "spring": {
+        "whole": {
+          "0px": 0.8901,
+          "2px": 0.9623
+        },
+        "rigidCrop": {
+          "0px": 0.9357,
+          "2px": 0.984
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9133,
+          "2px": 0.9697
+        },
+        "rigidCrop": {
+          "0px": 0.9209,
+          "2px": 0.9712
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.6683,
+          "2px": 0.8648
+        },
+        "rigidCrop": {
+          "0px": 0.6596,
+          "2px": 0.8595
+        }
+      }
+    },
+    "07_winter_pavilion": {
+      "spring": {
+        "whole": {
+          "0px": 0.9755,
+          "2px": 0.9912
+        },
+        "rigidCrop": {
+          "0px": 0.99,
+          "2px": 0.9973
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9231,
+          "2px": 0.9699
+        },
+        "rigidCrop": {
+          "0px": 0.943,
+          "2px": 0.9878
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.6709,
+          "2px": 0.8415
+        },
+        "rigidCrop": {
+          "0px": 0.7055,
+          "2px": 0.8568
+        }
+      }
+    },
+    "06_autumn_creek": {
+      "spring": {
+        "whole": {
+          "0px": 0.9784,
+          "2px": 0.9944
+        },
+        "rigidCrop": {
+          "0px": 0.9842,
+          "2px": 0.9978
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.928,
+          "2px": 0.9778
+        },
+        "rigidCrop": {
+          "0px": 0.9315,
+          "2px": 0.9805
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.7007,
+          "2px": 0.9014
+        },
+        "rigidCrop": {
+          "0px": 0.701,
+          "2px": 0.9044
+        }
+      }
+    },
+    "04_naiwa": {
+      "spring": {
+        "whole": {
+          "0px": 0.9685,
+          "2px": 0.9872
+        },
+        "rigidCrop": {
+          "0px": 0.9685,
+          "2px": 0.9872
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9355,
+          "2px": 0.9716
+        },
+        "rigidCrop": {
+          "0px": 0.9355,
+          "2px": 0.9716
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.6269,
+          "2px": 0.6979
+        },
+        "rigidCrop": {
+          "0px": 0.6269,
+          "2px": 0.6979
+        }
+      }
+    },
+    "05_monochrome_ink": {
+      "spring": {
+        "whole": {
+          "0px": 0.9863,
+          "2px": 0.9951
+        },
+        "rigidCrop": {
+          "0px": 0.9824,
+          "2px": 0.993
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 1.0,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 1.0,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9387,
+          "2px": 0.9793
+        },
+        "rigidCrop": {
+          "0px": 0.9359,
+          "2px": 0.9769
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.7728,
+          "2px": 0.9141
+        },
+        "rigidCrop": {
+          "0px": 0.7762,
+          "2px": 0.9198
+        }
+      }
+    }
+  },
+  "trad_v5": {
+    "bridge": {
+      "spring": {
+        "whole": {
+          "0px": 0.8319,
+          "2px": 0.9161
+        },
+        "rigidCrop": {
+          "0px": 0.8844,
+          "2px": 0.9417
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.8552,
+          "2px": 0.9156
+        },
+        "rigidCrop": {
+          "0px": 0.8938,
+          "2px": 0.9521
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9037,
+          "2px": 0.9545
+        },
+        "rigidCrop": {
+          "0px": 0.9124,
+          "2px": 0.9686
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.7932,
+          "2px": 0.8898
+        },
+        "rigidCrop": {
+          "0px": 0.771,
+          "2px": 0.876
+        }
+      }
+    },
+    "03_courtyard": {
+      "spring": {
+        "whole": {
+          "0px": 0.9058,
+          "2px": 0.9715
+        },
+        "rigidCrop": {
+          "0px": 0.9528,
+          "2px": 0.9887
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.9337,
+          "2px": 0.9792
+        },
+        "rigidCrop": {
+          "0px": 0.9516,
+          "2px": 0.9861
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9454,
+          "2px": 0.9858
+        },
+        "rigidCrop": {
+          "0px": 0.9672,
+          "2px": 0.9932
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.8716,
+          "2px": 0.9565
+        },
+        "rigidCrop": {
+          "0px": 0.8433,
+          "2px": 0.9445
+        }
+      }
+    },
+    "07_winter_pavilion": {
+      "spring": {
+        "whole": {
+          "0px": 0.787,
+          "2px": 0.8949
+        },
+        "rigidCrop": {
+          "0px": 0.8484,
+          "2px": 0.9197
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.7589,
+          "2px": 0.86
+        },
+        "rigidCrop": {
+          "0px": 0.851,
+          "2px": 0.9296
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.7906,
+          "2px": 0.8927
+        },
+        "rigidCrop": {
+          "0px": 0.8606,
+          "2px": 0.9324
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.9736,
+          "2px": 0.9927
+        },
+        "rigidCrop": {
+          "0px": 0.968,
+          "2px": 0.9936
+        }
+      }
+    },
+    "06_autumn_creek": {
+      "spring": {
+        "whole": {
+          "0px": 0.8979,
+          "2px": 0.971
+        },
+        "rigidCrop": {
+          "0px": 0.9214,
+          "2px": 0.9831
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.9015,
+          "2px": 0.9629
+        },
+        "rigidCrop": {
+          "0px": 0.929,
+          "2px": 0.9783
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9599,
+          "2px": 0.9909
+        },
+        "rigidCrop": {
+          "0px": 0.9671,
+          "2px": 0.9934
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.8555,
+          "2px": 0.9634
+        },
+        "rigidCrop": {
+          "0px": 0.8477,
+          "2px": 0.9654
+        }
+      }
+    },
+    "04_naiwa": {
+      "spring": {
+        "whole": {
+          "0px": 0.9997,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 0.9997,
+          "2px": 1.0
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.9957,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 0.9957,
+          "2px": 1.0
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.9985,
+          "2px": 1.0
+        },
+        "rigidCrop": {
+          "0px": 0.9985,
+          "2px": 1.0
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.7669,
+          "2px": 0.8292
+        },
+        "rigidCrop": {
+          "0px": 0.7669,
+          "2px": 0.8292
+        }
+      }
+    },
+    "05_monochrome_ink": {
+      "spring": {
+        "whole": {
+          "0px": 0.9869,
+          "2px": 0.9985
+        },
+        "rigidCrop": {
+          "0px": 0.9888,
+          "2px": 0.9987
+        }
+      },
+      "summer": {
+        "whole": {
+          "0px": 0.9753,
+          "2px": 0.9957
+        },
+        "rigidCrop": {
+          "0px": 0.9779,
+          "2px": 0.9965
+        }
+      },
+      "autumn": {
+        "whole": {
+          "0px": 0.987,
+          "2px": 0.9986
+        },
+        "rigidCrop": {
+          "0px": 0.9871,
+          "2px": 0.9982
+        }
+      },
+      "winter": {
+        "whole": {
+          "0px": 0.9286,
+          "2px": 0.9814
+        },
+        "rigidCrop": {
+          "0px": 0.9363,
+          "2px": 0.9819
+        }
+      }
+    }
+  }
+}

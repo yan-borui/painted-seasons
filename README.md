@@ -38,7 +38,46 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web
 | 调整画笔形状、羽化或多尺度融合 | [笔迹蒙版与金字塔](web/blend.js) |
 | 调整拖笔时的局部重绘 | [原尺寸预览](web/preview.js) |
 | 改笔刷操作、画稿恢复和画室界面 | [交互](web/studio.js)、[画稿](web/drafts.js)、[季节](web/seasons.js)、[样式](web/studio.css) |
+| 改自选图片四季合成（前端极速 / 本地 AI） | [前端传统算法 v2](web/synthesize.js)、[本地 AI 画室后端](tools/studio_ai_server.py) |
 | 改画笺尺寸、题签、落款或四联排版 | [装裱与导出](web/sheet.js) |
+
+## 上传任意图片换季
+
+除内置三景外，画室支持上传或拖入任意图片实时换季，提供两种合成引擎：
+
+- **前端极速**：浏览器本地传统算法（[web/synthesize.js](web/synthesize.js)），无需安装依赖，1 秒内出图。
+- **AI 精细**：本地运行 `FLUX.2-klein-4B` + 刚性区流轨迹锚定（[tools/studio_ai_server.py](tools/studio_ai_server.py)），支持厚雪融化、黑白水墨上色等复杂场景，生成时画布会显示实时进度与等待提示，可随时切换回前端极速。
+
+### 方案对比
+
+| 方案 | 原理 | 耗时（768×768） | 桥拱 `2px F1`（春/秋/冬） | 适用范围 |
+| --- | --- | --- | :---: | --- |
+| **GPT ImageGen**（预制基线） | 云端生成 + 人工筛选配准 | 离线预制 | `0.83 / 0.89 / 0.77` | 画风与对齐标杆，仅限内置三景 |
+| **传统语义+深度（v5）** | `SegFormer-B0` + `Depth-Anything-V2` 逐像素重着色 | ~1 s（4 季，MPS） | `0.94 / 0.97 / 0.88` | 零几何偏移、保树干与倒影，但不支持融雪与黑白画上色（[传统评测](experiments/traditional_synth/report.md)） |
+| **FLUX.2-klein-4B + 轨迹锚定** | 4B 轻量流模型 + 零训练刚性/透明区潜空间锚定 | 22–31 s/张（16G Mac）；~1–2 s/张（4090） | `0.74 / 0.89 / 0.74` | 全场景通用，几何一致性达到画室可用水平（[生成评测](experiments/generative_synth/report.md)） |
+
+### 启用本地 AI 后端（可选）
+
+仅用内置三景或「前端极速」无需配置。启用「AI 精细」需 Python 3.10–3.12（建议 16 GB 统一内存 Mac 或 ≥12 GB 显存 GPU）：
+
+```sh
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch diffusers transformers accelerate pillow numpy scipy opencv-python-headless modelscope
+```
+
+需要下载的模型（不随仓库分发）：
+- **`black-forest-labs/FLUX.2-klein-4B`**（约 16 GB，主生成模型；国内可用 ModelScope 拉取）：
+  ```sh
+  .venv/bin/python -c "from modelscope import snapshot_download; snapshot_download('black-forest-labs/FLUX.2-klein-4B', ignore_patterns=['flux-2-klein-4b.safetensors'])"
+  ```
+- **`nvidia/segformer-b0-finetuned-ade-512-512`**（约 15 MB，自动刚性掩码，首次运行自动下载）
+- **`depth-anything/Depth-Anything-V2-Small-hf`**（约 98 MB，仅复现传统 `v5` 实验需要）
+
+启动本地 AI 画室（自动打开浏览器，右侧显示「本地 AI 就绪」即可使用）：
+
+```sh
+.venv/bin/python tools/studio_ai_server.py
+```
 
 ### 一笔颜色怎样落到纸上
 
