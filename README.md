@@ -66,12 +66,12 @@ pip install torch diffusers transformers accelerate pillow numpy scipy opencv-py
 ```
 
 需要下载的模型（不随仓库分发）：
-- **`black-forest-labs/FLUX.2-klein-4B`**（约 16 GB，主生成模型；国内可用 ModelScope 拉取）：
+- **`black-forest-labs/FLUX.2-klein-4B`**（图像生成模型，约 16 GB；国内可用 ModelScope 拉取）：
   ```sh
   .venv/bin/python -c "from modelscope import snapshot_download; snapshot_download('black-forest-labs/FLUX.2-klein-4B', ignore_patterns=['flux-2-klein-4b.safetensors'])"
   ```
-- **`nvidia/segformer-b0-finetuned-ade-512-512`**（约 15 MB，自动刚性掩码，首次运行自动下载）
-- **`depth-anything/Depth-Anything-V2-Small-hf`**（约 98 MB，仅复现传统 `v5` 实验需要）
+- **`nvidia/segformer-b0-finetuned-ade-512-512`**（语义分割模型，约 15 MB，自动刚性掩码，首次运行自动下载）
+- **`depth-anything/Depth-Anything-V2-Small-hf`**（深度预测模型，约 98 MB，仅复现传统 `v5` 实验需要）
 
 启动本地 AI 画室（自动打开浏览器，右侧显示「本地 AI 就绪」即可使用）：
 
