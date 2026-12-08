@@ -1,0 +1,177 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "diffusers": "0.37.1",
+  "transformers": "4.57.6",
+  "seed": 42,
+  "size": 768,
+  "steps": 4,
+  "guidance": 1.0,
+  "dtype": "torch.bfloat16",
+  "source": "f29f257",
+  "timing": "CUDA synchronized, per-image preparation through PIL output, excluding disk writes. A runs first, no warmup.",
+  "phases": {
+    "cpu_masks": {
+      "seconds": 1.9234373600338586,
+      "peak_allocated_bytes": 0,
+      "peak_reserved_bytes": 0
+    },
+    "prompts": {
+      "seconds": 3.4872433230048046,
+      "peak_allocated_bytes": 8378541568,
+      "peak_reserved_bytes": 8413773824
+    },
+    "load": {
+      "seconds": 5.657419359020423,
+      "peak_allocated_bytes": 7935724544,
+      "peak_reserved_bytes": 7950303232
+    }
+  },
+  "images": [
+    {
+      "group": "A",
+      "scene": "bridge",
+      "season": "spring",
+      "seconds": 3.5291940469760448,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "bridge",
+      "season": "autumn",
+      "seconds": 1.5818648480344564,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "bridge",
+      "season": "winter",
+      "seconds": 1.57985216594534,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "temple",
+      "season": "spring",
+      "seconds": 1.5814578750287183,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "temple",
+      "season": "autumn",
+      "seconds": 1.5871865500230342,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "temple",
+      "season": "winter",
+      "seconds": 1.582633413025178,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "pavilion",
+      "season": "spring",
+      "seconds": 1.5818442209856585,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "pavilion",
+      "season": "autumn",
+      "seconds": 1.5807408330147155,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "A",
+      "scene": "pavilion",
+      "season": "winter",
+      "seconds": 1.5830588180106133,
+      "peak_allocated_bytes": 9392444416,
+      "peak_reserved_bytes": 9955180544
+    },
+    {
+      "group": "B",
+      "scene": "bridge",
+      "season": "spring",
+      "seconds": 1.652105594985187,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "bridge",
+      "season": "autumn",
+      "seconds": 1.6482912719948217,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "bridge",
+      "season": "winter",
+      "seconds": 1.659392774978187,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "temple",
+      "season": "spring",
+      "seconds": 1.6561780049814843,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "temple",
+      "season": "autumn",
+      "seconds": 1.6551961000077426,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "temple",
+      "season": "winter",
+      "seconds": 1.6596447880147025,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "pavilion",
+      "season": "spring",
+      "seconds": 1.657700092997402,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "pavilion",
+      "season": "autumn",
+      "seconds": 1.6612270929617807,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    },
+    {
+      "group": "B",
+      "scene": "pavilion",
+      "season": "winter",
+      "seconds": 1.6580000140238553,
+      "peak_allocated_bytes": 9394232320,
+      "peak_reserved_bytes": 9957277696
+    }
+  ]
+}

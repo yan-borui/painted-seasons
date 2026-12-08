@@ -1,0 +1,109 @@
+{
+  "health": {
+    "ok": true,
+    "model": "FLUX.2-klein-4B + Latent \u8f68\u8ff9\u951a\u5b9a",
+    "modelSource": "./model",
+    "modelCached": true,
+    "device": "cuda",
+    "ready": false,
+    "loading": false,
+    "busy": false
+  },
+  "progress": [
+    [
+      "preprocess",
+      0.03
+    ],
+    [
+      "loading_prompts",
+      0.04
+    ],
+    [
+      "loading_model",
+      0.1
+    ],
+    [
+      "season_spring",
+      0.12
+    ],
+    [
+      "season_spring",
+      0.17
+    ],
+    [
+      "season_spring",
+      0.22
+    ],
+    [
+      "season_spring",
+      0.32
+    ],
+    [
+      "season_summer",
+      0.33
+    ],
+    [
+      "season_summer",
+      0.38
+    ],
+    [
+      "season_summer",
+      0.48
+    ],
+    [
+      "season_summer",
+      0.53
+    ],
+    [
+      "season_autumn",
+      0.54
+    ],
+    [
+      "season_autumn",
+      0.64
+    ],
+    [
+      "season_autumn",
+      0.69
+    ],
+    [
+      "season_winter",
+      0.75
+    ],
+    [
+      "season_winter",
+      0.8
+    ],
+    [
+      "season_winter",
+      0.85
+    ],
+    [
+      "season_winter",
+      0.95
+    ],
+    [
+      "done",
+      1.0
+    ]
+  ],
+  "sizes": {
+    "spring": [
+      768,
+      768
+    ],
+    "summer": [
+      768,
+      768
+    ],
+    "autumn": [
+      768,
+      768
+    ],
+    "winter": [
+      768,
+      768
+    ]
+  },
+  "elapsedSec": 19.5
+}

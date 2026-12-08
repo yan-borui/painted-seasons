@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "project": "painted-seasons",
+  "source": "origin/feat/anyinput@f29f257",
+  "studio": "631a765 (same studio renderer and metrics as the experiment)",
+  "models": [
+    "ModelScope black-forest-labs/FLUX.2-klein-4B (Diffusers components only)",
+    "Hugging Face nvidia/segformer-b0-finetuned-ade-512-512 (model.safetensors, config.json, preprocessor_config.json)"
+  ],
+  "runtime": "Python 3.10, PyTorch 2.8.0+cu128, diffusers 0.37.1, transformers 4.57.6, accelerate 1.12.0, peft 0.18.1, tokenizers 0.22.2, huggingface-hub 0.36.2",
+  "gpu": "2026-12-08 20:29:04 +08 queued and acquired; released 20:30:28 +08. run1.exit=0",
+  "groups": {
+    "A": "FLUX.2-klein-4B unanchored",
+    "B": "FLUX.2-klein-4B with trajectory anchoring"
+  },
+  "api": "api.py instantiates tools/studio_ai_server.py make_handler with the production SynthesisEngine on loopback, calls health, synthesize, and jobs, then decodes four PNGs.",
+  "reproduction": [
+    "Extract tools/studio_ai_server.py, experiments/generative_synth and web/art from f29f257 into a fresh working directory. Run the GPU scripts from there with the listed model snapshots under ./model and ./seg. Link nvidia/segformer-b0-finetuned-ade-512-512 to ../seg for the API.",
+    "Create an empty results folder. Run python /absolute/path/to/flux_4090/bench.py results and then python /absolute/path/to/flux_4090/api.py results on a single RTX 4090 under the shared GPU lock.",
+    "In a fresh checkout, place the generated A and B folders and timings_4090.json under experiments/flux_4090/results. From experiments/flux_4090 run python evaluate.py then python summary.py with Node 26.13.0 and the versions in comparison.json."
+  ]
+}

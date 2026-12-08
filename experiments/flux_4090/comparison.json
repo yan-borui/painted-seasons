@@ -1,0 +1,1484 @@
+{
+  "size": 768,
+  "levels": 5,
+  "softness": 0.25,
+  "source": "metrics_blend.json / blend_crops.json via material_strokes.json",
+  "aggregation": "mean across 3 scenes for color, 9 panels for F1, total outside pixels",
+  "versions": {
+    "opencv": "4.13.0",
+    "numpy": "2.2.6",
+    "pillow": "12.1.1"
+  },
+  "summary": {
+    "ImageGen": {
+      "mean_pair_color_distance": 31.68158913931185,
+      "edge_f1_2px": 0.7086580453768446,
+      "changed_outside": 0
+    },
+    "ChordEdit": {
+      "mean_pair_color_distance": 8.564167245826898,
+      "edge_f1_2px": 0.44613104802401393,
+      "changed_outside": 0
+    },
+    "A": {
+      "mean_pair_color_distance": 61.527484757605,
+      "edge_f1_2px": 0.7327572348033141,
+      "changed_outside": 0
+    },
+    "B": {
+      "mean_pair_color_distance": 53.84742517129312,
+      "edge_f1_2px": 0.7426519870848671,
+      "changed_outside": 0
+    }
+  },
+  "measurements": {
+    "ImageGen": {
+      "bridge": {
+        "core_pixels": 49868,
+        "crop_band_pixels": 1497,
+        "outside_pixels": 522957,
+        "core_mean_rgb": {
+          "summer": [
+            123.2859148151119,
+            130.25745969359107,
+            90.0882128820085
+          ],
+          "spring": [
+            179.36612657415577,
+            166.60285152803402,
+            122.01060800513355
+          ],
+          "autumn": [
+            168.75489291730167,
+            102.83721023502045,
+            67.45816956765862
+          ],
+          "winter": [
+            157.37964225555467,
+            157.51076842865163,
+            153.0272318921954
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 62.9126299246608,
+            "mean_color_distance": 48.83517799259097
+          },
+          "spring-winter": {
+            "rgb_rmse": 48.674254075564136,
+            "mean_color_distance": 22.5691708984448
+          },
+          "autumn-winter": {
+            "rgb_rmse": 74.09492979568329,
+            "mean_color_distance": 58.99338584471543
+          }
+        },
+        "mean_pair_rgb_rmse": 61.89393793196941,
+        "mean_pair_color_distance": 43.46591157858373,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 56.15034538746276,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 208,
+              "scores": {
+                "0": {
+                  "precision": 0.46634615384615385,
+                  "recall": 0.354014598540146,
+                  "f1": 0.40248962655601656,
+                  "matched_candidate": 97,
+                  "matched_reference": 97
+                },
+                "2": {
+                  "precision": 0.8173076923076923,
+                  "recall": 0.6897810218978102,
+                  "f1": 0.748148838075723,
+                  "matched_candidate": 170,
+                  "matched_reference": 189
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 44.73014077446411,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 190,
+              "scores": {
+                "0": {
+                  "precision": 0.6052631578947368,
+                  "recall": 0.4197080291970803,
+                  "f1": 0.4956896551724138,
+                  "matched_candidate": 115,
+                  "matched_reference": 115
+                },
+                "2": {
+                  "precision": 0.868421052631579,
+                  "recall": 0.6459854014598541,
+                  "f1": 0.7408675799086758,
+                  "matched_candidate": 165,
+                  "matched_reference": 177
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 60.08519798211835,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 298,
+              "scores": {
+                "0": {
+                  "precision": 0.35906040268456374,
+                  "recall": 0.3905109489051095,
+                  "f1": 0.3741258741258741,
+                  "matched_candidate": 107,
+                  "matched_reference": 107
+                },
+                "2": {
+                  "precision": 0.7550335570469798,
+                  "recall": 0.7700729927007299,
+                  "f1": 0.7624791211615058,
+                  "matched_candidate": 225,
+                  "matched_reference": 211
+                }
+              }
+            }
+          }
+        }
+      },
+      "temple": {
+        "core_pixels": 38185,
+        "crop_band_pixels": 1405,
+        "outside_pixels": 537860,
+        "core_mean_rgb": {
+          "summer": [
+            141.2760246169962,
+            131.87806730391515,
+            109.44179651695693
+          ],
+          "spring": [
+            166.02223386146392,
+            151.9317533062721,
+            116.27759591462616
+          ],
+          "autumn": [
+            154.00756841691765,
+            118.19515516564095,
+            91.59088647374624
+          ],
+          "winter": [
+            169.92379206494698,
+            161.2102658111824,
+            154.8376063899437
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 35.688651408794705,
+            "mean_color_distance": 25.112705037259797
+          },
+          "spring-winter": {
+            "rgb_rmse": 46.04046712004003,
+            "mean_color_distance": 23.008602438910685
+          },
+          "autumn-winter": {
+            "rgb_rmse": 60.464326816203375,
+            "mean_color_distance": 45.106442626378
+          }
+        },
+        "mean_pair_rgb_rmse": 47.3978151150127,
+        "mean_pair_color_distance": 31.075916700849493,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 29.2669076496783,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 168,
+              "scores": {
+                "0": {
+                  "precision": 0.6369047619047619,
+                  "recall": 0.7925925925925926,
+                  "f1": 0.7062706270627062,
+                  "matched_candidate": 107,
+                  "matched_reference": 107
+                },
+                "2": {
+                  "precision": 0.7916666666666666,
+                  "recall": 0.9925925925925926,
+                  "f1": 0.8808164677391455,
+                  "matched_candidate": 133,
+                  "matched_reference": 134
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 27.53759596723475,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 145,
+              "scores": {
+                "0": {
+                  "precision": 0.7379310344827587,
+                  "recall": 0.7925925925925926,
+                  "f1": 0.7642857142857143,
+                  "matched_candidate": 107,
+                  "matched_reference": 107
+                },
+                "2": {
+                  "precision": 0.9103448275862069,
+                  "recall": 0.9703703703703703,
+                  "f1": 0.9393997012087464,
+                  "matched_candidate": 132,
+                  "matched_reference": 131
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 52.67537377561353,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 131,
+              "scores": {
+                "0": {
+                  "precision": 0.4580152671755725,
+                  "recall": 0.4444444444444444,
+                  "f1": 0.45112781954887216,
+                  "matched_candidate": 60,
+                  "matched_reference": 60
+                },
+                "2": {
+                  "precision": 0.6717557251908397,
+                  "recall": 0.6814814814814815,
+                  "f1": 0.6765836536854422,
+                  "matched_candidate": 88,
+                  "matched_reference": 92
+                }
+              }
+            }
+          }
+        }
+      },
+      "pavilion": {
+        "core_pixels": 41862,
+        "crop_band_pixels": 915,
+        "outside_pixels": 533195,
+        "core_mean_rgb": {
+          "summer": [
+            160.75593617122928,
+            144.72029525584063,
+            107.7543356743586
+          ],
+          "spring": [
+            171.8674215278773,
+            152.03525870718073,
+            109.56124886531939
+          ],
+          "autumn": [
+            163.47701973149873,
+            140.03893746118197,
+            105.06753141273708
+          ],
+          "winter": [
+            176.44835411590464,
+            164.31319573837848,
+            147.7844345707324
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 17.94184646578015,
+            "mean_color_distance": 8.84126805169026
+          },
+          "spring-winter": {
+            "rgb_rmse": 37.65788722151965,
+            "mean_color_distance": 23.329127763296235
+          },
+          "autumn-winter": {
+            "rgb_rmse": 43.38667349185465,
+            "mean_color_distance": 29.338421600520505
+          }
+        },
+        "mean_pair_rgb_rmse": 32.995469059718154,
+        "mean_pair_color_distance": 20.50293913850233,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 17.490521513348646,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 7,
+              "scores": {
+                "0": {
+                  "precision": 1.0,
+                  "recall": 0.11666666666666667,
+                  "f1": 0.208955223880597,
+                  "matched_candidate": 7,
+                  "matched_reference": 7
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.18333333333333332,
+                  "f1": 0.30985915492957744,
+                  "matched_candidate": 7,
+                  "matched_reference": 11
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 13.580454999099908,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 33,
+              "scores": {
+                "0": {
+                  "precision": 0.8181818181818182,
+                  "recall": 0.45,
+                  "f1": 0.5806451612903226,
+                  "matched_candidate": 27,
+                  "matched_reference": 27
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.5666666666666667,
+                  "f1": 0.7234042553191489,
+                  "matched_candidate": 33,
+                  "matched_reference": 34
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 41.80514926027759,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 76,
+              "scores": {
+                "0": {
+                  "precision": 0.34210526315789475,
+                  "recall": 0.43333333333333335,
+                  "f1": 0.3823529411764707,
+                  "matched_candidate": 26,
+                  "matched_reference": 26
+                },
+                "2": {
+                  "precision": 0.5394736842105263,
+                  "recall": 0.6666666666666666,
+                  "f1": 0.5963636363636363,
+                  "matched_candidate": 41,
+                  "matched_reference": 40
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ChordEdit": {
+      "bridge": {
+        "core_pixels": 49868,
+        "crop_band_pixels": 1497,
+        "outside_pixels": 522957,
+        "core_mean_rgb": {
+          "summer": [
+            123.2859148151119,
+            130.25745969359107,
+            90.0882128820085
+          ],
+          "spring": [
+            141.89552418384534,
+            136.54327424400418,
+            92.72224673137082
+          ],
+          "autumn": [
+            142.26060800513355,
+            125.9406633512473,
+            82.99065533007139
+          ],
+          "winter": [
+            141.30107483757118,
+            134.92756878158337,
+            104.23369695997434
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 13.925934303042942,
+            "mean_color_distance": 8.311688860506797
+          },
+          "spring-winter": {
+            "rgb_rmse": 12.584555064672358,
+            "mean_color_distance": 6.720053584414296
+          },
+          "autumn-winter": {
+            "rgb_rmse": 17.821964252814958,
+            "mean_color_distance": 13.328565699319714
+          }
+        },
+        "mean_pair_rgb_rmse": 14.777484540176753,
+        "mean_pair_color_distance": 9.453436048080269,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 33.418809520446864,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 58,
+              "scores": {
+                "0": {
+                  "precision": 0.6551724137931034,
+                  "recall": 0.1386861313868613,
+                  "f1": 0.22891566265060243,
+                  "matched_candidate": 38,
+                  "matched_reference": 38
+                },
+                "2": {
+                  "precision": 0.9655172413793104,
+                  "recall": 0.23722627737226276,
+                  "f1": 0.3808726587841373,
+                  "matched_candidate": 56,
+                  "matched_reference": 65
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 33.02595581741032,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 48,
+              "scores": {
+                "0": {
+                  "precision": 0.75,
+                  "recall": 0.13138686131386862,
+                  "f1": 0.2236024844720497,
+                  "matched_candidate": 36,
+                  "matched_reference": 36
+                },
+                "2": {
+                  "precision": 0.9791666666666666,
+                  "recall": 0.2116788321167883,
+                  "f1": 0.3481036904609884,
+                  "matched_candidate": 47,
+                  "matched_reference": 58
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 34.31200959284378,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 34,
+              "scores": {
+                "0": {
+                  "precision": 0.7941176470588235,
+                  "recall": 0.09854014598540146,
+                  "f1": 0.17532467532467533,
+                  "matched_candidate": 27,
+                  "matched_reference": 27
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.15328467153284672,
+                  "f1": 0.2658227848101266,
+                  "matched_candidate": 34,
+                  "matched_reference": 42
+                }
+              }
+            }
+          }
+        }
+      },
+      "temple": {
+        "core_pixels": 38185,
+        "crop_band_pixels": 1405,
+        "outside_pixels": 537860,
+        "core_mean_rgb": {
+          "summer": [
+            141.2760246169962,
+            131.87806730391515,
+            109.44179651695693
+          ],
+          "spring": [
+            154.53301034437607,
+            137.22042686918948,
+            113.49448736414823
+          ],
+          "autumn": [
+            149.85745711666885,
+            128.1943957051198,
+            104.50100824931256
+          ],
+          "winter": [
+            156.606730391515,
+            139.0101086814194,
+            118.66560167605081
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 16.287127052259056,
+            "mean_color_distance": 7.8360853991617025
+          },
+          "spring-winter": {
+            "rgb_rmse": 18.767712335797224,
+            "mean_color_distance": 3.3785450048650727
+          },
+          "autumn-winter": {
+            "rgb_rmse": 21.015635034229387,
+            "mean_color_distance": 11.002545824626898
+          }
+        },
+        "mean_pair_rgb_rmse": 18.69015814076189,
+        "mean_pair_color_distance": 7.4057254095512235,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 28.622660104676747,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 86,
+              "scores": {
+                "0": {
+                  "precision": 0.8023255813953488,
+                  "recall": 0.5111111111111111,
+                  "f1": 0.6244343891402714,
+                  "matched_candidate": 69,
+                  "matched_reference": 69
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.6222222222222222,
+                  "f1": 0.7671232876712328,
+                  "matched_candidate": 86,
+                  "matched_reference": 84
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 28.296124090728362,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 86,
+              "scores": {
+                "0": {
+                  "precision": 0.7674418604651163,
+                  "recall": 0.4888888888888889,
+                  "f1": 0.5972850678733032,
+                  "matched_candidate": 66,
+                  "matched_reference": 66
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.6370370370370371,
+                  "f1": 0.7782805429864253,
+                  "matched_candidate": 86,
+                  "matched_reference": 86
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 31.156379119605926,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 80,
+              "scores": {
+                "0": {
+                  "precision": 0.6375,
+                  "recall": 0.37777777777777777,
+                  "f1": 0.47441860465116276,
+                  "matched_candidate": 51,
+                  "matched_reference": 51
+                },
+                "2": {
+                  "precision": 0.9,
+                  "recall": 0.5259259259259259,
+                  "f1": 0.6638961038961039,
+                  "matched_candidate": 72,
+                  "matched_reference": 71
+                }
+              }
+            }
+          }
+        }
+      },
+      "pavilion": {
+        "core_pixels": 41862,
+        "crop_band_pixels": 915,
+        "outside_pixels": 533195,
+        "core_mean_rgb": {
+          "summer": [
+            160.75593617122928,
+            144.72029525584063,
+            107.7543356743586
+          ],
+          "spring": [
+            165.898093736563,
+            143.28768334049974,
+            103.62978357460227
+          ],
+          "autumn": [
+            165.84575510009077,
+            132.27941808800344,
+            91.25414457025465
+          ],
+          "winter": [
+            163.1242893316134,
+            142.126224260666,
+            110.52634847833357
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 14.970998990019371,
+            "mean_color_distance": 9.56279394263893
+          },
+          "spring-winter": {
+            "rgb_rmse": 13.086827173415694,
+            "mean_color_distance": 4.343791951065506
+          },
+          "autumn-winter": {
+            "rgb_rmse": 18.92173253593305,
+            "mean_color_distance": 12.593434945843171
+          }
+        },
+        "mean_pair_rgb_rmse": 15.659852899789371,
+        "mean_pair_color_distance": 8.833340279849201,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 25.19280216464829,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 33,
+              "scores": {
+                "0": {
+                  "precision": 0.21212121212121213,
+                  "recall": 0.11666666666666667,
+                  "f1": 0.15053763440860216,
+                  "matched_candidate": 7,
+                  "matched_reference": 7
+                },
+                "2": {
+                  "precision": 0.30303030303030304,
+                  "recall": 0.16666666666666666,
+                  "f1": 0.2150537634408602,
+                  "matched_candidate": 10,
+                  "matched_reference": 10
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 27.66568105271903,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 32,
+              "scores": {
+                "0": {
+                  "precision": 0.25,
+                  "recall": 0.13333333333333333,
+                  "f1": 0.1739130434782609,
+                  "matched_candidate": 8,
+                  "matched_reference": 8
+                },
+                "2": {
+                  "precision": 0.53125,
+                  "recall": 0.25,
+                  "f1": 0.34,
+                  "matched_candidate": 17,
+                  "matched_reference": 15
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 26.33904996100367,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 33,
+              "scores": {
+                "0": {
+                  "precision": 0.24242424242424243,
+                  "recall": 0.13333333333333333,
+                  "f1": 0.17204301075268819,
+                  "matched_candidate": 8,
+                  "matched_reference": 8
+                },
+                "2": {
+                  "precision": 0.42424242424242425,
+                  "recall": 0.18333333333333332,
+                  "f1": 0.25602660016625106,
+                  "matched_candidate": 14,
+                  "matched_reference": 11
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A": {
+      "bridge": {
+        "core_pixels": 49868,
+        "crop_band_pixels": 1497,
+        "outside_pixels": 522957,
+        "core_mean_rgb": {
+          "summer": [
+            123.2859148151119,
+            130.25745969359107,
+            90.0882128820085
+          ],
+          "spring": [
+            198.32006497152483,
+            191.29796663190822,
+            117.83089355899575
+          ],
+          "autumn": [
+            159.07034571268147,
+            80.27905670971364,
+            39.7747653806048
+          ],
+          "winter": [
+            183.94884495066978,
+            194.12809817919307,
+            202.06551295419908
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 88.72568763961053,
+            "mean_color_distance": 81.5648984314776
+          },
+          "spring-winter": {
+            "rgb_rmse": 67.33571484253949,
+            "mean_color_distance": 49.362646856766524
+          },
+          "autumn-winter": {
+            "rgb_rmse": 127.91780585364303,
+            "mean_color_distance": 115.35283657233275
+          }
+        },
+        "mean_pair_rgb_rmse": 94.65973611193101,
+        "mean_pair_color_distance": 82.09346062019229,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 67.3611408367739,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 205,
+              "scores": {
+                "0": {
+                  "precision": 0.37073170731707317,
+                  "recall": 0.2773722627737226,
+                  "f1": 0.3173277661795407,
+                  "matched_candidate": 76,
+                  "matched_reference": 76
+                },
+                "2": {
+                  "precision": 0.7317073170731707,
+                  "recall": 0.5656934306569343,
+                  "f1": 0.6380789022298456,
+                  "matched_candidate": 150,
+                  "matched_reference": 155
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 54.91560668563049,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 316,
+              "scores": {
+                "0": {
+                  "precision": 0.6962025316455697,
+                  "recall": 0.8029197080291971,
+                  "f1": 0.7457627118644068,
+                  "matched_candidate": 220,
+                  "matched_reference": 220
+                },
+                "2": {
+                  "precision": 0.8955696202531646,
+                  "recall": 0.9744525547445255,
+                  "f1": 0.9333473325345554,
+                  "matched_candidate": 283,
+                  "matched_reference": 267
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 95.88051058948726,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 270,
+              "scores": {
+                "0": {
+                  "precision": 0.3148148148148148,
+                  "recall": 0.3102189781021898,
+                  "f1": 0.3125,
+                  "matched_candidate": 85,
+                  "matched_reference": 85
+                },
+                "2": {
+                  "precision": 0.7333333333333333,
+                  "recall": 0.7445255474452555,
+                  "f1": 0.7388870595982878,
+                  "matched_candidate": 198,
+                  "matched_reference": 204
+                }
+              }
+            }
+          }
+        }
+      },
+      "temple": {
+        "core_pixels": 38185,
+        "crop_band_pixels": 1405,
+        "outside_pixels": 537860,
+        "core_mean_rgb": {
+          "summer": [
+            141.2760246169962,
+            131.87806730391515,
+            109.44179651695693
+          ],
+          "spring": [
+            179.92177556632186,
+            173.87662694775435,
+            137.82705250752915
+          ],
+          "autumn": [
+            177.78939374099778,
+            118.85887128453581,
+            79.33811706167343
+          ],
+          "winter": [
+            192.26822050543407,
+            195.56244598664398,
+            198.0983894199293
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 54.477282506415,
+            "mean_color_distance": 46.37691976280179
+          },
+          "spring-winter": {
+            "rgb_rmse": 60.51682686720558,
+            "mean_color_distance": 37.66228663278447
+          },
+          "autumn-winter": {
+            "rgb_rmse": 96.73667647327426,
+            "mean_color_distance": 82.05095385828565
+          }
+        },
+        "mean_pair_rgb_rmse": 70.57692861563162,
+        "mean_pair_color_distance": 55.36338675129064,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 45.87718507238018,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 177,
+              "scores": {
+                "0": {
+                  "precision": 0.6101694915254238,
+                  "recall": 0.8,
+                  "f1": 0.6923076923076924,
+                  "matched_candidate": 108,
+                  "matched_reference": 108
+                },
+                "2": {
+                  "precision": 0.7401129943502824,
+                  "recall": 0.9851851851851852,
+                  "f1": 0.8452432930674817,
+                  "matched_candidate": 131,
+                  "matched_reference": 133
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 41.211702852587294,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 134,
+              "scores": {
+                "0": {
+                  "precision": 0.8432835820895522,
+                  "recall": 0.837037037037037,
+                  "f1": 0.8401486988847584,
+                  "matched_candidate": 113,
+                  "matched_reference": 113
+                },
+                "2": {
+                  "precision": 0.9776119402985075,
+                  "recall": 1.0,
+                  "f1": 0.9886792452830189,
+                  "matched_candidate": 131,
+                  "matched_reference": 135
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 86.27785915265837,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 190,
+              "scores": {
+                "0": {
+                  "precision": 0.42105263157894735,
+                  "recall": 0.5925925925925926,
+                  "f1": 0.49230769230769234,
+                  "matched_candidate": 80,
+                  "matched_reference": 80
+                },
+                "2": {
+                  "precision": 0.6210526315789474,
+                  "recall": 0.9407407407407408,
+                  "f1": 0.7481777333999002,
+                  "matched_candidate": 118,
+                  "matched_reference": 127
+                }
+              }
+            }
+          }
+        }
+      },
+      "pavilion": {
+        "core_pixels": 41862,
+        "crop_band_pixels": 915,
+        "outside_pixels": 533195,
+        "core_mean_rgb": {
+          "summer": [
+            160.75593617122928,
+            144.72029525584063,
+            107.7543356743586
+          ],
+          "spring": [
+            193.51884764225312,
+            187.81935884573122,
+            130.36596435908461
+          ],
+          "autumn": [
+            204.67899288137212,
+            141.00322488175433,
+            82.53076776073766
+          ],
+          "winter": [
+            176.61955950504037,
+            183.46435908461135,
+            187.83319000525537
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 49.08480365095662,
+            "mean_color_distance": 39.17697144451812
+          },
+          "spring-winter": {
+            "rgb_rmse": 78.50430730645647,
+            "mean_color_distance": 34.67484191712006
+          },
+          "autumn-winter": {
+            "rgb_rmse": 96.45001008997089,
+            "mean_color_distance": 67.52500734235807
+          }
+        },
+        "mean_pair_rgb_rmse": 74.67970701579465,
+        "mean_pair_color_distance": 47.125606901332084,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 48.752121852515764,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 66,
+              "scores": {
+                "0": {
+                  "precision": 0.36363636363636365,
+                  "recall": 0.4,
+                  "f1": 0.380952380952381,
+                  "matched_candidate": 24,
+                  "matched_reference": 24
+                },
+                "2": {
+                  "precision": 0.42424242424242425,
+                  "recall": 0.5333333333333333,
+                  "f1": 0.4725738396624473,
+                  "matched_candidate": 28,
+                  "matched_reference": 32
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 39.66896868165926,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 66,
+              "scores": {
+                "0": {
+                  "precision": 0.696969696969697,
+                  "recall": 0.7666666666666667,
+                  "f1": 0.7301587301587302,
+                  "matched_candidate": 46,
+                  "matched_reference": 46
+                },
+                "2": {
+                  "precision": 0.8787878787878788,
+                  "recall": 0.9166666666666666,
+                  "f1": 0.8973277074542897,
+                  "matched_candidate": 58,
+                  "matched_reference": 55
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 85.93892879496687,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 40,
+              "scores": {
+                "0": {
+                  "precision": 0.075,
+                  "recall": 0.05,
+                  "f1": 0.06,
+                  "matched_candidate": 3,
+                  "matched_reference": 3
+                },
+                "2": {
+                  "precision": 0.35,
+                  "recall": 0.31666666666666665,
+                  "f1": 0.3325,
+                  "matched_candidate": 14,
+                  "matched_reference": 19
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "bridge": {
+        "core_pixels": 49868,
+        "crop_band_pixels": 1497,
+        "outside_pixels": 522957,
+        "core_mean_rgb": {
+          "summer": [
+            123.2859148151119,
+            130.25745969359107,
+            90.0882128820085
+          ],
+          "spring": [
+            183.62480949707228,
+            178.0960736343948,
+            108.43081735782465
+          ],
+          "autumn": [
+            153.17897248736665,
+            91.11017085104676,
+            43.99817518248175
+          ],
+          "winter": [
+            176.57427608887463,
+            184.14077163712201,
+            186.1944533568621
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 70.45006860739728,
+            "mean_color_distance": 64.92318962166347
+          },
+          "spring-winter": {
+            "rgb_rmse": 62.158963512970665,
+            "mean_color_distance": 45.21589498939166
+          },
+          "autumn-winter": {
+            "rgb_rmse": 110.9868177213954,
+            "mean_color_distance": 99.0316690758914
+          }
+        },
+        "mean_pair_rgb_rmse": 81.19861661392112,
+        "mean_pair_color_distance": 69.72358456231551,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 54.2583291084386,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 283,
+              "scores": {
+                "0": {
+                  "precision": 0.42402826855123676,
+                  "recall": 0.43795620437956206,
+                  "f1": 0.4308797127468582,
+                  "matched_candidate": 120,
+                  "matched_reference": 120
+                },
+                "2": {
+                  "precision": 0.7314487632508834,
+                  "recall": 0.7299270072992701,
+                  "f1": 0.7306870929596357,
+                  "matched_candidate": 207,
+                  "matched_reference": 200
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 47.44665716143515,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 315,
+              "scores": {
+                "0": {
+                  "precision": 0.7111111111111111,
+                  "recall": 0.8175182481751825,
+                  "f1": 0.7606112054329373,
+                  "matched_candidate": 224,
+                  "matched_reference": 224
+                },
+                "2": {
+                  "precision": 0.8952380952380953,
+                  "recall": 0.9708029197080292,
+                  "f1": 0.9314905189434862,
+                  "matched_candidate": 282,
+                  "matched_reference": 266
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 83.93052089300208,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1497,
+              "reference_edges": 274,
+              "candidate_edges": 198,
+              "scores": {
+                "0": {
+                  "precision": 0.32323232323232326,
+                  "recall": 0.23357664233576642,
+                  "f1": 0.2711864406779661,
+                  "matched_candidate": 64,
+                  "matched_reference": 64
+                },
+                "2": {
+                  "precision": 0.7323232323232324,
+                  "recall": 0.5693430656934306,
+                  "f1": 0.6406298677391035,
+                  "matched_candidate": 145,
+                  "matched_reference": 156
+                }
+              }
+            }
+          }
+        }
+      },
+      "temple": {
+        "core_pixels": 38185,
+        "crop_band_pixels": 1405,
+        "outside_pixels": 537860,
+        "core_mean_rgb": {
+          "summer": [
+            141.2760246169962,
+            131.87806730391515,
+            109.44179651695693
+          ],
+          "spring": [
+            175.28369778708918,
+            165.76579808825454,
+            129.62178866046878
+          ],
+          "autumn": [
+            171.45012439439571,
+            118.08299070315569,
+            80.7497184758413
+          ],
+          "winter": [
+            181.7468377635197,
+            182.1017677098337,
+            182.69964645803327
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 43.69982451710438,
+            "mean_color_distance": 39.48343808574577
+          },
+          "spring-winter": {
+            "rgb_rmse": 42.505806960141456,
+            "mean_color_distance": 32.279483010164874
+          },
+          "autumn-winter": {
+            "rgb_rmse": 77.69413718770026,
+            "mean_color_distance": 69.75723124095163
+          }
+        },
+        "mean_pair_rgb_rmse": 54.63325622164871,
+        "mean_pair_color_distance": 47.17338411228743,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 36.056260022072124,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 154,
+              "scores": {
+                "0": {
+                  "precision": 0.7077922077922078,
+                  "recall": 0.8074074074074075,
+                  "f1": 0.754325259515571,
+                  "matched_candidate": 109,
+                  "matched_reference": 109
+                },
+                "2": {
+                  "precision": 0.8181818181818182,
+                  "recall": 0.9555555555555556,
+                  "f1": 0.8815489749430524,
+                  "matched_candidate": 126,
+                  "matched_reference": 129
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 33.28968693271035,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 131,
+              "scores": {
+                "0": {
+                  "precision": 0.8931297709923665,
+                  "recall": 0.8666666666666667,
+                  "f1": 0.8796992481203009,
+                  "matched_candidate": 117,
+                  "matched_reference": 117
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "matched_candidate": 131,
+                  "matched_reference": 135
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 65.65971474679995,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 1405,
+              "reference_edges": 135,
+              "candidate_edges": 176,
+              "scores": {
+                "0": {
+                  "precision": 0.5454545454545454,
+                  "recall": 0.7111111111111111,
+                  "f1": 0.6173633440514469,
+                  "matched_candidate": 96,
+                  "matched_reference": 96
+                },
+                "2": {
+                  "precision": 0.6875,
+                  "recall": 0.9777777777777777,
+                  "f1": 0.8073394495412843,
+                  "matched_candidate": 121,
+                  "matched_reference": 132
+                }
+              }
+            }
+          }
+        }
+      },
+      "pavilion": {
+        "core_pixels": 41862,
+        "crop_band_pixels": 915,
+        "outside_pixels": 533195,
+        "core_mean_rgb": {
+          "summer": [
+            160.75593617122928,
+            144.72029525584063,
+            107.7543356743586
+          ],
+          "spring": [
+            190.15510486837704,
+            180.24506712531652,
+            124.10897711528355
+          ],
+          "autumn": [
+            199.23379198318284,
+            138.48743490516458,
+            81.3305623238259
+          ],
+          "winter": [
+            180.93844059051168,
+            183.63317567244758,
+            182.51122736610768
+          ]
+        },
+        "pairs": {
+          "spring-autumn": {
+            "rgb_rmse": 42.39682182114007,
+            "mean_color_distance": 34.90995646150257
+          },
+          "spring-winter": {
+            "rgb_rmse": 66.01396794239167,
+            "mean_color_distance": 34.19185582512259
+          },
+          "autumn-winter": {
+            "rgb_rmse": 84.86497043941266,
+            "mean_color_distance": 64.83410823120408
+          }
+        },
+        "mean_pair_rgb_rmse": 64.42525340098148,
+        "mean_pair_color_distance": 44.64530683927641,
+        "seasons": {
+          "spring": {
+            "core_rgb_rmse_from_summer": 40.383016649304736,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 68,
+              "scores": {
+                "0": {
+                  "precision": 0.4852941176470588,
+                  "recall": 0.55,
+                  "f1": 0.5156249999999999,
+                  "matched_candidate": 33,
+                  "matched_reference": 33
+                },
+                "2": {
+                  "precision": 0.6029411764705882,
+                  "recall": 0.7166666666666667,
+                  "f1": 0.6549034175334324,
+                  "matched_candidate": 41,
+                  "matched_reference": 43
+                }
+              }
+            }
+          },
+          "autumn": {
+            "core_rgb_rmse_from_summer": 33.78147655025889,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 36,
+              "scores": {
+                "0": {
+                  "precision": 0.8055555555555556,
+                  "recall": 0.48333333333333334,
+                  "f1": 0.6041666666666667,
+                  "matched_candidate": 29,
+                  "matched_reference": 29
+                },
+                "2": {
+                  "precision": 1.0,
+                  "recall": 0.5666666666666667,
+                  "f1": 0.7234042553191489,
+                  "matched_candidate": 36,
+                  "matched_reference": 34
+                }
+              }
+            }
+          },
+          "winter": {
+            "core_rgb_rmse_from_summer": 73.39810997169958,
+            "changed_outside": 0,
+            "crop_band_edges": {
+              "pixels": 915,
+              "reference_edges": 60,
+              "candidate_edges": 45,
+              "scores": {
+                "0": {
+                  "precision": 0.06666666666666667,
+                  "recall": 0.05,
+                  "f1": 0.05714285714285715,
+                  "matched_candidate": 3,
+                  "matched_reference": 3
+                },
+                "2": {
+                  "precision": 0.3111111111111111,
+                  "recall": 0.31666666666666665,
+                  "f1": 0.31386430678466076,
+                  "matched_candidate": 14,
+                  "matched_reference": 19
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
