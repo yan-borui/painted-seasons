@@ -7,8 +7,11 @@
   <title>画中四时 · 山水换季画室</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="./art/ma-shan-zheng.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./studio.css?v=12">
-  <link rel="stylesheet" href="./seal.css?v=1">
+  <link rel="stylesheet" href="./studio.css?v=13">
+  <link rel="stylesheet" href="./ink-controls.css?v=1">
+  <link rel="stylesheet" href="./gallery.css?v=1">
+  <link rel="stylesheet" href="./seal.css?v=2">
+  <link rel="stylesheet" href="./inscription.css?v=1">
 </head>
 <body>
   <header class="masthead">
@@ -51,7 +54,7 @@
         <div class="mount">
           <div id="picture" class="picture">
             <img id="original" src="./art/bridge/summer.webp" alt="江南溪桥夏景原画" draggable="false" fetchpriority="high">
-            <canvas id="painting" width="768" height="768" aria-label="山水画布，用鼠标、触笔或手指在画中拖动以换季" tabindex="0"></canvas>
+            <canvas id="painting" width="768" height="768" aria-label="山水画布，拖动换季，双击或按回车赏画" tabindex="0"></canvas>
             <canvas id="trial" width="0" height="0" hidden aria-hidden="true"></canvas>
             <span class="trial-note" aria-hidden="true">试色</span>
             <span id="cursor" class="brush-cursor" aria-hidden="true" hidden>
@@ -76,17 +79,25 @@
         <div class="canvas-bar">
           <div class="desk-actions">
             <button id="mode" type="button" title="切换多尺度融合与直接覆盖" aria-pressed="false" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span>多尺度融合</span></button>
-            <button id="undo" type="button" title="撤销上一笔（Ctrl+Z）" disabled>
+            <button id="appreciate" type="button" title="赏画（双击画心或按回车）" aria-label="赏画" disabled>
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M6 15l4-6 3 4 2-2 3 4"/></svg>
+              <span>赏画</span>
+            </button>
+            <button id="replay" type="button" title="逐笔回放作画过程" aria-label="回放" disabled>
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 9a8.6 8.6 0 1 1 .5 7M4 4v5h5"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-width="1"/></svg>
+              <span>回放</span>
+            </button>
+            <button id="undo" type="button" title="撤销上一笔（Ctrl+Z）" aria-label="撤销" disabled>
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11c5 0 7 3 7 8"/></svg>
-              撤销
+              <span>撤销</span>
             </button>
             <button id="clear" type="button" aria-label="清空" title="清空笔迹" disabled>
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></svg>
               <span>清空</span>
             </button>
-            <button id="compare" type="button" title="按住按钮或空格查看原图" aria-pressed="false" disabled>
+            <button id="compare" type="button" title="按住按钮或空格查看原图" aria-label="按住看原图" aria-pressed="false" disabled>
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-              按住看原图
+              <span>按住看原图</span>
             </button>
           </div>
           <span id="stroke-count" aria-label="当前笔数">0 笔</span>
@@ -148,6 +159,35 @@
     </aside>
   </main>
 
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <header class="view-head">
+      <h2 id="gallery-title"></h2>
+      <button class="close-dialog" type="button" aria-label="返回画室" title="返回画室（Esc）" autofocus>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        回画室
+      </button>
+    </header>
+    <div class="view-mount">
+      <div class="picture">
+        <canvas id="view-painting" width="0" height="0" aria-label="赏画，双击返回画室"></canvas>
+        <span id="view-brush" class="brush-cursor" aria-hidden="true" hidden></span>
+      </div>
+    </div>
+    <div class="view-bar">
+      <div id="playback" hidden>
+        <button id="play-toggle" type="button" title="播放或暂停（空格）">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8Z"/><path d="M8 5v14M16 5v14"/></svg>
+          <span>回放</span>
+        </button>
+        <input id="playhead" type="range" min="0" step="1" value="0" aria-label="作画回放进度">
+        <output id="play-count" for="playhead" aria-live="off"></output>
+        <button id="play-rate" type="button" title="切换回放速度">1×</button>
+        <button id="show-finished" type="button">看成画</button>
+      </div>
+      <p id="view-status" role="status"></p>
+    </div>
+  </dialog>
+
   <dialog id="help-dialog" aria-labelledby="help-heading">
     <div class="dialog-head"><h2 id="help-heading">作画说明</h2><button class="close-dialog" type="button" aria-label="关闭作画说明">×</button></div>
     <div class="help-body">
@@ -155,7 +195,9 @@
         <li><strong>在树冠上落第一笔</strong><p>选「江南溪桥」，点「秋染」蘸色。笔尖悬停在树冠上看试色，移开即消失，按下拖动才落笔。触屏可开启「按住试色」，松手后自动回到作画。</p></li>
         <li><strong>带一张自己的画</strong><p>点顶栏的上传图标，或把图片拖入画心。图片会居中裁成方形。上传按钮旁的下拉菜单可以切换「前端极速」与「AI 精细」。</p></li>
         <li><strong>换色、擦除、对照</strong><p>夏荫和橡皮都按浓度把季色刷淡。想让这处在四联里继续换季，选夏荫。想连四联的笔迹一起擦淡，选橡皮。按 <kbd>Ctrl+Z</kbd> 撤销上一笔，按住空格或原图按钮查看原画。</p></li>
-        <li><strong>装裱与钤印</strong><p>点「导出作品」，挑单幅或四联，写好题签、落款。选「亲手钤印」，输入一至四字，选朱文或白文，再点画笺盖印。平时点画笺可放大，选「看全幅」返回。请下载 PNG 留存带印成品。</p></li>
+        <li><strong>提按与收锋</strong><p>慢行铺开笔腹，快行收窄笔锋。使用压感笔时，轻重也会影响笔迹。沿三道墨痕调节笔径、浓度和柔和度。</p></li>
+        <li><strong>赏画与回放</strong><p>双击画心或点「赏画」收起工具，再次双击或按 Esc 返回。「回放」按落笔顺序重现当前画稿，空格暂停或继续，拖动进度可细看某一笔。</p></li>
+        <li><strong>装裱与题款</strong><p>点「导出作品」，选单幅或四联。选「竖排题款」写字，回车换列，拖到画上留白处确认。选「亲手钤印」刻一至四字，选朱文或白文，再点画笺盖印。下载 PNG 留存成品。</p></li>
       </ol>
       <a class="source-link" href="https://github.com/yan-borui/painted-seasons" target="_blank" rel="noreferrer">在 GitHub 查看源码</a>
     </div>
@@ -196,7 +238,7 @@
       </section>
     </main>
   </template>
-  <script data-src="./studio.js?v=34">
+  <script data-src="./studio.js?v=36">
     if (location.protocol === "file:") {
       document.querySelector(".header-actions").hidden = true;
       document.querySelector(".workbench").replaceWith(document.getElementById("local-entry").content);

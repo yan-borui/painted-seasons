@@ -1,10 +1,11 @@
-import { SceneRenderer } from "./preview.js?v=15";
+import { SceneRenderer } from "./preview.js?v=16";
 import { SEASONS, artUrl } from "./seasons.js?v=2";
 import { synthesizeSeasons } from "./synthesize.js?v=1";
 
 const PROTOCOL = 3;
 let epoch = 0;
 let scene = null;
+let playback = null;
 
 async function loadScene(id, sequence) {
   epoch = sequence;
@@ -136,7 +137,17 @@ self.onmessage = async ({ data }) => {
     }
     if (sequence !== epoch || !scene) return;
     let result;
-    if (type === "sample") {
+    if (type === "replayEnd") {
+      playback = null;
+      return;
+    } else if (type === "replay") {
+      // Share the scene images, but never move the studio's undo cursor or mutate its preview.
+      if (data.strokes) {
+        playback = { renderer: new SceneRenderer(scene.images, scene.size), strokes: data.strokes };
+      }
+      if (!playback) return;
+      result = playback.renderer.frame(playback.strokes.slice(0, data.index), data.active, data.mode, true);
+    } else if (type === "sample") {
       result = scene.sample(data.active, data.mode);
     } else if (type === "frame" && typeof scene.frame === "function") {
       result = scene.frame(data.strokes, data.active, data.mode, data.acceptsFrameRegion === true);

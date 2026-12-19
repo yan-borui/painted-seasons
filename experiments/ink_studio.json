@@ -1,10 +1,10 @@
 {
   "private_commit_mib": {
-    "initial_after_units": 720.7,
-    "painted": 895.8,
-    "after_export": 871.0,
-    "scene_cycle_1": 863.0,
-    "scene_cycle_2": 857.9
+    "initial_after_units": 722.2,
+    "painted": 714.1,
+    "after_export": 727.0,
+    "scene_cycle_1": 743.6,
+    "scene_cycle_2": 747.2
   },
   "units": {
     "empty": true,
@@ -55,20 +55,20 @@
     {
       "stroke": 1,
       "phase": "held",
-      "since_start_ms": 81,
-      "since_latest_ms": 72
+      "since_start_ms": 190.39999997615814,
+      "since_latest_ms": 181.19999998807907
     },
     {
       "stroke": 1,
       "phase": "settled",
-      "since_start_ms": 17.399999976158142,
-      "since_latest_ms": 17.399999976158142
+      "since_start_ms": 6.100000023841858,
+      "since_latest_ms": 6.100000023841858
     },
     {
       "stroke": 2,
       "phase": "held",
-      "since_start_ms": 101.40000003576279,
-      "since_latest_ms": 89
+      "since_start_ms": 139.60000002384186,
+      "since_latest_ms": 124
     },
     {
       "stroke": 2,
@@ -88,7 +88,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1.800000011920929
+      "roundtrip_ms": 13.300000011920929
     },
     {
       "strokes": 0,
@@ -100,7 +100,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1.5999999642372131
+      "roundtrip_ms": 4.800000011920929
     },
     {
       "strokes": 0,
@@ -112,7 +112,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1.600000023841858
+      "roundtrip_ms": 2.399999976158142
     },
     {
       "strokes": 0,
@@ -124,7 +124,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 2.599999964237213
+      "roundtrip_ms": 3.5
     },
     {
       "strokes": 0,
@@ -141,7 +141,7 @@
         "bottom": 321
       },
       "bytes": 43788,
-      "roundtrip_ms": 69.60000002384186
+      "roundtrip_ms": 174.70000004768372
     },
     {
       "strokes": 1,
@@ -153,7 +153,7 @@
       "size": 768,
       "region": null,
       "bytes": 0,
-      "roundtrip_ms": 4.300000011920929
+      "roundtrip_ms": 3.199999988079071
     },
     {
       "strokes": 1,
@@ -170,7 +170,7 @@
         "bottom": 375
       },
       "bytes": 85228,
-      "roundtrip_ms": 77.39999997615814
+      "roundtrip_ms": 101
     },
     {
       "strokes": 1,
@@ -187,7 +187,7 @@
         "bottom": 375
       },
       "bytes": 104676,
-      "roundtrip_ms": 22.30000001192093
+      "roundtrip_ms": 23.899999976158142
     },
     {
       "strokes": 2,
@@ -199,7 +199,7 @@
       "size": 768,
       "region": null,
       "bytes": 0,
-      "roundtrip_ms": 1.100000023841858
+      "roundtrip_ms": 2.200000047683716
     },
     {
       "strokes": 2,
@@ -216,7 +216,7 @@
         "bottom": 375
       },
       "bytes": 136136,
-      "roundtrip_ms": 6.599999964237213
+      "roundtrip_ms": 7.299999952316284
     },
     {
       "strokes": 2,
@@ -233,7 +233,7 @@
         "bottom": 375
       },
       "bytes": 136136,
-      "roundtrip_ms": 9.100000023841858
+      "roundtrip_ms": 21
     },
     {
       "strokes": 1,
@@ -250,7 +250,7 @@
         "bottom": 435
       },
       "bytes": 203148,
-      "roundtrip_ms": 57.200000047683716
+      "roundtrip_ms": 120.09999996423721
     },
     {
       "strokes": 0,
@@ -262,7 +262,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 0.8999999761581421
+      "roundtrip_ms": 2.899999976158142
     },
     {
       "strokes": 0,
@@ -274,7 +274,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 0.800000011920929
+      "roundtrip_ms": 3
     },
     {
       "strokes": 1,
@@ -286,7 +286,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 65.20000004768372
+      "roundtrip_ms": 84.60000002384186
     },
     {
       "strokes": 0,
@@ -298,7 +298,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1
+      "roundtrip_ms": 2.300000011920929
     },
     {
       "strokes": 0,
@@ -310,7 +310,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1.0999999642372131
+      "roundtrip_ms": 3
     },
     {
       "strokes": 1,
@@ -322,7 +322,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 60.60000002384186
+      "roundtrip_ms": 165.5
     },
     {
       "strokes": 0,
@@ -334,7 +334,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 1.199999988079071
+      "roundtrip_ms": 1.0999999642372131
     },
     {
       "strokes": 1,
@@ -346,7 +346,7 @@
       "size": 768,
       "region": null,
       "bytes": 2359296,
-      "roundtrip_ms": 34.40000003576279
+      "roundtrip_ms": 70.70000004768372
     }
   ],
   "scenes": [
@@ -382,14 +382,14 @@
       "region": {
         "left": 171,
         "top": 232,
-        "right": 294,
+        "right": 272,
         "bottom": 320
       },
       "bytes": [
-        43296,
+        35552,
         2359296,
-        43296,
-        43296
+        35552,
+        35552
       ]
     },
     {
@@ -406,14 +406,14 @@
       "region": {
         "left": 171,
         "top": 232,
-        "right": 294,
+        "right": 272,
         "bottom": 320
       },
       "bytes": [
-        43296,
+        35552,
         2359296,
-        43296,
-        43296
+        35552,
+        35552
       ]
     },
     {
@@ -652,9 +652,9 @@
     },
     "painted_vs_summer": {
       "pixels": 5120,
-      "changed": 5107,
-      "max_channel_error": 112,
-      "rgb_rmse": 27.033924482336385
+      "changed": 4764,
+      "max_channel_error": 106,
+      "rgb_rmse": 19.958898195729642
     },
     "held_vs_summer": {
       "pixels": 5120,

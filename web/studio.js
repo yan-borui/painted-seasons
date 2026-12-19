@@ -1,10 +1,13 @@
 import { artUrl, SEASONS } from "./seasons.js?v=2";
 import { bindInkPreview, revealLandscape } from "./wash.js?v=1";
-import { mountSheet, writeSheetCaption } from "./sheet.js?v=6";
-import { createSealStudio } from "./seal.js?v=1";
+import { mountSheet, writeSheetCaption } from "./sheet.js?v=7";
+import { createSealStudio } from "./seal.js?v=2";
+import { paintControls } from "./ink-controls.js?v=1";
+import { createGallery } from "./gallery.js?v=1";
+import { trackNib } from "./nib.js?v=1";
 import { createBrush, dipBrush } from "./brush.js?v=1";
 import { turnLeaf, mountScroll } from "./folio.js?v=1";
-import { readTabDraft, writeTabDraft, saveUploadedImage } from "./drafts.js?v=3";
+import { readTabDraft, writeTabDraft, saveUploadedImage } from "./drafts.js?v=4";
 
 const byId = id => document.getElementById(id);
 const canvas = byId("painting");
@@ -13,6 +16,8 @@ const picture = byId("picture");
 const cursor = byId("cursor");
 const brush = createBrush(cursor);
 const pigments = { spring: "#df7e88", summer: "#42785d", autumn: "#c54a22", winter: "#e3eff5" };
+const gallery = createGallery(pigments);
+let lastTap, pendingView;
 const trial = byId("trial");
 const trialToggle = byId("trial-toggle");
 const touchOnly = matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -105,6 +110,7 @@ function updatePressed(container, id) {
 
 function loadBrush() {
   brush.set(pigments[settings.season], settings.diameter, settings.strength);
+  paintControls(pigments[settings.season], settings.tool);
 }
 
 function updateTools() {
@@ -137,6 +143,9 @@ function updateButtons() {
   byId("compare").disabled = !ready;
   byId("undo").disabled = !ready || !history().length;
   byId("export-open").disabled = !ready;
+  byId("appreciate").disabled = !ready;
+  byId("replay").disabled = !ready || !history().length;
+  byId("replay").title = history().length ? "逐笔回放作画过程" : "落笔后可回放";
   byId("stroke-count").textContent = history().length + " 笔";
 }
 
@@ -169,6 +178,8 @@ function displaySavedPainting() {
 
 let finishReveal, finishTurn;
 function chooseScene(next) {
+  gallery.close();
+  lastTap = pendingView = null;
   finishReveal?.();
   finishTurn?.();
   clearTrial();
@@ -218,7 +229,7 @@ function chooseScene(next) {
   }
   updateButtons();
   worker?.terminate();
-  worker = new Worker(new URL("./worker.js?v=18", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./worker.js?v=20", import.meta.url), { type: "module" });
   worker.onmessage = receive;
   worker.onerror = () => showFailure("画笔未能启动，请强制刷新页面（Ctrl+F5）。");
   if (next.custom) {
@@ -255,6 +266,7 @@ function scheduleFrame() {
 }
 
 function changed() {
+  pendingView = null;
   clearTrial();
   revision++;
   canvas.setAttribute("aria-busy", "true");
@@ -263,6 +275,8 @@ function changed() {
 }
 
 function showFailure(message) {
+  gallery.close();
+  pendingView = null;
   clearTrial();
   releaseTrialPointer();
   brush.hide();
@@ -292,6 +306,7 @@ function enablePainting(customHint) {
 
 function receive({ data }) {
   if (data.epoch !== epoch) return;
+  if (data.type === "replay" || data.operation === "replay") return gallery.receive(data);
   if (data.type === "sample") {
     if (data.requestId === trialId && data.revision === revision && !active) showTrial(data);
     return;
@@ -345,6 +360,7 @@ function receive({ data }) {
         : undefined;
       if (!ready) enablePainting(readyHint);
       canvas.setAttribute("aria-busy", "false");
+      if (pendingView) showGallery(pendingView.play);
     }
     scheduleFrame();
   } else if (data.type === "export" && data.requestId === exportRequest && exportDialog.open) {
@@ -386,6 +402,7 @@ function pointAt(event, bounds) {
 function dab(point) {
   return {
     season: settings.season, tool: settings.tool, diameter: settings.diameter / originalSize,
+    widths: settings.tool === "brush" ? [1] : undefined,
     strength: settings.strength / 100, softness: settings.softness / 100, points: [point],
   };
 }
@@ -456,13 +473,6 @@ function pointCursor(event, bounds) {
   if (!active) queueTrial(event, bounds);
 }
 
-function appendPoint(stroke, point) {
-  const previous = stroke.points.at(-1);
-  if (!previous || Math.hypot(previous[0] - point[0], previous[1] - point[1]) >= 0.45 / originalSize) {
-    stroke.points.push(point);
-  }
-}
-
 canvas.addEventListener("pointerdown", event => {
   if (!ready || active || trialPointer != null || event.button !== 0 || comparePointer || compareKey) return;
   event.preventDefault();
@@ -476,7 +486,8 @@ canvas.addEventListener("pointerdown", event => {
     return;
   }
   const stroke = { id: nextStrokeId++, ...dab(pointAt(event, bounds)) };
-  active = { pointer: event.pointerId, stroke };
+  active = { pointer: event.pointerId, stroke, down: event, startRevision: revision,
+    append: trackNib(stroke, event, originalSize) };
   pointCursor(event, bounds);
   changed();
 });
@@ -489,8 +500,8 @@ document.addEventListener("pointermove", event => {
   pointCursor(event, bounds);
   if (!drawing) return;
   const samples = event.getCoalescedEvents?.() ?? [];
-  for (const sample of samples) appendPoint(active.stroke, pointAt(sample, bounds));
-  appendPoint(active.stroke, pointAt(event, bounds));
+  for (const sample of samples) active.append(pointAt(sample, bounds), sample);
+  active.append(pointAt(event, bounds), event);
   changed();
 });
 
@@ -503,15 +514,33 @@ function endStroke(event, commit) {
   if (active?.pointer !== event.pointerId) return;
   if (!commit || event.pointerType === "touch") hideTool();
   else brush.lift();
+  let openView = false;
   if (commit) {
-    appendPoint(active.stroke, pointAt(event, canvas.getBoundingClientRect()));
-    history().push(active.stroke);
-    status.textContent = brushHint(active.stroke, "可换个时令继续画，或按住看原图。");
+    const bounds = canvas.getBoundingClientRect();
+    active.append(pointAt(event, bounds), event);
+    const { down, stroke } = active;
+    const [x, y] = stroke.points[0];
+    const tolerance = event.pointerType === "touch" ? 10 : 4;
+    const tap = event.timeStamp - down.timeStamp < 350 &&
+      stroke.points.every(([u, v]) => Math.hypot(u - x, v - y) * bounds.width <= tolerance);
+    // Only a matching pair of taps opens the gallery. Restore the state
+    // before the first dab and wait for its frame before taking a snapshot.
+    openView = tap && lastTap && lastTap.stroke === history().at(-1) && lastTap.revision === active.startRevision
+      && stroke.tool === lastTap.stroke.tool && stroke.season === lastTap.stroke.season
+      && lastTap.type === event.pointerType && down.timeStamp - lastTap.time < 350
+      && Math.hypot(down.clientX - lastTap.x, down.clientY - lastTap.y) <= tolerance * 1.5;
+    if (openView) history().pop();
+    else history().push(stroke);
+    lastTap = tap && !openView ? { x: down.clientX, y: down.clientY, type: event.pointerType,
+      time: event.timeStamp, revision: revision + 1, stroke } : null;
+    status.textContent = openView ? brushHint(settings, scene.hint)
+      : brushHint(stroke, "可换个时令继续画，或按住看原图。");
   }
   active = null;
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   if (commit || draftDirty) queueTabSave();
   changed();
+  if (openView) showGallery(false);
 }
 // Edge may report the previous capture release during the next stroke. The
 // pointer lifecycle still ends at pointerup/cancel, including outside canvas.
@@ -613,12 +642,37 @@ function updateSlider(key) {
   const unit = key === "diameter" ? " px" : "%";
   byId(key + "-value").textContent = slider.value + unit;
   slider.setAttribute("aria-valuetext", slider.value + unit);
-  slider.style.setProperty("--fill", (100 * (settings[key] - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) + "%");
 }
 for (const key of sliders) {
   byId(key).addEventListener("input", () => { updateSlider(key); queueTabSave(); });
   updateSlider(key);
 }
+
+function showGallery(play) {
+  pendingView = null;
+  if (!ready || active || document.querySelector("dialog[open]") || (play && !history().length)) return;
+  if (paintedRevision !== revision || busy) {
+    pendingView = { play };
+    return;
+  }
+  lastTap = null;
+  releaseTrialPointer();
+  hideTool();
+  finishReveal?.();
+  finishTurn?.();
+  comparePointer = compareKey = false;
+  setComparing();
+  const target = worker, sequence = epoch;
+  gallery.open(canvas, scene.name, history(), data => target.postMessage({ ...data, mode, epoch: sequence }), play);
+}
+byId("appreciate").addEventListener("click", () => showGallery(false));
+byId("replay").addEventListener("click", () => showGallery(true));
+canvas.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) {
+    event.preventDefault();
+    showGallery(false);
+  }
+});
 
 function sheetDetails() {
   return {

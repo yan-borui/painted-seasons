@@ -3,6 +3,7 @@ import { SEASONS } from "./seasons.js?v=2";
 const SERIF = '"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif';
 const SANS = '"Microsoft YaHei", "PingFang SC", sans-serif';
 const PAPER = "#f6f0df";
+const panelGap = 22;
 
 export function imageSurface(buffer, size, surface = document.createElement("canvas")) {
   if (surface.width !== size) surface.width = size;
@@ -38,14 +39,21 @@ function sheetMargin(format) {
   return format === "quad" ? 60 : 56;
 }
 
+// Derive placement bounds from the mounted sheet, including uploaded pictures.
+export function sheetPanels(canvas, format) {
+  const margin = sheetMargin(format);
+  const count = format === "quad" ? SEASONS.length : 1;
+  const tile = (canvas.width - margin * 2 - panelGap * (count - 1)) / count;
+  return { margin, count, tile, stride: tile + panelGap };
+}
+
 // The visible preview is the export canvas. A worker buffer is needed only
 // until its panel has been drawn, so all four panels can share one surface.
 export function mountSheet(canvas, panels, details, bufferSize, region) {
   const quad = details.format === "quad";
   const tile = quad ? 456 : (bufferSize ?? panels[0].width);
   const margin = sheetMargin(details.format);
-  const gap = 22;
-  canvas.width = margin * 2 + panels.length * tile + (panels.length - 1) * gap;
+  canvas.width = margin * 2 + panels.length * tile + (panels.length - 1) * panelGap;
   canvas.height = margin + tile + (quad ? 169 : 140);
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = PAPER;
@@ -56,7 +64,7 @@ export function mountSheet(canvas, panels, details, bufferSize, region) {
   ctx.imageSmoothingQuality = "high";
   const scratch = bufferSize ? document.createElement("canvas") : null;
   function place(surface, index) {
-    const x = margin + index * (tile + gap);
+    const x = margin + index * (tile + panelGap);
     ctx.drawImage(surface, x, margin, tile, tile);
     ctx.strokeStyle = "#bdb79f";
     ctx.strokeRect(x - 0.5, margin - 0.5, tile + 1, tile + 1);

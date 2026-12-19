@@ -1,7 +1,7 @@
 import {
   activeSeasons, applyStroke, blend, blendDirect, DEFAULT_LEVELS, laplacianPyramid,
   seasonalResiduals, strokeBounds, StrokeMasks, TARGETS,
-} from "./blend.js?v=8";
+} from "./blend.js?v=9";
 import { SEASONS } from "./seasons.js?v=2";
 
 function padded(rect, margin, step, size) {
@@ -63,7 +63,8 @@ function continues(previous, stroke) {
     && previous.tool === stroke.tool && previous.strength === stroke.strength
     && previous.diameter === stroke.diameter && previous.softness === stroke.softness
     && previous.points.length <= stroke.points.length
-    && previous.points.every(([x, y], i) => x === stroke.points[i][0] && y === stroke.points[i][1]);
+    && previous.points.every(([x, y], i) => x === stroke.points[i][0] && y === stroke.points[i][1]
+      && previous.widths?.[i] === stroke.widths?.[i]);
 }
 
 // render() borrows its frame so later pointer updates can reuse it.
@@ -243,7 +244,8 @@ export class SceneRenderer {
         this.renderPatch(weights, mode, affected, pixels, active, alpha);
       }
     }
-    this.preview = { pixels, support, strokeArea, alpha, stroke: { ...active, points: active.points.slice() } };
+    this.preview = { pixels, support, strokeArea, alpha,
+      stroke: { ...active, points: active.points.slice(), widths: active.widths?.slice() } };
     return pixels;
   }
 

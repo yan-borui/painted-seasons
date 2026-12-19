@@ -1,3 +1,5 @@
+import { createInscription } from "./inscription.js?v=1";
+
 const side = 192;
 const letters = value => Array.from(value.replace(/\s/g, "")).slice(0, 4).join("");
 
@@ -84,21 +86,35 @@ export function createSealStudio(canvas, holder, signature) {
   cursor.append(ghost);
   canvas.parentElement.append(cursor);
   const originalLabel = canvas.getAttribute("aria-label");
-  let key, size, patch, draft, timer;
+  const patches = [];
+  const verse = createInscription(canvas, holder, () => {
+    restore();
+    paintMarks();
+  });
+  let key, size, draft, timer;
 
   function caption(showDefaultSeal) {
     canvas.dispatchEvent(new CustomEvent("sealcaption", { detail: { showDefaultSeal } }));
   }
 
-  function restore() {
-    if (patch) ctx.putImageData(patch.pixels, patch.x, patch.y);
-    patch = null;
+  // Only keep the paper under the two marks. Restore in reverse order so an
+  // impression can cross the last character without erasing it when moved.
+  function overlay(image, x, y, width, height) {
+    patches.push({ x, y, pixels: ctx.getImageData(x, y, width, height) });
+    ctx.drawImage(image, x, y, width, height);
   }
 
-  function imprint({ x, y }) {
-    // Preserve only the covered square, including the original paper or ink.
-    patch = { x, y, pixels: ctx.getImageData(x, y, size, size) };
-    ctx.drawImage(face, x, y, size, size);
+  function restore() {
+    while (patches.length) {
+      const { pixels, x, y } = patches.pop();
+      ctx.putImageData(pixels, x, y);
+    }
+  }
+
+  function paintMarks() {
+    verse.paint(overlay);
+    const mark = stamps.get(key);
+    if (!draft && mark) overlay(face, mark.x, mark.y, size, size);
   }
 
   function refreshFace() {
@@ -114,7 +130,7 @@ export function createSealStudio(canvas, holder, signature) {
   function afterCaption() {
     refreshFace();
     if (draft || stamps.has(key)) caption(false);
-    if (!draft && stamps.has(key)) imprint(stamps.get(key));
+    paintMarks();
   }
 
   function showEditor(show) {
@@ -154,6 +170,7 @@ export function createSealStudio(canvas, holder, signature) {
 
   function cancel() {
     if (!timer) {
+      restore();
       draft = null;
       caption(true);
       afterCaption();
@@ -164,7 +181,7 @@ export function createSealStudio(canvas, holder, signature) {
   function apply() {
     if (!draft || timer) return;
     stamps.set(key, { ...draft });
-    imprint(draft);
+    overlay(face, draft.x, draft.y, size, size);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
     cursor.classList.add("pressing");
     timer = setTimeout(finish, 320);
@@ -177,6 +194,7 @@ export function createSealStudio(canvas, holder, signature) {
     draft = { text: letters(signature.value) || "四时", white: true, ...stamps.get(key) };
     input.value = draft.text;
     refreshFace();
+    paintMarks();
     showEditor(true);
     position(draft.x ?? canvas.width - size - 78, draft.y ?? canvas.height - size - 190);
     canvas.focus();
@@ -185,7 +203,7 @@ export function createSealStudio(canvas, holder, signature) {
     restore();
     stamps.delete(key);
     caption(true);
-    refreshFace();
+    afterCaption();
     showEditor(false);
     open.focus({ preventScroll: true });
   });
@@ -246,7 +264,9 @@ export function createSealStudio(canvas, holder, signature) {
 
   function close() {
     clearTimeout(timer);
-    timer = draft = patch = key = null;
+    timer = draft = key = null;
+    patches.length = 0;
+    verse.close();
     cursor.classList.remove("pressing");
     open.disabled = true;
     showEditor(false);
@@ -258,10 +278,11 @@ export function createSealStudio(canvas, holder, signature) {
       key = sceneId + "/" + format;
       size = format === "quad" ? 64 : 56;
       open.disabled = false;
+      verse.mount(key, format);
       showEditor(false);
       afterCaption();
     },
     beforeCaption: restore, afterCaption, close,
-    isPlacing: () => !!draft,
+    isPlacing: () => !!draft || verse.isPlacing(),
   };
 }

@@ -22,7 +22,9 @@ function usableStroke(stroke) {
     && Number.isFinite(stroke.diameter) && stroke.diameter > 0
     && unit(stroke.strength) && unit(stroke.softness)
     && Array.isArray(stroke.points) && stroke.points.length > 0
-    && stroke.points.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
+    && stroke.points.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite))
+    && (stroke.widths === undefined || (Array.isArray(stroke.widths) && stroke.widths.length === stroke.points.length
+      && stroke.widths.every(width => unit(width) && width > 0)));
 }
 
 export function readTabDraft(scenes) {

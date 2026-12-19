@@ -1,0 +1,141 @@
+/* Let the action row follow the width of the mounted painting itself. */
+.canvas-bar { container: action-row / inline-size; }
+.desk-actions { gap: clamp(10px, 3cqi, 26px); }
+@container action-row (max-width: 584px) {
+  #stroke-count { display: none; }
+  .desk-actions { justify-content: space-between; gap: 6px; }
+  .desk-actions button { font-size: .875rem; gap: 4px; }
+  #replay { margin-right: 0; }
+}
+@container action-row (max-width: 462px) {
+  .desk-actions button { min-width: 32px; justify-content: center; }
+  #clear span, #undo span { display: none; }
+}
+@container action-row (max-width: 404px) {
+  .desk-actions { gap: 2px; }
+  .desk-actions button { gap: 3px; }
+  #mode .icon, #compare .icon { display: none; }
+}
+@container action-row (max-width: 337px) {
+  #appreciate .icon, #replay .icon { display: none; }
+  .desk-actions button { font-size: .8125rem; }
+}
+@container action-row (max-width: 282px) {
+  #compare span { display: none; }
+  #compare .icon { display: block; }
+}
+
+html:has(#gallery[open]) { overflow: hidden; }
+#gallery {
+  --air: clamp(44px, 7dvh, 72px);
+  --square: min(92vw, calc(100dvh - 2 * var(--air)), 1150px);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+}
+#gallery[open] {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr var(--square) 1fr;
+  animation: view-enter .32s var(--ease);
+}
+#gallery::backdrop { background: var(--paper); }
+@keyframes view-enter { from { opacity: .35; } }
+.view-head, .view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(92vw, 1400px);
+  gap: 8px;
+  transition: opacity .38s ease;
+}
+#gallery.quiet :is(.view-head, .view-bar):not(:hover, :has(:focus-visible)) { opacity: 0; }
+.view-head h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 clamp(1.15rem, 2.5vw, 1.6rem)/1.3 var(--letter);
+  letter-spacing: .1em;
+}
+#gallery button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-height: 42px;
+  color: var(--ink);
+  font: .9rem/1.3 var(--ui);
+}
+#gallery .close-dialog { width: auto; border-radius: 0; background: none; }
+#gallery button:enabled:hover { color: var(--seal); }
+.view-mount {
+  width: var(--square);
+  padding: clamp(9px, 1.9vmin, 28px);
+  background: var(--slip);
+  outline: 1px solid #a99b6e66;
+  outline-offset: -5px;
+  box-shadow: 0 2px 5px #4c392116, 0 18px 48px #4e402920;
+}
+#view-painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+}
+.view-bar { flex-direction: column; justify-content: center; max-width: 640px; position: relative; }
+#view-status:not(:empty) { position: absolute; bottom: 100%; padding: 6px 10px; background: var(--slip); color: var(--seal); }
+#playback {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: clamp(6px, 2vw, 20px);
+  font-variant-numeric: tabular-nums;
+}
+#play-toggle .icon { width: 17px; height: 17px; }
+#play-toggle path:last-child { stroke-width: 3; }
+#play-toggle[data-playing="true"] path:first-child,
+#play-toggle[data-playing="false"] path:last-child { display: none; }
+#playhead { margin: 0; flex: 1; min-width: 0; height: 36px; cursor: pointer; accent-color: var(--cloth); }
+@media (forced-colors: none) {
+  #playhead {
+    appearance: none;
+    background: linear-gradient(to right, var(--cloth) var(--progress), #a4ae9e var(--progress)) center / 100% 2px no-repeat;
+  }
+  #playhead::-webkit-slider-thumb {
+    appearance: none;
+    width: 11px;
+    height: 15px;
+    border: 1px solid var(--paper);
+    border-radius: 1px 2px;
+    background: var(--seal);
+    transform: rotate(4deg);
+  }
+  #playhead::-moz-range-thumb {
+    width: 10px;
+    height: 14px;
+    border: 1px solid var(--paper);
+    border-radius: 1px 2px;
+    background: var(--seal);
+  }
+}
+#play-rate { min-width: 40px; }
+#play-count { color: var(--muted); white-space: nowrap; font-size: .875rem; }
+@media (max-width: 430px) {
+  #gallery button { font-size: .84rem; gap: 3px; }
+  #play-count { font-size: .8rem; }
+  .view-head { align-self: end; margin-bottom: 12px; }
+  .view-bar { align-self: start; margin-top: 12px; }
+}
+@media (max-height: 535px) {
+  #gallery { --air: 43px; }
+  .view-head, .view-bar { align-self: center; margin: 0; }
+}

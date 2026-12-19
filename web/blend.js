@@ -139,10 +139,33 @@ export function strokeBounds(points, diameter, size, first = 0) {
   };
 }
 
+// The advancing bundle comes to a point. A following segment covers its tip,
+// so an interrupted stroke and a completed one have the same silhouette.
+function nibCoverage(ex, ey, tx, ty, distance2, radius, softness) {
+  if (distance2 >= radius * radius) return 0;
+  const across = ey * tx - ex * ty;
+  const along = ex * tx + ey * ty;
+  const reach = Math.max(Math.sqrt(distance2), Math.abs(across) + along);
+  if (reach >= radius) return 0;
+  const feather = Math.min(radius, Math.max(.6, softness * radius));
+  const u = Math.max(0, 1 - (radius - reach) / feather);
+  let ink = 1 - u * u * (3 - 2 * u);
+  // Split a few bundles at the shoulder. Their paths follow the tangent and
+  // the changing spread, in image coordinates even when working on a crop.
+  if (radius > 7 && Math.abs(across) > .46 * radius) {
+    const slit = Math.min(Math.abs(across - .58 * radius), Math.abs(across + .67 * radius),
+      Math.abs(across - .81 * radius));
+    const gap = Math.min(1.8, radius * .04);
+    ink *= Math.min(1, Math.max(0, slit / gap - .22));
+  }
+  return ink;
+}
+
 // Accumulate distance to a continuous polyline. Taking the maximum within one
 // stroke makes opacity independent of pointer event rate and self-overlaps.
 function rasterizeAlpha(stroke, size, region, alpha, first = 0, changed) {
   const { points, softness, strength } = stroke;
+  const widths = stroke.tool === "brush" ? stroke.widths : undefined;
   const radius = Math.max(0.5, stroke.diameter * size / 2);
   const feather = Math.min(radius, Math.max(0.6, softness * radius));
   const core = radius - feather;
@@ -154,6 +177,11 @@ function rasterizeAlpha(stroke, size, region, alpha, first = 0, changed) {
     const bx = point[0] * size, by = point[1] * size;
     const dx = bx - ax, dy = by - ay;
     const length2 = dx * dx + dy * dy;
+    const length = Math.sqrt(length2);
+    // A stationary dab follows the inclination of the bamboo shaft.
+    const tx = length ? dx / length : -.588, ty = length ? dy / length : .809;
+    const start = widths ? widths[Math.max(0, j - 1)] : 1;
+    const spread = widths ? widths[j] - start : 0;
     const left = Math.max(region.left, Math.floor(Math.min(ax, bx) - radius));
     const right = Math.min(region.right, Math.ceil(Math.max(ax, bx) + radius));
     const top = Math.max(region.top, Math.floor(Math.min(ay, by) - radius));
@@ -166,8 +194,14 @@ function rasterizeAlpha(stroke, size, region, alpha, first = 0, changed) {
         const ex = px - t * dx, ey = py - t * dy;
         const distance2 = ex * ex + ey * ey;
         if (distance2 >= radius * radius) continue;
-        const u = Math.max(0, (Math.sqrt(distance2) - core) / feather);
-        const weight = strength * (1 - u * u * (3 - 2 * u));
+        let weight;
+        if (widths) {
+          const r = Math.max(.5, radius * (start + spread * t));
+          weight = strength * nibCoverage(ex, ey, tx, ty, distance2, r, softness);
+        } else {
+          const u = Math.max(0, (Math.sqrt(distance2) - core) / feather);
+          weight = strength * (1 - u * u * (3 - 2 * u));
+        }
         const i = (y - region.top) * stride + x - region.left;
         const old = alpha[i];
         if (!(weight > old)) continue;

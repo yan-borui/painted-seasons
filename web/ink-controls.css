@@ -1,0 +1,50 @@
+.control input[type="range"], .ink-stroke {
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  margin: 0;
+}
+.ink-stroke { pointer-events: none; }
+.control input[type="range"] { cursor: pointer; }
+.control:focus-within output { color: var(--ink); }
+@media (pointer: coarse) {
+  .control input[type="range"] { height: 44px; }
+}
+
+/* The input keeps native hit testing, focus, arrow keys and range semantics.
+   Fall back to the browser track when the art is unavailable. */
+@media (forced-colors: none) {
+  .ink-stroke + input {
+    position: relative;
+    appearance: none;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    --tuft: var(--ink-nib) center top / 16px 21px no-repeat;
+  }
+  .ink-stroke + input::-webkit-slider-runnable-track {
+    height: 30px;
+    background: transparent;
+  }
+  .ink-stroke + input::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 30px;
+    background: var(--tuft);
+    filter: drop-shadow(0 1px 1px #23231455);
+  }
+  .ink-stroke + input::-moz-range-track,
+  .ink-stroke + input::-moz-range-progress { background: transparent; }
+  .ink-stroke + input::-moz-range-thumb {
+    width: 18px;
+    height: 30px;
+    border: 0;
+    background: var(--tuft);
+    filter: drop-shadow(0 1px 1px #23231455);
+  }
+}
+@media (forced-colors: active) {
+  .ink-stroke { display: none; }
+}

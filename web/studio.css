@@ -47,7 +47,7 @@ button, a { transition: color .16s, background-color .16s, border-color .16s; }
 }
 
 /* The distant ridges are fragments of the same paintings, outside the drawing surface. */
-body::before, body::after {
+:is(body, #gallery)::before, :is(body, #gallery)::after {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -62,7 +62,7 @@ body::before, body::after {
               linear-gradient(to left, #000 8%, #000a 48%, transparent 96%);
   mask-composite: intersect;
 }
-body::before {
+:is(body, #gallery)::before {
   left: 0;
   transform: scaleX(-1);
   opacity: .37;
@@ -70,7 +70,7 @@ body::before {
   background-size: 120% auto;
   background-position: right top;
 }
-body::after {
+:is(body, #gallery)::after {
   right: 0;
   opacity: .36;
   background-image: url("./art/bridge/summer.webp");
@@ -299,7 +299,7 @@ body::after {
 .desk-actions { flex: 1; gap: clamp(14px, 2vw, 32px); }
 .desk-actions button { gap: 7px; min-height: 44px; font-size: .9rem; white-space: nowrap; user-select: none; touch-action: manipulation; }
 .desk-actions .icon { width: 17px; height: 17px; }
-#mode { margin-right: auto; }
+#replay { margin-right: auto; }
 #compare { touch-action: none; }
 .desk-actions button:hover:enabled, .desk-actions button[aria-pressed="true"] { color: var(--seal); }
 #stroke-count {
@@ -455,41 +455,6 @@ body::after {
   font-size: .9375rem;
 }
 .control output { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-input[type="range"] {
-  appearance: none;
-  grid-column: 1/-1;
-  width: 100%;
-  height: 30px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  color: var(--cloth);
-}
-input[type="range"]:active { color: var(--seal); }
-input[type="range"]::-webkit-slider-runnable-track {
-  height: 2px;
-  background: linear-gradient(to right, currentColor var(--fill), var(--line) var(--fill));
-}
-input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 15px;
-  height: 15px;
-  margin-top: -6.5px;
-  border: 2px solid var(--paper);
-  border-radius: 50%;
-  background: currentColor;
-  outline: 1px solid currentColor;
-}
-input[type="range"]::-moz-range-track { height: 2px; background: var(--line); }
-input[type="range"]::-moz-range-progress { height: 2px; background: currentColor; }
-input[type="range"]::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--paper);
-  border-radius: 50%;
-  background: currentColor;
-  outline: 1px solid currentColor;
-}
 
 dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 0 16px 70px #1c332b40; overscroll-behavior: contain; }
 dialog::backdrop { background: #1728219c; }
@@ -636,8 +601,8 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 8px; font-weig
   .primary-button { padding-inline: 16px; }
   .canvas-bar { padding-inline: 3px; }
   .desk-actions { justify-content: space-between; }
-  #mode { margin-right: 0; }
-  body::after, body::before { opacity: .2; }
+  #replay { margin-right: 0; }
+  :is(body, #gallery)::after, :is(body, #gallery)::before { opacity: .2; }
 }
 @media (max-width: 620px) {
   :root { --gutter: 16px; --mast: 62px; }
@@ -666,7 +631,6 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 8px; font-weig
   .guidance { min-height: 0; margin-top: 9px; font-size: .875rem; }
   .brush-section { margin-top: 17px; padding-top: 18px; border-top: 1px solid var(--line); }
   .control { margin-top: 13px; }
-  input[type="range"] { height: 34px; }
   .export-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
   .preview-mat { min-height: 0; padding: 12px; }
   #print-preview { max-height: 30svh; }
@@ -706,5 +670,4 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 8px; font-weig
 }
 @media (forced-colors: active) {
   button[aria-pressed="true"], .format-switch label:has(:checked) { outline: 2px solid Highlight; }
-  input[type="range"] { appearance: auto; }
 }
