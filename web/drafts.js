@@ -46,10 +46,13 @@ export function readTabDraft(scenes) {
 }
 
 export function writeTabDraft(drafts, scene, mode, settings, signature) {
-  // The in-memory render previews never enter storage. One replacement keeps all scenes and captions together.
-  const saved = Object.fromEntries(Array.from(drafts, ([id, { strokes, titles }]) => [id, { strokes, titles }]));
+  // The in-memory render previews and transient custom images never enter storage.
+  const saved = Object.fromEntries(
+    Array.from(drafts).filter(([id]) => id !== "custom").map(([id, { strokes, titles }]) => [id, { strokes, titles }]),
+  );
+  const savedScene = scene === "custom" ? undefined : scene;
   try {
-    sessionStorage.setItem(key, JSON.stringify({ version: 1, drafts: saved, scene, mode, settings, signature }));
+    sessionStorage.setItem(key, JSON.stringify({ version: 1, drafts: saved, scene: savedScene, mode, settings, signature }));
     return true;
   } catch {
     return false;

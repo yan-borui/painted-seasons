@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#243e50">
   <title>画中四时 · 山水换季画室</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./studio.css?v=5">
+  <link rel="stylesheet" href="./studio.css?v=7">
 </head>
 <body>
   <header class="masthead">
@@ -28,6 +28,8 @@
         <div class="album-index">
           <h2 id="index-heading">选景</h2>
           <div id="scenes" class="scene-list" role="group" aria-labelledby="index-heading"></div>
+          <button id="upload-trigger" class="upload-button" type="button" title="上传任意山水画或风景照，浏览器实时合成四季底图">上传图片</button>
+          <input id="custom-upload" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
         </div>
         <div class="mount">
           <div id="picture" class="picture">
@@ -35,6 +37,19 @@
             <canvas id="painting" width="768" height="768" aria-label="山水画布，用鼠标、触笔或手指在画中拖动以换季" tabindex="0"></canvas>
             <span id="cursor" class="brush-cursor" aria-hidden="true" hidden></span>
             <span class="original-note" aria-hidden="true">夏景原画</span>
+            <div id="ai-overlay" class="ai-overlay" role="status" aria-live="polite" hidden>
+              <div class="ai-overlay-card">
+                <span class="ai-spinner" aria-hidden="true"></span>
+                <strong id="ai-overlay-title">正在用本地 AI 生成四季底图…</strong>
+                <p id="ai-overlay-msg">正在准备模型与刚性掩码…</p>
+                <div class="ai-progress-track" aria-hidden="true"><div id="ai-progress-bar" class="ai-progress-bar"></div></div>
+                <p id="ai-overlay-meta" class="ai-overlay-meta">已等待 00:00 · 16G Mac 约需 2–4 分钟，独显约 10 秒</p>
+                <div class="ai-overlay-actions">
+                  <button id="ai-fallback-fast" type="button">改用前端极速（&lt;1秒）</button>
+                  <button id="ai-cancel" type="button">取消</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="canvas-bar">
@@ -56,6 +71,17 @@
           <span id="status" role="status">正在展开江南溪桥…</span>
           <button id="retry" class="text-button" type="button" hidden>重新载入</button>
           <div id="draft-warning" role="status" hidden>此标签页暂时无法保存最新画稿，刷新前请先导出作品。</div>
+        </div>
+        <div class="engine-box" aria-label="自选图片合成引擎">
+          <div class="engine-head">
+            <span>自选图引擎</span>
+            <span id="ai-badge" class="ai-badge">检测本地 AI 中…</span>
+          </div>
+          <div class="tool-switch engine-switch" role="group" aria-label="选择四季合成方式">
+            <button data-engine="fast" type="button" aria-pressed="true" title="浏览器本地传统算法 v2，毫秒级离线可用">前端极速</button>
+            <button data-engine="ai" type="button" aria-pressed="false" title="本地 FLUX.2-klein-4B + 几何轨迹锚定，支持融雪与水墨">AI 精细</button>
+          </div>
+          <p id="ai-hint" class="engine-hint" hidden></p>
         </div>
       </section>
       <section class="brush-section" aria-labelledby="brush-heading">
@@ -128,7 +154,7 @@
       </section>
     </main>
   </template>
-  <script data-src="./studio.js?v=24">
+  <script data-src="./studio.js?v=26">
     if (location.protocol === "file:") {
       document.querySelector(".header-actions").hidden = true;
       document.querySelector(".workbench").replaceWith(document.getElementById("local-entry").content);
