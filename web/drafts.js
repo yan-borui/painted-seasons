@@ -1,6 +1,16 @@
 import { SEASONS } from "./seasons.js?v=2";
 
 const key = "painted-seasons:draft:" + new URL(".", import.meta.url).pathname;
+const uploadKey = key + ":image";
+
+export function saveUploadedImage(image) {
+  try {
+    sessionStorage.setItem(uploadKey, JSON.stringify(image));
+    return true;
+  } catch {
+    return false;
+  }
+}
 const seasons = new Set(SEASONS.map(season => season.id));
 
 function unit(value) {
@@ -24,8 +34,15 @@ export function readTabDraft(scenes) {
   }
   if (saved?.version !== 1 || !saved.drafts || typeof saved.drafts !== "object") return null;
   const drafts = new Map();
+  let image = null;
+  if (saved.imageId) {
+    try {
+      const asset = JSON.parse(sessionStorage.getItem(uploadKey));
+      if (asset?.id === saved.imageId) image = asset;
+    } catch { /* Built-in drafts can still be restored. */ }
+  }
   let nextStrokeId = 1;
-  for (const { id } of scenes) {
+  for (const { id } of image ? [...scenes, { id: "custom" }] : scenes) {
     const draft = saved.drafts[id];
     if (!Array.isArray(draft?.strokes) || !draft.strokes.every(usableStroke)) continue;
     // Every worker is new after a reload. Give restored and subsequent strokes distinct identities.
@@ -38,21 +55,20 @@ export function readTabDraft(scenes) {
   }
   const settings = saved.settings ?? {};
   return {
-    drafts, nextStrokeId, scene: saved.scene, mode: saved.mode === "direct" ? "direct" : "pyramid",
+    drafts, nextStrokeId, image, scene: saved.scene, mode: saved.mode === "direct" ? "direct" : "pyramid",
     season: seasons.has(settings.season) ? settings.season : "autumn",
     tool: settings.tool === "eraser" ? "eraser" : "brush", settings,
     signature: typeof saved.signature === "string" ? saved.signature : "",
   };
 }
 
-export function writeTabDraft(drafts, scene, mode, settings, signature) {
-  // The in-memory render previews and transient custom images never enter storage.
+export function writeTabDraft(drafts, scene, mode, settings, signature, imageId) {
+  // Store strokes separately so brush edits never rewrite the image.
   const saved = Object.fromEntries(
-    Array.from(drafts).filter(([id]) => id !== "custom").map(([id, { strokes, titles }]) => [id, { strokes, titles }]),
+    Array.from(drafts, ([id, { strokes, titles }]) => [id, { strokes, titles }]),
   );
-  const savedScene = scene === "custom" ? undefined : scene;
   try {
-    sessionStorage.setItem(key, JSON.stringify({ version: 1, drafts: saved, scene: savedScene, mode, settings, signature }));
+    sessionStorage.setItem(key, JSON.stringify({ version: 1, drafts: saved, scene, imageId, mode, settings, signature }));
     return true;
   } catch {
     return false;

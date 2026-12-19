@@ -123,17 +123,36 @@ export class SceneRenderer {
       offsetX: rect.left - material.rect.left, offsetY: rect.top - material.rect.top }, weights, undefined, seasons);
   }
 
-  renderPatch(weights, mode, area, pixels, active, savedAlpha) {
+  renderLocal(weights, mode, area, active, savedAlpha) {
     // Only the requested output is copied. The surrounding input supplies
     // all samples needed for both the mask and the image pyramids.
     const input = mode === "direct" ? area : padded(area, this.filterRadius, this.coarseStep, this.size);
-    const whole = contains(input, this.bounds);
-    if (whole && !active) return this.renderArea(weights, mode, this.bounds);
+    if (contains(input, this.bounds) && !active) {
+      return { rendered: this.renderArea(weights, mode, this.bounds), input };
+    }
     const local = Object.fromEntries(Object.entries(weights).map(([id, plane]) => [
       id, crop(plane, this.size, input, 1),
     ]));
     if (active) applyStroke(local, active, this.size, input, savedAlpha);
-    const rendered = this.renderArea(local, mode, input);
+    return { rendered: this.renderArea(local, mode, input), input };
+  }
+
+  // Sample a single dab against private copies of the current mask planes.
+  // Do not touch the worker's active stroke, undo state or displayed frame.
+  sample(stroke, mode) {
+    const bounds = strokeBounds(stroke.points, stroke.diameter, this.size);
+    const region = padded(bounds, mode === "direct" ? 0 : this.filterRadius, 1, this.size);
+    const { rendered, input } = this.renderLocal(this.masks.masks, mode, region, stroke);
+    const local = {
+      left: region.left - input.left, right: region.right - input.left,
+      top: region.top - input.top, bottom: region.bottom - input.top,
+    };
+    return { frames: [crop(rendered, input.right - input.left, local, 4)], region };
+  }
+
+  renderPatch(weights, mode, area, pixels, active, savedAlpha) {
+    const { rendered, input } = this.renderLocal(weights, mode, area, active, savedAlpha);
+    if (contains(input, this.bounds) && !active) return rendered;
     const width = input.right - input.left;
     const row = (area.right - area.left) * 4;
     const output = pixels ?? this.images.summer.slice();

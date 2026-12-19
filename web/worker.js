@@ -1,4 +1,4 @@
-import { SceneRenderer } from "./preview.js?v=14";
+import { SceneRenderer } from "./preview.js?v=15";
 import { SEASONS, artUrl } from "./seasons.js?v=2";
 import { synthesizeSeasons } from "./synthesize.js?v=1";
 
@@ -136,7 +136,9 @@ self.onmessage = async ({ data }) => {
     }
     if (sequence !== epoch || !scene) return;
     let result;
-    if (type === "frame" && typeof scene.frame === "function") {
+    if (type === "sample") {
+      result = scene.sample(data.active, data.mode);
+    } else if (type === "frame" && typeof scene.frame === "function") {
       result = scene.frame(data.strokes, data.active, data.mode, data.acceptsFrameRegion === true);
     } else if (data.format === "quad") {
       result = scene.quadSheet(data.strokes, data.mode, data.acceptsQuadRegion === true);

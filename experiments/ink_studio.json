@@ -1,0 +1,696 @@
+{
+  "private_commit_mib": {
+    "initial_after_units": 720.7,
+    "painted": 895.8,
+    "after_export": 871.0,
+    "scene_cycle_1": 863.0,
+    "scene_cycle_2": 857.9
+  },
+  "units": {
+    "empty": true,
+    "different": true,
+    "lowStrength": true,
+    "range": true,
+    "erased": true
+  },
+  "low_strength_response": {
+    "strength": 0.05,
+    "channels": 30087,
+    "maxError": 0.5,
+    "tolerance": 0.526
+  },
+  "held_vs_settled": [
+    {
+      "stroke": 1,
+      "whole": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "far_corner": {
+        "pixels": 65536,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    },
+    {
+      "stroke": 2,
+      "whole": {
+        "pixels": 589824,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      },
+      "far_corner": {
+        "pixels": 65536,
+        "changed": 0,
+        "max_channel_error": 0,
+        "rgb_rmse": 0.0
+      }
+    }
+  ],
+  "event_to_canvas_ms": [
+    {
+      "stroke": 1,
+      "phase": "held",
+      "since_start_ms": 81,
+      "since_latest_ms": 72
+    },
+    {
+      "stroke": 1,
+      "phase": "settled",
+      "since_start_ms": 17.399999976158142,
+      "since_latest_ms": 17.399999976158142
+    },
+    {
+      "stroke": 2,
+      "phase": "held",
+      "since_start_ms": 101.40000003576279,
+      "since_latest_ms": 89
+    },
+    {
+      "stroke": 2,
+      "phase": "settled",
+      "since_start_ms": 5,
+      "since_latest_ms": 5
+    }
+  ],
+  "frame_transfers": [
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 1,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.800000011920929
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 2,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.5999999642372131
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 3,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.600000023841858
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 2.599999964237213
+    },
+    {
+      "strokes": 0,
+      "active_points": 2,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 2,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 294,
+        "bottom": 321
+      },
+      "bytes": 43788,
+      "roundtrip_ms": 69.60000002384186
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 3,
+      "size": 768,
+      "region": null,
+      "bytes": 0,
+      "roundtrip_ms": 4.300000011920929
+    },
+    {
+      "strokes": 1,
+      "active_points": 1,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 4,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 232,
+        "right": 375,
+        "bottom": 375
+      },
+      "bytes": 85228,
+      "roundtrip_ms": 77.39999997615814
+    },
+    {
+      "strokes": 1,
+      "active_points": 2,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 5,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 232,
+        "right": 409,
+        "bottom": 375
+      },
+      "bytes": 104676,
+      "roundtrip_ms": 22.30000001192093
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 6,
+      "size": 768,
+      "region": null,
+      "bytes": 0,
+      "roundtrip_ms": 1.100000023841858
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "direct",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 7,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 409,
+        "bottom": 375
+      },
+      "bytes": 136136,
+      "roundtrip_ms": 6.599999964237213
+    },
+    {
+      "strokes": 2,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 8,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 409,
+        "bottom": 375
+      },
+      "bytes": 136136,
+      "roundtrip_ms": 9.100000023841858
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 4,
+      "revision": 9,
+      "size": 768,
+      "region": {
+        "left": 226,
+        "top": 226,
+        "right": 469,
+        "bottom": 435
+      },
+      "bytes": 203148,
+      "roundtrip_ms": 57.200000047683716
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 5,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 0.8999999761581421
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 6,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 0.800000011920929
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 7,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 65.20000004768372
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 8,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "pavilion",
+      "epoch": 9,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.0999999642372131
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 10,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 60.60000002384186
+    },
+    {
+      "strokes": 0,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "temple",
+      "epoch": 11,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 1.199999988079071
+    },
+    {
+      "strokes": 1,
+      "active_points": 0,
+      "mode": "pyramid",
+      "scene": "bridge",
+      "epoch": 12,
+      "revision": 0,
+      "size": 768,
+      "region": null,
+      "bytes": 2359296,
+      "roundtrip_ms": 34.40000003576279
+    }
+  ],
+  "scenes": [
+    "bridge",
+    "temple",
+    "pavilion"
+  ],
+  "strokes": 2,
+  "undo": 1,
+  "mode_roundtrip": true,
+  "downloads": {
+    "single": [
+      880,
+      964
+    ],
+    "quad": [
+      2010,
+      685
+    ]
+  },
+  "export_transfers": [
+    {
+      "request": 1,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 2,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 294,
+        "bottom": 320
+      },
+      "bytes": [
+        43296,
+        2359296,
+        43296,
+        43296
+      ]
+    },
+    {
+      "request": 4,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 5,
+      "size": 768,
+      "region": {
+        "left": 171,
+        "top": 232,
+        "right": 294,
+        "bottom": 320
+      },
+      "bytes": [
+        43296,
+        2359296,
+        43296,
+        43296
+      ]
+    },
+    {
+      "request": 7,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    },
+    {
+      "request": 10,
+      "size": 768,
+      "region": null,
+      "bytes": [
+        2359296
+      ]
+    }
+  ],
+  "sheet_titles": {
+    "temple_quad": "\u5c71\u4e2d\u56db\u65f6",
+    "single": "\u6eaa\u6865\u79cb\u610f",
+    "quad": "\u4e00\u6eaa\u56db\u65f6"
+  },
+  "narrow_previews": {
+    "single": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          231.125,
+          253.1875
+        ],
+        "origin": [
+          71.9375,
+          128.859375
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          116.859375,
+          305,
+          277
+        ],
+        "download_visible": true
+      },
+      "detail": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          880,
+          964
+        ],
+        "origin": [
+          19,
+          73
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          19,
+          73,
+          322,
+          740
+        ],
+        "download_visible": false
+      },
+      "restored": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          880,
+          964
+        ],
+        "display": [
+          231.125,
+          253.1875
+        ],
+        "origin": [
+          71.9375,
+          128.859375
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          116.859375,
+          305,
+          277
+        ],
+        "download_visible": true
+      }
+    },
+    "quad": {
+      "overview": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          280.953125,
+          95.75
+        ],
+        "origin": [
+          47.015625,
+          196.03125
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          184.03125,
+          305,
+          120
+        ],
+        "download_visible": true
+      },
+      "target_png_xy": [
+        1722,
+        288
+      ],
+      "detail": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          2010,
+          685
+        ],
+        "origin": [
+          -1529,
+          73
+        ],
+        "scroll": [
+          1548,
+          0
+        ],
+        "visible_area": [
+          19,
+          73,
+          337,
+          740
+        ],
+        "download_visible": false
+      },
+      "restored": {
+        "viewport": [
+          390,
+          844
+        ],
+        "native": [
+          2010,
+          685
+        ],
+        "display": [
+          280.953125,
+          95.75
+        ],
+        "origin": [
+          47.015625,
+          196.03125
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "visible_area": [
+          35,
+          184.03125,
+          305,
+          120
+        ],
+        "download_visible": true
+      }
+    }
+  },
+  "closed_sheet_size": [
+    0,
+    0
+  ],
+  "errors": [],
+  "original_shortcut": {
+    "screen_clip_css_px": {
+      "x": 467,
+      "y": 359,
+      "width": 80,
+      "height": 64,
+      "scale": 1
+    },
+    "after_pointer_undo": {
+      "strokes": "1 \u7b14",
+      "focus": "painting",
+      "original": false
+    },
+    "held": {
+      "strokes": "1 \u7b14",
+      "focus": "painting",
+      "original": true
+    },
+    "released": {
+      "strokes": "1 \u7b14",
+      "focus": "painting",
+      "original": false
+    },
+    "painted_vs_summer": {
+      "pixels": 5120,
+      "changed": 5107,
+      "max_channel_error": 112,
+      "rgb_rmse": 27.033924482336385
+    },
+    "held_vs_summer": {
+      "pixels": 5120,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0.0
+    },
+    "released_vs_painted": {
+      "pixels": 5120,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0.0
+    },
+    "remaining_stroke_vs_reference": {
+      "pixels": 589824,
+      "changed": 0,
+      "max_channel_error": 0,
+      "rgb_rmse": 0.0
+    },
+    "keyboard": {
+      "tab_focus": "mode",
+      "held": {
+        "strokes": "1 \u7b14",
+        "focus": "mode",
+        "original": false
+      },
+      "before": "\u591a\u5c3a\u5ea6\u878d\u5408",
+      "after": "\u76f4\u63a5\u8986\u76d6"
+    },
+    "checks": {
+      "painted_sample": true,
+      "held_original": true,
+      "retained_stroke": true,
+      "released_painting": true,
+      "keyboard_activation": true
+    }
+  },
+  "browser": "Edg/159.0.4402.55"
+}

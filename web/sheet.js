@@ -87,7 +87,7 @@ export function mountSheet(canvas, panels, details, bufferSize, region) {
   writeSheetCaption(canvas, details);
 }
 
-export function writeSheetCaption(canvas, { scene, title, signature, format }) {
+export function writeSheetCaption(canvas, { scene, title, signature, format }, showDefaultSeal = true) {
   const ctx = canvas.getContext("2d");
   const margin = sheetMargin(format);
   // Leave the painting, season labels and outer frame intact on every edit.
@@ -124,7 +124,7 @@ export function writeSheetCaption(canvas, { scene, title, signature, format }) {
   }
   inkText(ctx, title, margin, titleY, titleSpace, 40);
   inkText(ctx, signature, signatureX, signatureY, signatureSpace, 27, "right");
-  imprint(ctx, canvas.width - margin - 32, signatureY - 26);
+  if (showDefaultSeal) imprint(ctx, canvas.width - margin - 32, signatureY - 26);
   ctx.font = `16px ${SANS}`;
   ctx.textAlign = "left";
   ctx.fillStyle = "#687364";

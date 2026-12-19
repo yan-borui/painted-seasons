@@ -1,0 +1,59 @@
+#seal-tools { font-size: .9rem; }
+.seal-row, #seal-open, .seal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.seal-row { justify-content: space-between; }
+#seal-open { min-height: 40px; color: var(--seal); gap: 9px; }
+#seal-open:hover { text-decoration: underline; text-underline-offset: .25em; }
+#seal-open canvas { width: 34px; height: 34px; }
+#seal-clear { min-height: 40px; }
+#seal-editor { margin-top: 14px; }
+#seal-editor p {
+  margin-block: 16px;
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+#seal-editor [aria-pressed="true"], #seal-apply { background-color: var(--seal); }
+#seal-apply:hover { background-color: #862d20; }
+#seal-cancel { min-height: 44px; padding-inline: 12px; }
+#seal-apply { flex: 1; }
+.placing-seal .export-controls > :not(#seal-tools), .placing-seal #preview-scale { display: none; }
+.placing-seal .export-controls { align-self: center; }
+.placing-seal .close-dialog { margin-inline-start: auto; }
+#export-dialog.placing-seal #print-preview { cursor: none !important; touch-action: none; }
+#export-dialog.placing-seal #print-preview:focus-visible { outline-color: var(--slip); }
+
+/* Keep the impression at the actual output scale. Only the stone lifts. */
+.seal-cursor {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.seal-cursor canvas { display: block; width: 100%; height: auto; opacity: .78; }
+.seal-cursor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 10px);
+  width: clamp(42px, 6vw, 58px);
+  aspect-ratio: 3/4;
+  background: url("./art/seal-stone.svg") center / contain no-repeat;
+  transform: translateX(-50%);
+  filter: drop-shadow(2px 5px 4px #1e1d1855);
+}
+.seal-cursor.pressing canvas { visibility: hidden; }
+.seal-cursor.pressing::after { animation: press-seal .32s ease-out forwards; }
+@keyframes press-seal {
+  0% { transform: translateX(-50%); }
+  30%, 48% { transform: translate(-50%, 21px) scale(.96); opacity: 1; }
+  100% { transform: translate(-50%, -10px); opacity: 0; }
+}
+@media (max-width: 620px) {
+  #export-dialog.placing-seal #print-preview { max-height: 39svh; }
+  #seal-editor { margin-top: 8px; }
+  #seal-editor p { margin-block: 10px; }
+  #seal-tools + #download { margin-top: 10px; }
+}

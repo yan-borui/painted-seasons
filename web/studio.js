@@ -1,12 +1,26 @@
 import { artUrl, SEASONS } from "./seasons.js?v=2";
-import { mountSheet, writeSheetCaption } from "./sheet.js?v=5";
-import { readTabDraft, writeTabDraft } from "./drafts.js?v=2";
+import { bindInkPreview, revealLandscape } from "./wash.js?v=1";
+import { mountSheet, writeSheetCaption } from "./sheet.js?v=6";
+import { createSealStudio } from "./seal.js?v=1";
+import { createBrush, dipBrush } from "./brush.js?v=1";
+import { turnLeaf, mountScroll } from "./folio.js?v=1";
+import { readTabDraft, writeTabDraft, saveUploadedImage } from "./drafts.js?v=3";
 
 const byId = id => document.getElementById(id);
 const canvas = byId("painting");
 const ctx = canvas.getContext("2d");
 const picture = byId("picture");
 const cursor = byId("cursor");
+const brush = createBrush(cursor);
+const pigments = { spring: "#df7e88", summer: "#42785d", autumn: "#c54a22", winter: "#e3eff5" };
+const trial = byId("trial");
+const trialToggle = byId("trial-toggle");
+const touchOnly = matchMedia("(hover: none) and (pointer: coarse)").matches;
+let trialTimer, trialId = 0, trialPointer = null;
+if (touchOnly) {
+  trialToggle.textContent = "按住试色";
+  trialToggle.setAttribute("aria-checked", "false");
+}
 const status = byId("status");
 const exportDialog = byId("export-dialog");
 const printCanvas = byId("print-preview");
@@ -15,6 +29,8 @@ const previewScale = byId("preview-scale");
 const inscription = byId("inscription");
 const titleHint = inscription.placeholder;
 const tip = byId("format-hint");
+const seals = createSealStudio(printCanvas, byId("seal-tools"), byId("signature"));
+let finishScroll;
 const PROTOCOL = 3;
 let worker, mode = "pyramid";
 let drafts = new Map();
@@ -37,7 +53,8 @@ const history = () => currentDraft().strokes;
 function flushTabDraft() {
   clearTimeout(saveTimer);
   if (!draftDirty || !scene) return;
-  const saved = writeTabDraft(drafts, scene.id, mode, settings, byId("signature").value);
+  const saved = writeTabDraft(drafts, scene.id, mode, settings, byId("signature").value, customScene?.imageId)
+    && (!customScene || !!customScene.imageId);
   draftDirty = !saved;
   byId("draft-warning")?.toggleAttribute("hidden", saved);
 }
@@ -66,13 +83,35 @@ function choiceButton(parent, id, title) {
   return button;
 }
 
+function sceneButton(item) {
+  const button = choiceButton(byId("scenes"), item.id, item.custom ? "自选画作" : item.name);
+  const frame = document.createElement("span");
+  frame.className = "scene-art";
+  const image = new Image();
+  image.alt = "";
+  image.draggable = false;
+  image.src = item.custom ? item.originalUrl : artUrl(item.id, "summer");
+  frame.append(image);
+  button.prepend(frame);
+  bindInkPreview(button, image);
+  return button;
+}
+
 function updatePressed(container, id) {
   for (const button of container.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === id));
   }
 }
 
+function loadBrush() {
+  brush.set(pigments[settings.season], settings.diameter, settings.strength);
+}
+
 function updateTools() {
+  clearTrial();
+  loadBrush();
+  if (settings.tool === "eraser") brush.hide();
+  cursor.classList.toggle("eraser", settings.tool === "eraser");
   for (const button of document.querySelectorAll("[data-tool]")) {
     button.setAttribute("aria-pressed", String(button.dataset.tool === settings.tool));
   }
@@ -87,9 +126,9 @@ function brushHint(brush, fallback) {
 
 function setComparing() {
   const show = ready && (comparePointer || compareKey);
+  if (show) clearTrial();
   picture.classList.toggle("comparing", show);
   byId("compare").setAttribute("aria-pressed", String(show));
-  if (show) cursor.hidden = true;
 }
 
 function updateButtons() {
@@ -128,7 +167,17 @@ function displaySavedPainting() {
   return matches;
 }
 
+let finishReveal, finishTurn;
 function chooseScene(next) {
+  finishReveal?.();
+  finishTurn?.();
+  clearTrial();
+  releaseTrialPointer();
+  brush.hide();
+  if (scene && next.id !== scene.id && ready) {
+    const index = item => item.custom ? scenes.length : scenes.indexOf(item);
+    finishTurn = turnLeaf(picture, canvas, byId("original"), index(next) > index(scene) ? 1 : -1);
+  }
   rememberPainting();
   epoch++;
   scene = next;
@@ -146,6 +195,10 @@ function chooseScene(next) {
   byId("original").src = next.custom ? next.originalUrl : artUrl(scene.id, "summer");
   byId("original").alt = scene.name + (next.custom ? "原图" : "夏景原画");
   byId("scene-name").textContent = scene.name;
+  if (epoch === 1 && !next.custom && !history().length) {
+    finishReveal = revealLandscape(picture, byId("original"));
+  }
+  document.querySelector(".original-note").textContent = next.custom ? "上传原图" : "夏景原画";
   byId("titles").replaceChildren(...Object.values(scene.titles ?? {}).map(title => new Option(title)));
   revision = 0;
   lastSent = -1;
@@ -165,7 +218,7 @@ function chooseScene(next) {
   }
   updateButtons();
   worker?.terminate();
-  worker = new Worker(new URL("./worker.js?v=16", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./worker.js?v=18", import.meta.url), { type: "module" });
   worker.onmessage = receive;
   worker.onerror = () => showFailure("画笔未能启动，请强制刷新页面（Ctrl+F5）。");
   if (next.custom) {
@@ -202,6 +255,7 @@ function scheduleFrame() {
 }
 
 function changed() {
+  clearTrial();
   revision++;
   canvas.setAttribute("aria-busy", "true");
   scheduleFrame();
@@ -209,6 +263,9 @@ function changed() {
 }
 
 function showFailure(message) {
+  clearTrial();
+  releaseTrialPointer();
+  brush.hide();
   ready = busy = false;
   canvas.setAttribute("aria-busy", "false");
   active = null;
@@ -235,7 +292,19 @@ function enablePainting(customHint) {
 
 function receive({ data }) {
   if (data.epoch !== epoch) return;
+  if (data.type === "sample") {
+    if (data.requestId === trialId && data.revision === revision && !active) showTrial(data);
+    return;
+  }
   if (data.type === "error") {
+    if (data.operation === "sample") {
+      if (data.requestId === trialId) {
+        clearTrial();
+        trialToggle.setAttribute("aria-checked", "false");
+        status.textContent = "试色暂时不可用，仍可正常落笔。";
+      }
+      return;
+    }
     if (data.operation === "export") {
       if (data.requestId === exportRequest) byId("export-state").textContent = data.message;
     } else showFailure(data.message);
@@ -288,9 +357,11 @@ function receive({ data }) {
       }
     }
     mountSheet(printCanvas, data.buffers, sheetDetails(), data.size, data.region);
+    seals.afterMount(scene.custom ? scene.sealId : scene.id, exportFormat);
     byId("export-state").textContent = "";
     byId("download").disabled = false;
     if (previewScale) previewScale.disabled = false;
+    finishScroll = mountScroll(printCanvas);
   }
 }
 const scratchCanvas = document.createElement("canvas");
@@ -312,16 +383,77 @@ function pointAt(event, bounds) {
   return [(event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height];
 }
 
+function dab(point) {
+  return {
+    season: settings.season, tool: settings.tool, diameter: settings.diameter / originalSize,
+    strength: settings.strength / 100, softness: settings.softness / 100, points: [point],
+  };
+}
+
+// An idle pointer gets one worker-rendered patch on a separate, disposable layer.
+function clearTrial() {
+  clearTimeout(trialTimer);
+  trialId++;
+  trial.hidden = true;
+}
+
+function queueTrial(event, bounds) {
+  clearTrial();
+  if (trialToggle.getAttribute("aria-checked") !== "true" || compareKey || comparePointer) return;
+  if (trialPointer == null && (touchOnly || event.pointerType === "touch" || event.buttons)) return;
+  const point = pointAt(event, bounds);
+  const requestId = trialId;
+  trialTimer = setTimeout(() => {
+    if (!ready || active || busy || paintedRevision !== revision || cursor.hidden || document.querySelector("dialog[open]")) return;
+    worker.postMessage({ type: "sample", requestId, mode, epoch, revision, active: dab(point) });
+  }, trialPointer == null ? 240 : 55);
+}
+
+function showTrial({ buffers, size, region }) {
+  const { left, top, right, bottom } = region;
+  trial.width = right - left;
+  trial.height = bottom - top;
+  trial.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(buffers[0]), trial.width, trial.height), 0, 0);
+  const percent = px => (100 * px / size) + "%";
+  Object.assign(trial.style, { left: percent(left), top: percent(top), width: percent(trial.width), height: percent(trial.height) });
+  trial.hidden = false;
+}
+
+function releaseTrialPointer() {
+  if (trialPointer == null) return;
+  if (canvas.hasPointerCapture(trialPointer)) canvas.releasePointerCapture(trialPointer);
+  trialPointer = null;
+  trialToggle.setAttribute("aria-checked", "false");
+  hideTool();
+}
+
+trialToggle.addEventListener("click", () => {
+  clearTrial();
+  const enabled = trialToggle.getAttribute("aria-checked") !== "true";
+  trialToggle.setAttribute("aria-checked", String(enabled));
+  if (touchOnly && ready) status.textContent = enabled ? "按住画面试色，松手后恢复作画。" : brushHint(settings, scene.hint);
+});
+
+function hideTool() {
+  clearTrial();
+  brush.hide();
+  cursor.hidden = true;
+}
+
 function pointCursor(event, bounds) {
-  if (event.pointerType === "touch" || !ready || comparePointer || compareKey) {
-    cursor.hidden = true;
+  const x = event.clientX - bounds.left;
+  const y = event.clientY - bounds.top;
+  if (!ready || (event.pointerType === "touch" && !active && trialPointer == null)
+      || x < 0 || x > bounds.width || y < 0 || y > bounds.height) {
+    hideTool();
     return;
   }
-  const diameter = settings.diameter * bounds.width / originalSize;
-  cursor.style.width = cursor.style.height = diameter + "px";
-  cursor.style.left = event.clientX - bounds.left + "px";
-  cursor.style.top = event.clientY - bounds.top + "px";
+  const diameter = active?.stroke.diameter ?? settings.diameter / originalSize;
+  cursor.style.setProperty("--diameter", diameter * bounds.width + "px");
+  cursor.style.setProperty("--point", `translate(${x}px, ${y}px)`);
   cursor.hidden = false;
+  brush.move(event, Boolean(active));
+  if (!active) queueTrial(event, bounds);
 }
 
 function appendPoint(stroke, point) {
@@ -332,24 +464,27 @@ function appendPoint(stroke, point) {
 }
 
 canvas.addEventListener("pointerdown", event => {
-  if (!ready || active || event.button !== 0 || comparePointer || compareKey) return;
+  if (!ready || active || trialPointer != null || event.button !== 0 || comparePointer || compareKey) return;
   event.preventDefault();
+  clearTrial();
   canvas.focus({ preventScroll: true });
   canvas.setPointerCapture(event.pointerId);
   const bounds = canvas.getBoundingClientRect();
-  const stroke = {
-    id: nextStrokeId++, season: settings.season, tool: settings.tool,
-    diameter: settings.diameter / originalSize, strength: settings.strength / 100,
-    softness: settings.softness / 100, points: [pointAt(event, bounds)],
-  };
+  if (touchOnly && trialToggle.getAttribute("aria-checked") === "true") {
+    trialPointer = event.pointerId;
+    pointCursor(event, bounds);
+    return;
+  }
+  const stroke = { id: nextStrokeId++, ...dab(pointAt(event, bounds)) };
   active = { pointer: event.pointerId, stroke };
   pointCursor(event, bounds);
   changed();
 });
 
 document.addEventListener("pointermove", event => {
+  if (trialPointer != null && event.pointerId !== trialPointer) return;
   const drawing = active?.pointer === event.pointerId;
-  if (!drawing && event.target !== canvas) return;
+  if (!drawing && (active || event.target !== canvas)) return;
   const bounds = canvas.getBoundingClientRect();
   pointCursor(event, bounds);
   if (!drawing) return;
@@ -360,7 +495,14 @@ document.addEventListener("pointermove", event => {
 });
 
 function endStroke(event, commit) {
+  if (trialPointer === event.pointerId) {
+    releaseTrialPointer();
+    status.textContent = brushHint(settings, scene.hint);
+    return;
+  }
   if (active?.pointer !== event.pointerId) return;
+  if (!commit || event.pointerType === "touch") hideTool();
+  else brush.lift();
   if (commit) {
     appendPoint(active.stroke, pointAt(event, canvas.getBoundingClientRect()));
     history().push(active.stroke);
@@ -375,7 +517,14 @@ function endStroke(event, commit) {
 // pointer lifecycle still ends at pointerup/cancel, including outside canvas.
 document.addEventListener("pointerup", event => endStroke(event, true));
 document.addEventListener("pointercancel", event => endStroke(event, false));
-canvas.addEventListener("pointerleave", () => { cursor.hidden = true; });
+canvas.addEventListener("pointerenter", event => {
+  if (!active) pointCursor(event, canvas.getBoundingClientRect());
+});
+canvas.addEventListener("pointerleave", event => {
+  if (!active || active.pointer === event.pointerId) hideTool();
+});
+window.addEventListener("scroll", hideTool, { passive: true });
+window.addEventListener("resize", hideTool);
 
 function undo() {
   if (!ready || active || !history().length) return;
@@ -385,7 +534,7 @@ function undo() {
   changed();
 }
 function displayMode() {
-  byId("mode").textContent = mode === "direct" ? "直接覆盖" : "多尺度融合";
+  byId("mode").querySelector("span").textContent = mode === "direct" ? "直接覆盖" : "多尺度融合";
   byId("mode").setAttribute("aria-pressed", String(mode === "direct"));
 }
 byId("mode").addEventListener("click", () => {
@@ -439,10 +588,11 @@ document.addEventListener("keyup", event => {
 });
 window.addEventListener("blur", () => {
   compareKey = comparePointer = false;
+  releaseTrialPointer();
+  hideTool();
   setComparing();
   if (active) {
     active = null;
-    cursor.hidden = true;
     changed();
   }
 });
@@ -458,6 +608,8 @@ for (const button of document.querySelectorAll("[data-tool]")) {
 function updateSlider(key) {
   const slider = byId(key);
   settings[key] = Number(slider.value);
+  clearTrial();
+  loadBrush();
   const unit = key === "diameter" ? " px" : "%";
   byId(key + "-value").textContent = slider.value + unit;
   slider.setAttribute("aria-valuetext", slider.value + unit);
@@ -476,8 +628,15 @@ function sheetDetails() {
 }
 
 function updateCaption() {
-  if (!byId("download").disabled) writeSheetCaption(printCanvas, sheetDetails());
+  if (byId("download").disabled) return;
+  seals.beforeCaption();
+  writeSheetCaption(printCanvas, sheetDetails());
+  seals.afterCaption();
 }
+
+printCanvas.addEventListener("sealcaption", event => {
+  writeSheetCaption(printCanvas, sheetDetails(), event.detail.showDefaultSeal);
+});
 
 function suggestedSingleTitle(seasons) {
   if (!seasons || seasons.length > 1) return scene.titles?.mixed ?? scene.name;
@@ -485,6 +644,7 @@ function suggestedSingleTitle(seasons) {
 }
 
 function inspectSheet(enabled, point) {
+  finishScroll?.();
   if (!previewScale || exportDialog.classList.contains("inspecting") === enabled) return;
   exportDialog.classList.toggle("inspecting", enabled);
   previewScale.textContent = enabled ? "看全幅" : "看原尺寸";
@@ -504,7 +664,7 @@ function inspectSheet(enabled, point) {
 }
 previewScale?.addEventListener("click", () => inspectSheet(!exportDialog.classList.contains("inspecting")));
 printCanvas.addEventListener("click", event => {
-  if (!previewScale || previewScale.disabled || exportDialog.classList.contains("inspecting")) return;
+  if (event.defaultPrevented || seals.isPlacing() || !previewScale || previewScale.disabled || exportDialog.classList.contains("inspecting")) return;
   const sheet = printCanvas.getBoundingClientRect();
   inspectSheet(true, { x: (event.clientX - sheet.left) / sheet.width, y: (event.clientY - sheet.top) / sheet.height });
 });
@@ -516,6 +676,7 @@ exportDialog.addEventListener("cancel", event => {
 });
 
 function prepareExport(format) {
+  seals.beforeMount();
   inspectSheet(false);
   if (previewScale) previewScale.disabled = true;
   exportFormat = format;
@@ -530,6 +691,9 @@ function prepareExport(format) {
     format, strokes: history(), acceptsQuadRegion: true });
 }
 byId("export-open").addEventListener("click", () => {
+  hideTool();
+  finishTurn?.();
+  finishReveal?.();
   exportDialog.querySelector('[value="single"]').checked = true;
   exportDialog.showModal();
   prepareExport("single");
@@ -567,6 +731,7 @@ byId("download").addEventListener("click", () => {
 });
 exportDialog.addEventListener("close", () => {
   if (exportDialog.open) return;
+  seals.close();
   exportRequest++;
   byId("download").disabled = true;
   if (previewScale) previewScale.disabled = true;
@@ -574,7 +739,10 @@ exportDialog.addEventListener("close", () => {
   printCanvas.width = 0;
   printCanvas.height = 0;
 });
-byId("help-open").addEventListener("click", () => byId("help-dialog").showModal());
+byId("help-open").addEventListener("click", () => {
+  hideTool();
+  byId("help-dialog").showModal();
+});
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
 }
@@ -739,6 +907,9 @@ async function runAiSynthesis(targetScene, jobEpoch) {
 }
 
 function updateEngineUI() {
+  const engine = customEngine === "ai" && aiBackend.available ? "AI 精细" : "前端极速";
+  byId("engine-open").title = "图片合成方式 · " + engine;
+  byId("engine-open").setAttribute("aria-label", "选择图片合成方式，当前为" + engine);
   for (const btn of document.querySelectorAll(".engine-switch button")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.engine === customEngine));
   }
@@ -753,7 +924,7 @@ function updateEngineUI() {
   if (hint) {
     if (customEngine === "ai" && !aiBackend.available) {
       hint.hidden = false;
-      hint.innerHTML = "当前未检测到本地 AI 后端，上传时将自动用前端极速。如需 AI 精细模式，请在终端运行：<code>.venv/bin/python tools/studio_ai_server.py</code>";
+      hint.innerHTML = "本地 AI 未连接，上传时会使用前端极速。启动 <code>tools/studio_ai_server.py</code> 后，请在新打开的画室使用 AI 精细。";
     } else if (customEngine === "ai" && aiBackend.available) {
       hint.hidden = false;
       hint.textContent = "已启用 FLUX.2-klein-4B + 几何轨迹锚定；生成四季耗时较长，画面会显示进度与等待提示。";
@@ -804,7 +975,7 @@ byId("ai-cancel")?.addEventListener("click", () => {
   cancelActiveAiJob(false);
 });
 
-async function loadUploadedFile(file) {
+async function loadUploadedFile(file, restoredImage = null, select = true) {
   if (!file || !file.type.startsWith("image/")) {
     status.textContent = "请选择 PNG、JPG 或 WebP 格式的图片文件。";
     return;
@@ -812,7 +983,7 @@ async function loadUploadedFile(file) {
   status.textContent = "正在读取图片并裁切为方形画心…";
   let bitmap;
   try {
-    const rawDataUrl = await fileToDataUrl(file);
+    const rawDataUrl = restoredImage?.url ?? await fileToDataUrl(file);
     bitmap = await createImageBitmap(file);
     const side = Math.min(bitmap.width, bitmap.height);
     const sx = Math.floor((bitmap.width - side) / 2);
@@ -852,17 +1023,31 @@ async function loadUploadedFile(file) {
       lastSynthMs: null,
       lastEngineLabel: null,
     };
-    // Start fresh strokes for each newly uploaded image.
-    drafts.set("custom", { strokes: [], titles: {} });
+    if (restoredImage) {
+      customScene.sealId = restoredImage.id;
+      customScene.imageId = restoredImage.id;
+    } else {
+      const id = crypto.getRandomValues(new Uint32Array(4)).join("-");
+      customScene.sealId = id;
+      const asset = { id, name: file.name, url: rawDataUrl };
+      if (saveUploadedImage(asset) || saveUploadedImage({ ...asset, url: originalUrl })) customScene.imageId = id;
+      drafts.set("custom", { strokes: [], titles: {} });
+    }
     let button = byId("scenes").querySelector('button[data-id="custom"]');
     if (!button) {
-      button = choiceButton(byId("scenes"), "custom", "自选画作");
+      button = sceneButton(customScene);
       button.addEventListener("click", () => {
         if (!customScene || scene?.id === "custom") return;
         chooseScene(customScene);
+        queueTabSave();
       });
+    } else {
+      button.querySelector("img").src = customScene.originalUrl;
     }
-    chooseScene(customScene);
+    if (select) {
+      chooseScene(customScene);
+      queueTabSave();
+    }
   } catch {
     showFailure("无法解码这张图片，请换一张 PNG 或 JPG 重试。");
   } finally {
@@ -912,7 +1097,7 @@ async function start() {
     byId("signature").value = saved.signature;
   }
   for (const item of scenes) {
-    const button = choiceButton(byId("scenes"), item.id, item.name);
+    const button = sceneButton(item);
     button.addEventListener("click", () => {
       if (item.id === scene.id) return;
       chooseScene(item);
@@ -923,12 +1108,17 @@ async function start() {
     const button = choiceButton(byId("seasons"), item.id, item.name);
     const sample = document.createElement("span");
     sample.className = "sample-art";
+    const pool = document.createElement("span");
+    pool.className = "ink-pool";
     const img = document.createElement("img");
     img.alt = "";
-    sample.append(img);
+    img.draggable = false;
+    pool.append(img);
+    sample.append(pool);
     button.prepend(sample);
-    button.style.setProperty("--swatch", item.color);
+    button.style.setProperty("--swatch", pigments[item.id]);
     button.addEventListener("click", () => {
+      dipBrush(sample, pigments[item.id]);
       settings.season = item.id;
       settings.tool = "brush";
       updateTools();
@@ -938,6 +1128,11 @@ async function start() {
   }
   updateTools();
   probeAiBackend();
-  chooseScene(scenes.find(item => item.id === saved?.scene) ?? scenes[0]);
+  if (saved?.image) {
+    const blob = await (await fetch(saved.image.url)).blob();
+    const file = new File([blob], saved.image.name, { type: blob.type });
+    await loadUploadedFile(file, saved.image, saved.scene === "custom");
+  }
+  if (!scene) chooseScene(scenes.find(item => item.id === saved?.scene) ?? scenes[0]);
 }
 start().catch(error => showFailure(error.message));

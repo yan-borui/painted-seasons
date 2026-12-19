@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="120" viewBox="0 0 96 120">
+  <defs>
+    <linearGradient id="bamboo">
+      <stop stop-color="#56371e"/><stop offset=".14" stop-color="#a26a32"/>
+      <stop offset=".35" stop-color="#f7d695"/><stop offset=".56" stop-color="#dca65b"/>
+      <stop offset=".82" stop-color="#a46b32"/><stop offset="1" stop-color="#553014"/>
+    </linearGradient>
+    <linearGradient id="lacquer">
+      <stop stop-color="#0c100f"/><stop offset=".25" stop-color="#4d5047"/>
+      <stop offset=".42" stop-color="#242925"/><stop offset=".8" stop-color="#0e100f"/>
+      <stop offset="1" stop-color="#403228"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#70441e"/><stop offset=".32" stop-color="#fff0ad"/>
+      <stop offset=".67" stop-color="#d7a859"/><stop offset="1" stop-color="#75451a"/>
+    </linearGradient>
+    <linearGradient id="hair" x2=".22" y2="1">
+      <stop stop-color="#907455"/><stop offset=".17" stop-color="#fff4db"/>
+      <stop offset=".36" stop-color="#cebc9d"/><stop offset=".52" stop-color="#696052"/>
+      <stop offset=".68" stop-color="#272925"/><stop offset="1" stop-color="#0d1413"/>
+    </linearGradient>
+  </defs>
+  <!-- The final point of the wet hairs is the contact point (5,115). -->
+  <g transform="translate(5 115) rotate(36)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0-112C-10-132 10-132 0-112Z" fill="none" stroke="#6a2918" stroke-width="2.7"/>
+    <path d="M-1-116Q-5-126 0-127" fill="none" stroke="#e16a3b" stroke-width="1.1"/>
+    <path d="M-4.7-109H4.7L5.9-32H-5.9Z" fill="url(#bamboo)" stroke="#57371a" stroke-width=".85"/>
+    <path d="M-2.8-101-3.4-44M1-97 1.1-74M2.2-77 3-40M-1-67-.8-38" stroke="#90521f" stroke-width=".6" opacity=".6"/>
+    <path d="M-4.6-81Q0-79 4.6-81M-5-54Q0-55 5-54" stroke="#713e1d" opacity=".54" fill="none"/>
+    <path d="M-4.8-82Q0-80 4.6-82M-5-53Q0-54 5-53" stroke="#ffe3a1" opacity=".65" fill="none"/>
+    <path d="M-5-104V-114Q0-117 5-114V-104Z" fill="url(#lacquer)" stroke="#251b13"/>
+    <path d="M-5-106H5V-104H-5ZM-5.7-40H5.7V-38H-5.7Z" fill="url(#brass)"/>
+    <path d="M-5.5-37H5.5V-34H-5.5Z" fill="#a2371f"/>
+    <path d="M-5.9-24Q-10-17-4-8Q-1-4 0 0C3-9 12-12 6-24Z" fill="url(#hair)" stroke="#28221c" stroke-width=".9"/>
+    <g fill="none" stroke-width=".75">
+      <path d="M-3-23Q-7-17-2-8M-1-23Q-3-19-1-14M1-22Q3-16 1-11" stroke="#fff8df" opacity=".76"/>
+      <path d="M-5-22Q-8-17-4-12M4-23Q7-18 3-12M2-22Q5-17 0-7" stroke="#574635" opacity=".62"/>
+      <path d="M-4-12Q-4-10-1-6" stroke="#e4e3d9" opacity=".57"/>
+    </g>
+    <path d="M-6.4-35H6.4L6.9-23Q0-21-6.9-23Z" fill="url(#lacquer)" stroke="#211b12"/>
+    <path d="M-6.4-35H6.4V-33H-6.4ZM-6.7-26Q0-25 6.7-26V-24.6Q0-23.4-6.7-24.6Z" fill="url(#brass)"/>
+  </g>
+</svg>
